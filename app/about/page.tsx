@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import Headshot from "@/components/Headshot";
+import ServiceAreaMap from "@/components/ServiceAreaMap";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -29,12 +30,12 @@ export default function AboutPage() {
   return (
     <>
       <section className="border-b border-line">
-        <div className="container-page grid grid-cols-1 items-center gap-12 py-12 lg:grid-cols-12 lg:gap-16 lg:py-20">
+        <div className="container-page hero grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <Headshot className="mx-auto max-w-[20rem] lg:max-w-none" />
           </div>
           <div className="lg:col-span-8">
-            <h1 className="display text-h1 [overflow-wrap:anywhere]">
+            <h1 className="display text-h1 break-words">
               Hi, I&rsquo;m {site.name}.
             </h1>
             <p className="nums mt-4 font-semibold text-navy">
@@ -56,7 +57,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={site.phoneHref} className="btn btn-primary nums">
+              <a href={site.phoneHref} className="btn btn-navy nums">
                 Call {site.phone}
               </a>
               <a href={site.smsHref} className="btn btn-secondary nums">
@@ -71,16 +72,17 @@ export default function AboutPage() {
       </section>
 
       <section className="section">
-        <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <h2 className="display text-h2">
-              Why local beats an online call center
+              Why local beats an out-of-state call center
             </h2>
             <p className="mt-4 text-muted">
               An out-of-state lender can quote a rate. Getting an offer
               accepted and closed on time in Volusia County takes someone who
               works here.
             </p>
+            <ServiceAreaMap className="mt-8 hidden w-full max-w-[18rem] lg:block" />
           </div>
           <ul className="lg:col-span-8">
             {advantages.map((item) => (

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { navLinks, site } from "@/lib/site";
 
@@ -29,15 +29,28 @@ export default function SiteHeader() {
   const [openOn, setOpenOn] = useState<string | null>(null);
   // The menu closes by itself whenever the route changes.
   const open = openOn === pathname;
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenOn(null);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-sand">
-      <div className="container-page flex min-h-[68px] items-center justify-between gap-4">
+      <div className="container-page flex min-h-[68px] items-center justify-between gap-2 min-[360px]:gap-4">
         <Link href="/" className="min-w-0 py-2 leading-tight">
-          <span className="display block truncate text-xl text-navy">
+          <span className="display line-clamp-2 text-sm leading-tight text-navy [overflow-wrap:anywhere] min-[360px]:text-base sm:text-xl">
             {site.name}
           </span>
-          <span className="block truncate text-[0.8125rem] text-muted">
+          <span className="hidden truncate text-[0.8125rem] text-muted sm:block">
             {site.title}
           </span>
         </Link>
@@ -48,7 +61,8 @@ export default function SiteHeader() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-11 items-center text-navy transition-colors hover:text-terracotta-700"
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className="inline-flex min-h-11 items-center px-1 text-navy transition-colors hover:text-terracotta-700 aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
                 >
                   {link.label}
                 </Link>
@@ -60,19 +74,23 @@ export default function SiteHeader() {
         <div className="flex flex-none items-center gap-2 sm:gap-4">
           <a
             href={site.phoneHref}
-            className="nums hidden min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-navy transition-colors hover:text-terracotta-700 xl:inline-flex"
+            className="nums hidden min-h-11 min-w-11 items-center justify-center gap-2 text-[0.9375rem] font-semibold text-navy transition-colors hover:text-terracotta-700 lg:inline-flex"
           >
             <PhoneIcon />
-            {site.phone}
+            <span className="sr-only xl:not-sr-only">
+              <span className="sr-only">Call </span>
+              {site.phone}
+            </span>
           </a>
           <Link
             href="/pre-approve"
-            className="btn btn-primary min-h-11 px-4 text-[0.9375rem]"
+            className="btn btn-primary min-h-11 shrink-0 px-3 text-[0.8125rem] min-[360px]:px-4 min-[360px]:text-[0.9375rem]"
           >
             Get Pre-Approved
           </Link>
           <button
             type="button"
+            ref={toggleRef}
             className="inline-flex size-11 items-center justify-center rounded-control text-navy lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -111,7 +129,8 @@ export default function SiteHeader() {
               <Link
                 href={link.href}
                 onClick={() => setOpenOn(null)}
-                className="flex min-h-12 items-center text-navy"
+                aria-current={pathname === link.href ? "page" : undefined}
+                className="flex min-h-12 items-center text-navy aria-[current=page]:font-semibold"
               >
                 {link.label}
               </Link>

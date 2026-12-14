@@ -40,7 +40,8 @@ Fixed copy: title "Senior Mortgage Loan Officer"; primary market
 | `navy-700`       | `#243B53` | Borders and muted fills on navy                         |
 | `sand`           | `#FAF8F5` | Page background; text on navy                           |
 | `sand-200`       | `#F1ECE4` | Quiet panels on sand                                    |
-| `line`           | `#E3DBCF` | Hairlines and input borders                             |
+| `line`           | `#E3DBCF` | Hairlines and dividers only                             |
+| `control`        | `#7B8794` | Borders of inputs, choice tiles and toggles (3.8:1 on white) |
 | `ink`            | `#1F2933` | Body text                                               |
 | `muted`          | `#52606D` | Secondary text (6.0:1 on sand)                          |
 | `terracotta`     | `#C05621` | Primary CTA fill only (white text, 4.6:1)               |
@@ -63,11 +64,11 @@ Rules
 | Role                      | Family       | Notes                                           |
 | ------------------------- | ------------ | ----------------------------------------------- |
 | Headlines, quotes, figures| **Fraunces** (variable, optical size) | Weight 500; `letter-spacing: -0.015em` |
-| Body, UI, numbers         | **DM Sans** (variable) | 400 / 500 / 600; tabular numerals for any figure |
+| Body, UI, numbers         | **Plus Jakarta Sans** (variable) | 400 / 500 / 600 / 700; ships true tabular numerals |
 
 | Step    | Size                             | Line-height | Use                      |
 | ------- | -------------------------------- | ----------- | ------------------------ |
-| `h1`    | `clamp(2.5rem, 5.4vw, 4.5rem)`   | 1.04        | Page headline            |
+| `h1`    | `clamp(2.375rem, 5vw, 4rem)`     | 1.04        | Page headline            |
 | `h2`    | `clamp(1.875rem, 3.4vw, 2.875rem)` | 1.1       | Section headline         |
 | `h3`    | `1.375rem`                       | 1.25        | Item titles              |
 | `lead`  | `1.1875rem`                      | 1.55        | Intro paragraphs         |
@@ -77,11 +78,15 @@ Rules
 Rules
 
 - Sentence case for body and headings. No letter-spaced all-caps eyebrows.
+  Exception: labels pinned by the brief keep their Title Case ("Get
+  Pre-Approved", "Start 3-Minute Pre-Approval", the three process step names,
+  the loan names and comparison column headings).
 - Measure ≤ 64ch. Left-aligned; nothing is centred except the confirmation
   screen.
-- Every number that can change (calculator, sliders, tables) uses
-  `font-variant-numeric: tabular-nums` and sits in a fixed-width box so
-  nothing shifts while dragging.
+- Every number that can change (calculator totals, slider read-outs) is set
+  in the sans with the `.figure` class, never in Fraunces: Fraunces and DM
+  Sans have no tabular numerals, so figures set in them shift while a slider
+  moves. Static figures (a "3.5%" in a list) may use Fraunces.
 
 ## Spacing and layout
 
@@ -89,7 +94,9 @@ Rules
 - Container: `max-width: 76rem`; side padding `20px` → `32px` (≥640) →
   `48px` (≥1024).
 - Section padding: `64px` mobile, `96px` desktop, top and bottom. Every
-  section uses the `.section` class; do not hand-tune per section.
+  section uses the `.section` class; do not hand-tune per section. The first
+  block under the header uses `.hero` (`48px` / `80px`) so the headline sits
+  closer to the navigation.
 - 12-column grid with uneven splits (7/5, 5/7). Avoid three identical cards
   in a row; similar items become rows with hairlines, a table, or one
   featured item plus a list.
@@ -110,6 +117,7 @@ Rules
 | --------------- | ----------------------------------------- | --------------------------- |
 | `.btn-primary`  | Terracotta fill, white text               | Get pre-approved            |
 | `.btn-secondary`| 1.5px navy outline (sand outline on navy) | Calculate payment, call     |
+| `.btn-navy`     | Navy fill, sand text                      | The main action on a page whose goal is contact, not pre-approval (About: Call) |
 | `.link`         | Underlined, `terracotta-700` on hover     | Inline links                |
 
 Hover changes colour only (150ms). Focus is a 3px outline with 3px offset,
@@ -127,7 +135,12 @@ min-height 56px, hairline border; selected = navy border + `teal-100` fill +
 check mark.
 
 **Sliders** (`.range`): 44px tall hit area, 28px thumb, 6px track filled
-navy up to the thumb. Always paired with a typed input.
+navy up to the thumb. In the calculator each one is paired with a typed
+input covering the same range.
+
+**Service area map** (`ServiceAreaMap`): a schematic of the Volusia coast
+with Port Orange marked in terracotta. The one place-specific graphic; use
+it once per page at most.
 
 **Trust badge**: `NMLS #[INDIVIDUAL_NMLS]` and `[LENDER_NAME]` on a hairline
 chip beside the headshot.

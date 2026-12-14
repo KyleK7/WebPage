@@ -20,6 +20,10 @@ const timelines = [
   "1–3 months",
   "Just researching",
 ];
+// Refinancing asks the same three things in a homeowner's words.
+const refinanceGoals = ["Lower my rate or payment", "Take cash out", "Not sure yet"];
+const refinanceTimelines = ["As soon as possible", "1–3 months", "Just researching"];
+const STORAGE_KEY = "pre-approve-draft";
 
 const PRICE = { min: 200000, max: 1500000, step: 25000 };
 const stepTitles = [
@@ -88,7 +92,7 @@ function ChoiceGroup({
         ))}
       </div>
       {error && (
-        <p id={errorId} role="alert" className="mt-2 text-small font-semibold text-terracotta-700">
+        <p id={errorId} role="alert" data-error tabIndex={-1} className="mt-2 text-small font-semibold text-terracotta-700">
           {error}
         </p>
       )}
@@ -134,7 +138,7 @@ function TextField({
         aria-describedby={error ? `${id}-error` : undefined}
       />
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-2 text-small font-semibold text-terracotta-700">
+        <p id={`${id}-error`} role="alert" data-error tabIndex={-1} className="mt-2 text-small font-semibold text-terracotta-700">
           {error}
         </p>
       )}
@@ -148,7 +152,7 @@ export default function PreApproveForm() {
     goal: "",
     propertyType: "",
     city: "",
-    price: 385000,
+    price: 375000,
     downPayment: "",
     timeline: "",
     name: "",
@@ -158,16 +162,60 @@ export default function PreApproveForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const firstRender = useRef(true);
+  const restoring = useRef(false);
+  const [errorTick, setErrorTick] = useState(0);
+  const done = status === "done";
+  const refinancing = answers.goal === "Refinancing";
 
-  // Move focus to the step heading whenever the step (or screen) changes.
+  // Pick up where the visitor left off if the page reloads mid-way.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null");
+        if (saved?.answers && typeof saved.step === "number") {
+          restoring.current = true;
+          setAnswers((prev) => ({ ...prev, ...saved.answers }));
+          setStep(Math.min(3, Math.max(0, saved.step)));
+        }
+      } catch {
+        // No saved draft, or storage is unavailable.
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (firstRender.current) return;
+    try {
+      if (done) sessionStorage.removeItem(STORAGE_KEY);
+      else sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, answers }));
+    } catch {
+      // Storage is unavailable; the form still works.
+    }
+  }, [step, answers, done]);
+
+  // Move focus to the heading when the step changes or the request is sent.
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;
     }
+    if (restoring.current) {
+      restoring.current = false;
+      return;
+    }
     headingRef.current?.focus();
-  }, [step, status]);
+  }, [step, done]);
+
+  // After a failed check or a failed send, bring the first message into view.
+  useEffect(() => {
+    if (errorTick === 0) return;
+    const first = formRef.current?.querySelector<HTMLElement>("[data-error]");
+    first?.focus({ preventScroll: true });
+    first?.scrollIntoView({ block: "center" });
+  }, [errorTick]);
 
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) => {
     setAnswers((prev) => ({ ...prev, [key]: value }));
@@ -182,7 +230,8 @@ export default function PreApproveForm() {
       if (!answers.city) e.city = "Choose a city.";
     }
     if (current === 2) {
-      if (!answers.downPayment) e.downPayment = "Choose a down payment range.";
+      if (!answers.downPayment)
+        e.downPayment = refinancing ? "Choose a goal." : "Choose a down payment range.";
       if (!answers.timeline) e.timeline = "Choose a timeline.";
     }
     if (current === 3) {
@@ -198,7 +247,10 @@ export default function PreApproveForm() {
   async function next() {
     const found = validate(step);
     setErrors(found);
-    if (Object.keys(found).length > 0) return;
+    if (Object.keys(found).length > 0) {
+      setErrorTick((t) => t + 1);
+      return;
+    }
     if (step < 3) {
       setStep(step + 1);
       return;
@@ -217,6 +269,7 @@ export default function PreApproveForm() {
       setErrors({
         form: `Your request didn't send. Try again, or call or text ${site.phone}.`,
       });
+      setErrorTick((t) => t + 1);
     }
   }
 
@@ -239,7 +292,20 @@ export default function PreApproveForm() {
           {site.name} will follow up directly by phone or email to go over
           your numbers and next steps.
         </p>
-        <div className="mx-auto mt-8 max-w-md rounded-control bg-sand-200 p-5">
+        <dl className="nums mx-auto mt-8 max-w-md border-y border-line py-2 text-left">
+          {[
+            ["Goal", answers.goal],
+            ["Property", `${answers.propertyType}, ${answers.city}`],
+            [refinancing ? "Home value" : "Price", formatPrice(answers.price)],
+            ["Timing", answers.timeline],
+          ].map(([label, value]) => (
+            <div key={label} className="flex justify-between gap-6 py-2">
+              <dt className="text-muted">{label}</dt>
+              <dd className="text-right font-semibold text-navy">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mx-auto mt-6 max-w-md rounded-control bg-sand-200 p-5">
           <p className="font-semibold text-navy">
             Need an offer letter today?
           </p>
@@ -256,6 +322,7 @@ export default function PreApproveForm() {
 
   return (
     <form
+      ref={formRef}
       noValidate
       className="panel border border-line bg-white"
       onSubmit={(e) => {
@@ -266,7 +333,7 @@ export default function PreApproveForm() {
       <div>
         <div className="flex items-baseline justify-between gap-4 text-small font-semibold">
           <p className="nums text-navy">Step {step + 1} of 4</p>
-          <p className="text-muted">About 3 minutes</p>
+          {step === 0 && <p className="text-muted">About 3 minutes</p>}
         </div>
         <div
           role="progressbar"
@@ -285,7 +352,9 @@ export default function PreApproveForm() {
       </div>
 
       <h2 ref={headingRef} tabIndex={-1} className="display mt-8 text-h2 outline-none">
-        {stepTitles[step]}
+        {step === 2 && refinancing
+          ? "Home value, goal and timing"
+          : stepTitles[step]}
       </h2>
 
       <div className="mt-8 grid gap-8">
@@ -295,7 +364,12 @@ export default function PreApproveForm() {
             name="goal"
             options={goals}
             value={answers.goal}
-            onChange={(v) => set("goal", v)}
+            onChange={(v) => {
+              if ((v === "Refinancing") !== refinancing) {
+                setAnswers((prev) => ({ ...prev, downPayment: "", timeline: "" }));
+              }
+              set("goal", v);
+            }}
             error={errors.goal}
           />
         )}
@@ -333,11 +407,11 @@ export default function PreApproveForm() {
             <div>
               <div className="flex items-baseline justify-between gap-4">
                 <label htmlFor="price" className="font-semibold text-navy">
-                  Estimated purchase price
+                  {refinancing ? "Estimated home value" : "Estimated purchase price"}
                 </label>
                 <output
                   htmlFor="price"
-                  className="display nums min-w-[5.5ch] text-right text-[1.75rem] leading-none text-navy"
+                  className="figure min-w-[7ch] text-right text-[1.625rem] leading-none text-navy"
                 >
                   {formatPrice(answers.price)}
                 </output>
@@ -360,18 +434,18 @@ export default function PreApproveForm() {
               </div>
             </div>
             <ChoiceGroup
-              legend="Target down payment"
+              legend={refinancing ? "What do you want from the refinance?" : "Target down payment"}
               name="downPayment"
-              options={downPayments}
+              options={refinancing ? refinanceGoals : downPayments}
               value={answers.downPayment}
               onChange={(v) => set("downPayment", v)}
               error={errors.downPayment}
               columns={2}
             />
             <ChoiceGroup
-              legend="Buying timeline"
+              legend={refinancing ? "Timeline" : "Buying timeline"}
               name="timeline"
-              options={timelines}
+              options={refinancing ? refinanceTimelines : timelines}
               value={answers.timeline}
               onChange={(v) => set("timeline", v)}
               error={errors.timeline}
@@ -425,12 +499,19 @@ export default function PreApproveForm() {
       </div>
 
       {errors.form && (
-        <p role="alert" className="mt-6 rounded-control border border-terracotta-700 px-4 py-3 font-semibold text-terracotta-700">
+        <p role="alert" data-error tabIndex={-1} className="mt-6 rounded-control border border-terracotta-700 px-4 py-3 font-semibold text-terracotta-700">
           {errors.form}
         </p>
       )}
 
-      <div className="mt-10 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:justify-between">
+      {step === 3 && (
+        <p className="mt-6 text-small text-muted">
+          By sending this request you agree that {site.name} may contact you
+          by phone, text or email about your home loan.
+        </p>
+      )}
+
+      <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:justify-between">
         <button
           type="button"
           className={`btn btn-secondary ${step === 0 ? "invisible" : ""}`}
@@ -444,7 +525,7 @@ export default function PreApproveForm() {
         >
           Back
         </button>
-        <button type="submit" className="btn btn-primary sm:min-w-48" disabled={status === "sending"}>
+        <button type="submit" className="btn btn-primary sm:min-w-48" disabled={status === "sending"} aria-busy={status === "sending"}>
           {step < 3 ? "Next" : status === "sending" ? "Sending…" : "Send my request"}
         </button>
       </div>

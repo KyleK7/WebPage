@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -12,7 +12,8 @@ const usd = new Intl.NumberFormat("en-US", {
 const clamp = (n: number, min: number, max: number) =>
   Math.min(max, Math.max(min, n));
 
-const PRICE = { min: 100000, max: 1500000, step: 5000 };
+const PRICE = { min: 100000, max: 2000000, step: 5000 };
+const DOWN_MAX = 60;
 const RATE = { min: 2, max: 12, step: 0.125 };
 
 const terms = [
@@ -58,7 +59,7 @@ function NumberField({
   const parse = (text: string) => Number.parseFloat(text.replace(/[^0-9.]/g, ""));
 
   return (
-    <div className="relative w-[9.5rem] flex-none">
+    <div className="relative w-[9.75rem] flex-none">
       {prefix && (
         <span
           aria-hidden="true"
@@ -152,6 +153,33 @@ export default function PaymentCalculator() {
   const [withEscrow, setWithEscrow] = useState(true);
   const [taxRate, setTaxRate] = useState(1.5);
   const [insurance, setInsurance] = useState(4200);
+  // The down payment in place before VA was chosen, restored on leaving VA.
+  const downBeforeVa = useRef<number | null>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const [resultsInView, setResultsInView] = useState(false);
+
+  useEffect(() => {
+    const node = resultsRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setResultsInView(entry.isIntersecting),
+      { rootMargin: "0px 0px -72px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  function chooseTerm(next: TermId) {
+    if (next === "va30" && term !== "va30") {
+      downBeforeVa.current = downPct;
+      setDownPct(0);
+    } else if (next !== "va30" && term === "va30" && downBeforeVa.current !== null) {
+      if (downPct === 0) setDownPct(downBeforeVa.current);
+      downBeforeVa.current = null;
+    }
+    setTerm(next);
+  }
+  const showMiNote = term !== "va30" && downPct < 20;
 
   const years = terms.find((t) => t.id === term)!.years;
   const down = Math.round((price * downPct) / 100);
@@ -204,7 +232,7 @@ export default function PaymentCalculator() {
               value={price}
               onCommit={setPrice}
               min={PRICE.min}
-              max={3000000}
+              max={PRICE.max}
               prefix="$"
             />
           </div>
@@ -229,7 +257,7 @@ export default function PaymentCalculator() {
               <div
                 role="group"
                 aria-label="Enter down payment as"
-                className="flex rounded-control border border-line bg-sand p-0.5"
+                className="flex rounded-control border border-control bg-sand p-0.5"
               >
                 <button
                   type="button"
@@ -257,7 +285,7 @@ export default function PaymentCalculator() {
                   value={Math.round(downPct * 100) / 100}
                   onCommit={setDownPct}
                   min={0}
-                  max={90}
+                  max={DOWN_MAX}
                   decimals={2}
                   suffix="%"
                 />
@@ -267,10 +295,10 @@ export default function PaymentCalculator() {
                   id={ids.down}
                   value={down}
                   onCommit={(dollars) =>
-                    setDownPct(clamp((dollars / price) * 100, 0, 90))
+                    setDownPct(clamp((dollars / price) * 100, 0, DOWN_MAX))
                   }
                   min={0}
-                  max={Math.round(price * 0.9)}
+                  max={Math.round((price * DOWN_MAX) / 100)}
                   prefix="$"
                 />
               )}
@@ -281,7 +309,7 @@ export default function PaymentCalculator() {
             value={downPct}
             onChange={setDownPct}
             min={0}
-            max={50}
+            max={DOWN_MAX}
             step={0.5}
             valueText={`${downPct}% (${usd.format(down)})`}
           />
@@ -325,18 +353,15 @@ export default function PaymentCalculator() {
 
         {/* Loan term */}
         <fieldset>
-          <legend className="font-semibold text-navy">Loan term</legend>
-          <div className="mt-2 grid grid-cols-3 rounded-control border border-line bg-sand p-0.5">
+          <legend className="font-semibold text-navy">Loan type and term</legend>
+          <div className="mt-2 grid grid-cols-3 rounded-control border border-control bg-sand p-0.5">
             {terms.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 className="segment px-1"
                 aria-pressed={term === t.id}
-                onClick={() => {
-                  setTerm(t.id);
-                  if (t.id === "va30") setDownPct(0);
-                }}
+                onClick={() => chooseTerm(t.id)}
               >
                 {t.label}
               </button>
@@ -344,8 +369,9 @@ export default function PaymentCalculator() {
           </div>
           {term === "va30" && (
             <p className="mt-2 text-small text-muted">
-              VA loans allow $0 down with no monthly mortgage insurance. The
-              one-time VA funding fee is not included here.
+              VA loans allow $0 down with no monthly mortgage insurance, so
+              the down payment is set to $0. The one-time VA funding fee is
+              not included here.
             </p>
           )}
         </fieldset>
@@ -400,21 +426,22 @@ export default function PaymentCalculator() {
         {/* Phones: keep the total in view while the sliders move. */}
         <div
           aria-hidden="true"
-          className="on-dark sticky bottom-0 -mx-5 -mb-5 flex items-center justify-between gap-4 bg-navy px-5 py-3 text-sand sm:-mx-8 sm:-mb-8 sm:px-8 lg:hidden"
+          className={`on-dark sticky bottom-0 -mx-5 -mb-5 flex items-center justify-between gap-4 bg-navy px-5 py-3 text-sand transition-opacity duration-150 sm:-mx-8 sm:-mb-8 sm:px-8 lg:hidden ${resultsInView ? "opacity-0" : ""}`}
         >
           <span className="text-small font-medium text-sand/80">
             Estimated monthly payment
           </span>
-          <span className="display nums text-2xl leading-none">
+          <span className="figure text-2xl leading-none">
             {usd.format(Math.round(total))}
           </span>
         </div>
       </form>
 
-      <div className="on-dark flex flex-col gap-8 bg-navy p-5 text-sand sm:p-8 lg:col-span-5">
+      <div ref={resultsRef} className="on-dark bg-navy text-sand lg:col-span-5">
+       <div className="flex flex-col gap-8 p-5 sm:p-8 lg:sticky lg:top-[92px]">
         <div aria-live="polite" aria-atomic="true">
           <p className="font-medium text-sand/80">Estimated monthly payment</p>
-          <p className="display nums mt-1 text-[clamp(3rem,7vw,4.5rem)] leading-none">
+          <p className="figure mt-2 text-[clamp(2.75rem,6vw,4rem)] leading-none">
             {usd.format(Math.round(total))}
           </p>
         </div>
@@ -448,6 +475,15 @@ export default function PaymentCalculator() {
                 <dd className="font-semibold">{usd.format(Math.round(part.value))}</dd>
               </div>
             ))}
+            {showMiNote && (
+              <div className="flex items-center justify-between gap-4 border-b border-navy-700 py-3">
+                <dt className="flex items-center gap-2.5">
+                  <span aria-hidden="true" className="size-2.5 flex-none rounded-full border border-sand/80" />
+                  Mortgage insurance
+                </dt>
+                <dd className="text-sand/80">Not included</dd>
+              </div>
+            )}
             <div className="flex items-center justify-between gap-4 border-b border-navy-700 py-3 text-sand/80">
               <dt>Down payment</dt>
               <dd className="font-semibold">{usd.format(down)}</dd>
@@ -459,16 +495,19 @@ export default function PaymentCalculator() {
           </dl>
         </div>
 
-        <div className="mt-auto grid gap-4">
+        <div className="grid gap-4">
           <Link href="/pre-approve" className="btn btn-primary">
             Get Pre-Approved
           </Link>
           <p className="text-small text-sand/80">
             An estimate, not a Loan Estimate or a commitment to lend.
-            Mortgage insurance, HOA dues and flood insurance are not
-            included.
+            {showMiNote
+              ? " With less than 20% down, most loans add monthly mortgage insurance, which is not in this figure."
+              : ""}{" "}
+            HOA dues and flood insurance are not included.
           </p>
         </div>
+       </div>
       </div>
     </div>
   );

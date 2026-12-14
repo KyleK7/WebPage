@@ -21,14 +21,14 @@ const programs = [
       "The most flexible loan for buyers with solid credit. It works for a primary home, a second home at the beach, or a rental.",
     down: "3% on a primary home; 10% on a second home; 15% and up on a rental",
     credit: "Stricter. Usually a 620 score or higher, with better pricing as scores rise",
-    insurance: "Monthly PMI under 20% down. It comes off once you reach 20% equity",
+    insurance: "Monthly PMI (private mortgage insurance) under 20% down. It comes off once you reach 20% equity",
     ideal: "Strong credit, steady income, and anyone buying a second home",
   },
   {
     id: "va",
     name: "VA",
-    figure: "$0",
-    figureLabel: "down payment",
+    figure: "0%",
+    figureLabel: "minimum down",
     summary:
       "Earned by service. Finance the full price with no monthly mortgage insurance, for veterans, active duty and eligible surviving spouses.",
     down: "0% for eligible borrowers",
@@ -44,17 +44,17 @@ const programs = [
     summary:
       "A government-insured loan with forgiving credit rules. Popular with first-time buyers, and gift funds can cover the down payment.",
     down: "3.5% with a 580 score or higher",
-    credit: "Most flexible. Lower scores and higher debt-to-income ratios allowed",
-    insurance: "An upfront premium plus monthly MIP, usually for the life of the loan",
+    credit: "Most flexible. Lower scores allowed, and more of your income can go to debts",
+    insurance: "An upfront premium plus a monthly premium (MIP), usually for the life of the loan",
     ideal: "First-time buyers and anyone rebuilding credit",
   },
   {
     id: "jumbo",
     name: "Jumbo",
-    figure: "$832,750",
-    figureLabel: "is where jumbo starts in Volusia County (2026)",
+    figure: "10%",
+    figureLabel: "typical minimum down",
     summary:
-      "For loan amounts above the conforming limit: oceanfront homes, larger properties and high-value condos.",
+      "For loans above $832,750, the 2026 conforming limit in Volusia County: oceanfront homes, larger properties and high-value condos.",
     down: "Usually 10% to 20%",
     credit: "Strictest. Often a 700 score or higher, plus cash reserves after closing",
     insurance: "Varies by lender. Often none with 20% down",
@@ -63,10 +63,10 @@ const programs = [
   {
     id: "self-employed",
     name: "Self-Employed / DSCR",
-    figure: "0",
-    figureLabel: "tax returns needed",
+    figure: "10%",
+    figureLabel: "typical minimum down",
     summary:
-      "Qualify on bank statements instead of tax returns, or on the rent a property earns (DSCR) instead of your personal income.",
+      "Qualify on bank statements instead of tax returns, or on the rent a property earns compared with its payment (a DSCR loan) instead of your personal income.",
     down: "Usually 10% to 25%",
     credit: "Moderate. Score minimums vary by lender; rates run higher than standard loans",
     insurance: "Usually none",
@@ -100,7 +100,7 @@ export default function LoansPage() {
   return (
     <>
       <section className="border-b border-line">
-        <div className="container-page py-12 lg:py-20">
+        <div className="container-page hero">
           <h1 className="display max-w-[16ch] text-h1">
             Loan programs for Volusia County buyers.
           </h1>
@@ -127,19 +127,19 @@ export default function LoansPage() {
                   href="/pre-approve"
                   className="group grid gap-x-10 gap-y-4 py-8 lg:grid-cols-12 lg:items-center"
                 >
-                  <div className="lg:col-span-4">
+                  <div className="order-2 lg:order-none lg:col-span-3">
                     <p className="display nums text-[clamp(2.25rem,4vw,3rem)] leading-none text-navy">
                       {program.figure}
                     </p>
                     <p className="mt-1 text-small text-muted">{program.figureLabel}</p>
                   </div>
-                  <div className="lg:col-span-6">
+                  <div className="order-1 lg:order-none lg:col-span-7">
                     <h3 className="display text-[1.75rem] leading-tight transition-colors group-hover:text-terracotta-700">
                       {program.name}
                     </h3>
                     <p className="mt-2 max-w-[56ch]">{program.summary}</p>
                   </div>
-                  <p className="font-semibold text-navy underline decoration-[1.5px] underline-offset-4 group-hover:text-terracotta-700 lg:col-span-2 lg:text-right">
+                  <p className="order-3 font-semibold text-navy underline decoration-[1.5px] underline-offset-4 group-hover:text-terracotta-700 lg:order-none lg:col-span-2 lg:text-right">
                     Get pre-approved
                     <span className="sr-only"> for a {program.name} loan</span>
                   </p>
@@ -159,16 +159,23 @@ export default function LoansPage() {
             income and the property.
           </p>
 
-          {/* Wide screens: one table */}
-          <div className="mt-10 hidden overflow-hidden rounded-panel border border-line bg-white lg:block">
-            <table className="w-full table-fixed border-collapse text-left text-[0.9375rem] leading-snug">
+          <p className="mt-6 text-small font-semibold text-navy lg:hidden">
+            Swipe sideways to compare all five.
+          </p>
+          <div
+            className="mt-3 overflow-x-auto rounded-panel border border-line bg-white lg:mt-10"
+            tabIndex={0}
+            role="region"
+            aria-label="Loan comparison table"
+          >
+            <table className="w-full min-w-[60rem] table-fixed border-collapse text-left text-[0.9375rem] leading-snug">
               <caption className="sr-only">
                 Loan programs compared by down payment, credit, mortgage
                 insurance and ideal borrower
               </caption>
               <thead>
                 <tr className="bg-navy text-sand">
-                  <th scope="col" className="w-[16%] px-5 py-4 font-semibold">
+                  <th scope="col" className="sticky left-0 z-10 w-[8.5rem] bg-navy px-4 py-4 font-semibold lg:w-[16%] lg:px-5">
                     Loan
                   </th>
                   {columns.map((column) => (
@@ -181,7 +188,7 @@ export default function LoansPage() {
               <tbody>
                 {programs.map((program) => (
                   <tr key={program.id} className="border-t border-line align-top">
-                    <th scope="row" className="display px-5 py-5 text-xl font-medium text-navy">
+                    <th scope="row" className="display sticky left-0 z-10 border-r border-line bg-white px-4 py-5 text-lg font-medium text-navy lg:px-5 lg:text-xl">
                       {program.name}
                     </th>
                     {columns.map((column) => (
@@ -193,32 +200,6 @@ export default function LoansPage() {
                 ))}
               </tbody>
             </table>
-          </div>
-
-          {/* Small screens: one block per loan */}
-          <div className="mt-10 grid gap-4 lg:hidden">
-            {programs.map((program) => (
-              <details
-                key={program.id}
-                className="group rounded-control border border-line bg-white"
-                open={program.id === "conventional"}
-              >
-                <summary className="display flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 text-xl text-navy [&::-webkit-details-marker]:hidden">
-                  {program.name}
-                  <svg aria-hidden="true" className="flex-none transition-transform group-open:rotate-180" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </summary>
-                <dl className="nums border-t border-line px-5 pb-2">
-                  {columns.map((column) => (
-                    <div key={column.key} className="border-b border-line py-3 last:border-b-0">
-                      <dt className="text-small font-semibold text-muted">{column.label}</dt>
-                      <dd className="mt-0.5">{program[column.key]}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            ))}
           </div>
         </div>
       </section>
@@ -237,7 +218,7 @@ export default function LoansPage() {
             {coastalNotes.map((note) => (
               <li key={note.title} className="border-b border-navy-700 py-6 first:border-t">
                 <h3 className="display text-h3">{note.title}</h3>
-                <p className="mt-2 max-w-[62ch] text-sand/80">{note.body}</p>
+                <p className="mt-2 max-w-[58ch] text-sand/80">{note.body}</p>
               </li>
             ))}
           </ul>

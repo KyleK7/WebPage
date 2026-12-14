@@ -98,7 +98,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 grid max-w-[88ch] gap-3 border-t border-navy-700 pt-8 text-small text-sand/80">
+        <div className="mt-12 grid max-w-[72ch] gap-3 border-t border-navy-700 pt-8 text-small text-sand/80">
           <p>
             {site.name}, {site.nmls}, is a mortgage loan originator with{" "}
             {site.lender}, {site.companyNmls}. {site.lender} is licensed to

@@ -1,7 +1,9 @@
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
 import Headshot from "@/components/Headshot";
 import PaymentCalculator from "@/components/PaymentCalculator";
+import ServiceAreaMap from "@/components/ServiceAreaMap";
 import { site } from "@/lib/site";
 
 const featuredProgram = {
@@ -76,8 +78,8 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="border-b border-line">
-        <div className="container-page grid items-center gap-12 py-12 lg:grid-cols-12 lg:gap-8 lg:py-20">
-          <div className="lg:col-span-7">
+        <div className="container-page hero grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="min-w-0 lg:col-span-7">
             <h1 className="display text-h1">
               Clear, stress-free home financing in Port Orange &amp; Volusia
               County.
@@ -100,15 +102,15 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="mx-auto max-w-[22rem] lg:mr-0">
               <Headshot />
               <div className="relative mx-4 -mt-6 rounded-control border border-line bg-white px-5 py-4">
-                <p className="display text-xl text-navy">{site.name}</p>
+                <p className="display break-words text-xl text-navy">{site.name}</p>
                 <p className="text-small text-muted">{site.title}</p>
                 <ul className="nums mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-3 text-small font-semibold text-navy">
-                  <li>{site.nmls}</li>
-                  <li>{site.lender}</li>
+                  <li className="min-w-0 break-words">{site.nmls}</li>
+                  <li className="min-w-0 break-words">{site.lender}</li>
                 </ul>
               </div>
             </div>
@@ -122,9 +124,9 @@ export default function Home() {
           <div className="max-w-[60ch]">
             <h2 className="display text-h2">What would the payment be?</h2>
             <p className="mt-4 text-lead">
-              Move the sliders or type your own numbers. Turn on taxes and
-              insurance to see the full monthly cost of owning in Florida,
-              not only the loan.
+              Move the sliders or type your own numbers. Keep taxes and
+              insurance switched on to see what owning in Florida costs each
+              month, not only the loan.
             </p>
           </div>
           <div className="mt-10">
@@ -158,7 +160,7 @@ export default function Home() {
                 <p className="mt-4 text-sand/80">{featuredProgram.detail}</p>
               </div>
               <p className="font-semibold underline decoration-[1.5px] underline-offset-4 group-hover:text-white">
-                See conventional loan details
+                Compare conventional with other loans
               </p>
             </Link>
 
@@ -167,12 +169,16 @@ export default function Home() {
                 <li key={program.name} className="border-b border-line first:border-t">
                   <Link
                     href={program.href}
-                    className="group grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6"
+                    className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-5 sm:grid-cols-[14rem_1fr_auto] sm:gap-x-6"
                   >
                     <h3 className="display text-h3 transition-colors group-hover:text-terracotta-700">
                       {program.name}
                     </h3>
-                    <p>{program.line}</p>
+                    <p className="col-start-1 sm:col-start-2">{program.line}</p>
+                    <ChevronRight
+                      aria-hidden="true"
+                      className="col-start-2 row-span-2 row-start-1 size-5 text-muted transition-colors group-hover:text-terracotta-700 sm:col-start-3 sm:row-span-1"
+                    />
                   </Link>
                 </li>
               ))}
@@ -238,6 +244,18 @@ export default function Home() {
                 </figure>
               ))}
             </div>
+
+            <figure className="mt-12 grid items-center gap-6 border-t border-line pt-8 sm:grid-cols-[minmax(0,17rem)_1fr]">
+              <ServiceAreaMap className="w-full max-w-[17rem]" />
+              <figcaption>
+                <h3 className="display text-h3">Based in Port Orange</h3>
+                <p className="mt-2 max-w-[36ch]">
+                  Closing loans up and down the Volusia County coast and
+                  inland to DeLand, with the same local title companies and
+                  agents each time.
+                </p>
+              </figcaption>
+            </figure>
           </div>
 
           <aside className="on-dark panel self-start bg-navy text-sand lg:col-span-5">
