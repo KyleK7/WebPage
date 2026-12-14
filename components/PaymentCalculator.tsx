@@ -30,6 +30,17 @@ const terms = [
 ] as const;
 type TermId = (typeof terms)[number]["id"];
 
+// The example the calculator opens on, and returns to on reset.
+const DEFAULTS = {
+  price: 385000,
+  downPct: 10,
+  rate: 6.5,
+  term: "fixed30" as TermId,
+  withEscrow: true,
+  taxRate: 1.5,
+  insurance: 4200,
+};
+
 /**
  * A typed number box. While focused it shows exactly what was typed; a
  * value is only committed when it is inside the allowed range, and the box
@@ -45,6 +56,7 @@ function NumberField({
   prefix,
   suffix,
   describedBy,
+  onNote,
 }: {
   id: string;
   value: number;
@@ -55,8 +67,14 @@ function NumberField({
   prefix?: string;
   suffix?: string;
   describedBy?: string;
+  /** Told when a typed value had to be changed, or null once it is fine. */
+  onNote?: (message: string | null) => void;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
+  // A click that focuses the box would otherwise drop the selection again.
+  const selectOnMouseUp = useRef(false);
+  const show = (n: number) =>
+    `${prefix ?? ""}${n.toLocaleString("en-US", { maximumFractionDigits: decimals })}${suffix ?? ""}`;
   const shown =
     draft ??
     value.toLocaleString("en-US", {
@@ -87,17 +105,40 @@ function NumberField({
         aria-describedby={describedBy}
         value={shown}
         onFocus={(e) => {
-          setDraft(String(value));
+          // Select the whole number so typing replaces it.
+          selectOnMouseUp.current = true;
+          e.currentTarget.select();
+        }}
+        onMouseUp={(e) => {
+          if (!selectOnMouseUp.current) return;
+          selectOnMouseUp.current = false;
+          e.preventDefault();
           e.currentTarget.select();
         }}
         onChange={(e) => {
+          selectOnMouseUp.current = false;
           setDraft(e.target.value);
           const n = parse(e.target.value);
-          if (Number.isFinite(n) && n >= min && n <= max) onCommit(n);
+          if (Number.isFinite(n) && n >= min && n <= max) {
+            onCommit(n);
+            onNote?.(null);
+          }
         }}
         onBlur={() => {
-          const n = parse(draft ?? "");
-          if (Number.isFinite(n)) onCommit(clamp(n, min, max));
+          selectOnMouseUp.current = false;
+          if (draft === null) return;
+          const n = parse(draft);
+          if (!Number.isFinite(n)) {
+            if (draft.trim() !== "") onNote?.("That wasn\u2019t a number, so the last value was kept.");
+          } else if (n < min || n > max) {
+            onCommit(clamp(n, min, max));
+            onNote?.(
+              `Changed to ${show(clamp(n, min, max))}. This calculator covers ${show(min)} to ${show(max)}.`,
+            );
+          } else {
+            onCommit(n);
+            onNote?.(null);
+          }
           setDraft(null);
         }}
         onKeyDown={(e) => {
@@ -147,6 +188,15 @@ function Slider({
       onChange={(e) => onChange(Number(e.target.value))}
       style={{ "--fill": `${fill}%` } as React.CSSProperties}
     />
+  );
+}
+
+/** Says when a typed number was out of range and had to be changed. */
+function FieldNote({ text }: { text?: string | null }) {
+  return (
+    <p aria-live="polite" className="text-small font-semibold text-terracotta-700 empty:hidden">
+      {text}
+    </p>
   );
 }
 
@@ -200,20 +250,42 @@ function PaymentRing({ parts, total }: { parts: Part[]; total: number }) {
 
 export default function PaymentCalculator() {
   const uid = useId();
-  const [price, setPrice] = useState(385000);
-  const [downPct, setDownPct] = useState(10);
+  const [price, setPrice] = useState(DEFAULTS.price);
+  const [downPct, setDownPct] = useState(DEFAULTS.downPct);
   const [downMode, setDownMode] = useState<"percent" | "dollars">("percent");
-  const [rate, setRate] = useState(6.5);
-  const [term, setTerm] = useState<TermId>("fixed30");
+  const [rate, setRate] = useState(DEFAULTS.rate);
+  const [term, setTerm] = useState<TermId>(DEFAULTS.term);
   const [withEscrow, setWithEscrow] = useState(true);
-  const [taxRate, setTaxRate] = useState(1.5);
-  const [insurance, setInsurance] = useState(4200);
+  const [taxRate, setTaxRate] = useState(DEFAULTS.taxRate);
+  const [insurance, setInsurance] = useState(DEFAULTS.insurance);
   // The down payment in place before VA was chosen, restored on leaving VA.
   const downBeforeVa = useRef<number | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
   const [resultsInView, setResultsInView] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const [formInView, setFormInView] = useState(false);
+  const [notes, setNotes] = useState<Record<string, string | null>>({});
+  const noteFor = (key: string) => (message: string | null) =>
+    setNotes((prev) => (prev[key] === message ? prev : { ...prev, [key]: message }));
+  const changed =
+    price !== DEFAULTS.price ||
+    downPct !== DEFAULTS.downPct ||
+    rate !== DEFAULTS.rate ||
+    term !== DEFAULTS.term ||
+    withEscrow !== DEFAULTS.withEscrow ||
+    taxRate !== DEFAULTS.taxRate ||
+    insurance !== DEFAULTS.insurance;
+  function reset() {
+    setPrice(DEFAULTS.price);
+    setDownPct(DEFAULTS.downPct);
+    setRate(DEFAULTS.rate);
+    setTerm(DEFAULTS.term);
+    setWithEscrow(DEFAULTS.withEscrow);
+    setTaxRate(DEFAULTS.taxRate);
+    setInsurance(DEFAULTS.insurance);
+    setNotes({});
+    downBeforeVa.current = null;
+  }
 
   // While the controls fill the screen on a phone, the total bar takes the
   // place of the floating call / pre-approval bar instead of stacking on it.
@@ -321,6 +393,7 @@ export default function PaymentCalculator() {
               min={PRICE.min}
               max={PRICE.max}
               prefix="$"
+              onNote={noteFor("price")}
             />
           </div>
           <Slider
@@ -332,6 +405,7 @@ export default function PaymentCalculator() {
             step={PRICE.step}
             valueText={usd.format(price)}
           />
+          <FieldNote text={notes.price} />
         </div>
 
         {/* Down payment */}
@@ -382,6 +456,7 @@ export default function PaymentCalculator() {
                   max={DOWN_MAX}
                   decimals={2}
                   suffix="%"
+                  onNote={noteFor("down")}
                 />
               ) : (
                 <NumberField
@@ -394,6 +469,7 @@ export default function PaymentCalculator() {
                   min={0}
                   max={Math.round((price * DOWN_MAX) / 100)}
                   prefix="$"
+                  onNote={noteFor("down")}
                 />
               )}
             </div>
@@ -407,6 +483,7 @@ export default function PaymentCalculator() {
             step={0.5}
             valueText={`${downPct}% (${usd.format(down)})`}
           />
+          <FieldNote text={notes.down} />
         </div>
 
         {/* Interest rate */}
@@ -419,11 +496,12 @@ export default function PaymentCalculator() {
               id={ids.rate}
               value={rate}
               onCommit={setRate}
-              min={0}
-              max={15}
+              min={RATE.min}
+              max={RATE.max}
               decimals={3}
               suffix="%"
               describedBy={ids.rateHelp}
+              onNote={noteFor("rate")}
             />
           </div>
           <Slider
@@ -435,6 +513,7 @@ export default function PaymentCalculator() {
             step={RATE.step}
             valueText={`${rate}%`}
           />
+          <FieldNote text={notes.rate} />
           <p id={ids.rateHelp} className="text-small text-muted">
             An example rate, not a quote. Enter the rate you were offered.
           </p>
@@ -489,6 +568,7 @@ export default function PaymentCalculator() {
                   max={5}
                   decimals={2}
                   suffix="%"
+                  onNote={noteFor("tax")}
                 />
               </div>
               <div className="flex items-center justify-between gap-4">
@@ -500,8 +580,10 @@ export default function PaymentCalculator() {
                   min={0}
                   max={30000}
                   prefix="$"
+                  onNote={noteFor("tax")}
                 />
               </div>
+              <FieldNote text={notes.tax} />
             </div>
           )}
           <p id={ids.escrowHelp} className="mt-3 text-small text-muted">
@@ -510,6 +592,15 @@ export default function PaymentCalculator() {
             home&rsquo;s age, roof and distance from the coast. Flood
             insurance is separate.
           </p>
+          {changed && (
+            <button
+              type="button"
+              className="link mt-2 inline-flex min-h-11 items-center text-small font-semibold text-navy"
+              onClick={reset}
+            >
+              Reset to the example numbers
+            </button>
+          )}
         </div>
 
         {/* Phones: keep the total in view while the sliders move. */}

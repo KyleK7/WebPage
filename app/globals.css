@@ -467,3 +467,9 @@ h2 {
 blockquote p {
   text-wrap: pretty;
 }
+
+/* A comparison row reached from a "See … in the comparison" link. */
+.compare-row:target,
+.compare-row:target > th {
+  background: var(--color-teal-100);
+}

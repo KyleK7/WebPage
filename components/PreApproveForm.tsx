@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { site } from "@/lib/site";
@@ -67,6 +68,7 @@ function readContext(search: string): Partial<Answers> | null {
   const loanId = params.get("loan") ?? "";
   const loan = loanLabels[loanId];
   const call = params.get("call") ?? "";
+  if (params.get("goal") === "refinance") return { goal: "Refinancing" };
   if (loan) {
     return {
       scenario: `Interested in a ${loan} loan`,
@@ -108,6 +110,19 @@ function readScenario(search: string): Partial<Answers> | null {
   };
 }
 
+const EMPTY: Answers = {
+  goal: "",
+  propertyType: "",
+  city: "",
+  price: 375000,
+  downPayment: "",
+  timeline: "",
+  scenario: "",
+  name: "",
+  phone: "",
+  email: "",
+};
+
 type Errors = Partial<Record<keyof Answers | "form", string>>;
 
 const formatPrice = (price: number) =>
@@ -135,9 +150,16 @@ function ChoiceGroup({
   columns?: 1 | 2;
 }) {
   const errorId = `${name}-error`;
+  const legendId = `${name}-legend`;
   return (
-    <fieldset aria-describedby={error ? errorId : undefined}>
-      <legend className="font-semibold text-navy">{legend}</legend>
+    <fieldset
+      role="radiogroup"
+      aria-labelledby={legendId}
+      aria-required="true"
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? errorId : undefined}
+    >
+      <legend id={legendId} className="font-semibold text-navy">{legend}</legend>
       <div className={`mt-3 grid gap-3 ${columns === 2 ? "sm:grid-cols-2" : ""}`}>
         {options.map((option) => (
           <label key={option} className="choice">
@@ -155,7 +177,7 @@ function ChoiceGroup({
         ))}
       </div>
       {error && (
-        <p id={errorId} role="alert" data-error tabIndex={-1} className="mt-2 text-small font-semibold text-terracotta-700">
+        <p id={errorId} role="alert" className="mt-2 text-small font-semibold text-terracotta-700">
           {error}
         </p>
       )}
@@ -197,11 +219,12 @@ function TextField({
         className="field mt-2"
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        aria-required="true"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
       />
       {error && (
-        <p id={`${id}-error`} role="alert" data-error tabIndex={-1} className="mt-2 text-small font-semibold text-terracotta-700">
+        <p id={`${id}-error`} role="alert" className="mt-2 text-small font-semibold text-terracotta-700">
           {error}
         </p>
       )}
@@ -211,24 +234,16 @@ function TextField({
 
 export default function PreApproveForm() {
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Answers>({
-    goal: "",
-    propertyType: "",
-    city: "",
-    price: 375000,
-    downPayment: "",
-    timeline: "",
-    scenario: "",
-    name: "",
-    phone: "",
-    email: "",
-  });
+  const [answers, setAnswers] = useState<Answers>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const firstRender = useRef(true);
   const restoring = useRef(false);
+  // Nothing is saved until the saved draft (if any) has been read back.
+  const hydrated = useRef(false);
+  const [restored, setRestored] = useState(false);
   const [errorTick, setErrorTick] = useState(0);
   const done = status === "done";
   const refinancing = answers.goal === "Refinancing";
@@ -250,16 +265,19 @@ export default function PreApproveForm() {
           restoring.current = true;
           setAnswers((prev) => ({ ...prev, ...saved.answers }));
           setStep(Math.min(3, Math.max(0, saved.step)));
+          if (saved.step > 0 || saved.answers.goal) setRestored(true);
         }
       } catch {
         // No saved draft, or storage is unavailable.
+      } finally {
+        hydrated.current = true;
       }
     });
     return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
-    if (firstRender.current) return;
+    if (!hydrated.current) return;
     try {
       if (done) sessionStorage.removeItem(STORAGE_KEY);
       else sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, answers }));
@@ -284,10 +302,23 @@ export default function PreApproveForm() {
   // After a failed check or a failed send, bring the first message into view.
   useEffect(() => {
     if (errorTick === 0) return;
-    const first = formRef.current?.querySelector<HTMLElement>("[data-error]");
+    // Land on the first answer that needs fixing; its message is read with it.
+    const invalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    const control =
+      invalid?.tagName === "FIELDSET"
+        ? invalid.querySelector<HTMLElement>("input:checked, input")
+        : invalid;
+    const first = control ?? formRef.current?.querySelector<HTMLElement>("[data-error]");
     first?.focus({ preventScroll: true });
-    first?.scrollIntoView({ block: "center" });
+    (invalid ?? first)?.scrollIntoView({ block: "center" });
   }, [errorTick]);
+
+  function startOver() {
+    setAnswers(EMPTY);
+    setErrors({});
+    setRestored(false);
+    setStep(0);
+  }
 
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) => {
     setAnswers((prev) => ({ ...prev, [key]: value }));
@@ -386,6 +417,11 @@ export default function PreApproveForm() {
             Call or text {site.phone}
           </a>
         </div>
+        <p className="mt-6">
+          <Link href="/loans" className="link inline-flex min-h-11 items-center text-navy">
+            Compare loan programs while you wait
+          </Link>
+        </p>
       </div>
     );
   }
@@ -405,7 +441,17 @@ export default function PreApproveForm() {
       <div>
         <div className="flex items-baseline justify-between gap-4 text-small font-semibold">
           <p className="nums text-navy">Step {step + 1} of 4</p>
-          {step === 0 && <p className="text-muted">About 3 minutes</p>}
+          {step === 0 && !answers.goal ? (
+            <p className="text-muted">About 3 minutes</p>
+          ) : (
+            <button
+              type="button"
+              className="link -my-3 inline-flex min-h-11 items-center text-navy"
+              onClick={startOver}
+            >
+              Start over
+            </button>
+          )}
         </div>
         <div
           role="progressbar"
@@ -422,6 +468,13 @@ export default function PreApproveForm() {
           />
         </div>
       </div>
+
+      {restored && (
+        <p role="status" className="mt-6 rounded-control bg-sand-200 px-4 py-3 text-small text-navy">
+          We kept the answers you gave earlier. Carry on from here, or start
+          over.
+        </p>
+      )}
 
       {answers.scenario && (
         <div className="mt-6 rounded-control bg-teal-100 px-4 py-3">
@@ -543,6 +596,42 @@ export default function PreApproveForm() {
 
         {step === 3 && (
           <>
+            <div>
+              <p className="font-semibold text-navy">Your answers</p>
+              <dl className="nums mt-2 border-y border-line">
+                {(
+                  [
+                    ["Goal", answers.goal, 0],
+                    ["Property", `${answers.propertyType}, ${answers.city}`, 1],
+                    [
+                      refinancing ? "Value and timing" : "Budget and timing",
+                      `${formatPrice(answers.price)}, ${refinancing ? answers.downPayment : answers.downPayment === "0% VA" ? "0% down (VA)" : `${answers.downPayment} down`}, ${answers.timeline}`,
+                      2,
+                    ],
+                  ] as const
+                ).map(([label, value, target]) => (
+                  <div
+                    key={label}
+                    className="flex items-center justify-between gap-4 border-b border-line last:border-b-0"
+                  >
+                    <div className="min-w-0 py-2">
+                      <dt className="text-small text-muted">{label}</dt>
+                      <dd className="font-semibold text-navy">{value}</dd>
+                    </div>
+                    <button
+                      type="button"
+                      className="link inline-flex min-h-11 flex-none items-center text-small text-navy"
+                      onClick={() => {
+                        setErrors({});
+                        setStep(target);
+                      }}
+                    >
+                      Change<span className="sr-only"> {label.toLowerCase()}</span>
+                    </button>
+                  </div>
+                ))}
+              </dl>
+            </div>
             <TextField
               label="Full name"
               name="name"

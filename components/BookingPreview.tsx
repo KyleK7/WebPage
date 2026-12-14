@@ -90,8 +90,9 @@ export default function BookingPreview() {
         </a>
       </div>
       <p className="mt-4 text-small text-muted">
-        These are preferred times, not confirmed openings. {site.firstName}{" "}
-        confirms your call by text or email.
+{bookingIsLive
+          ? `Opens ${site.firstName}\u2019s calendar to confirm the time.`
+          : `Next you\u2019ll answer four short questions so the call starts with your numbers. These are preferred times, not confirmed openings; ${site.firstName} confirms your call by text or email.`}
       </p>
     </div>
   );

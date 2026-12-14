@@ -153,7 +153,7 @@ export default function LoansPage() {
       {/* Comparison */}
       <section className="section border-t border-line bg-sand-200">
         <div className="container-page">
-          <h2 className="display text-h2">Side by side</h2>
+          <h2 id="compare" className="display scroll-mt-24 text-h2">Side by side</h2>
           <p className="mt-4 max-w-[60ch] text-muted">
             Typical guidelines. Your exact terms depend on your credit,
             income and the property.
@@ -187,7 +187,7 @@ export default function LoansPage() {
               </thead>
               <tbody>
                 {programs.map((program) => (
-                  <tr key={program.id} className="group border-t border-line align-top transition-colors duration-150 hover:bg-sand-200">
+                  <tr key={program.id} id={`compare-${program.id}`} className="compare-row group scroll-mt-40 border-t border-line align-top transition-colors duration-150 hover:bg-sand-200">
                     <th scope="row" className="display sticky-col sticky left-0 z-10 bg-white px-4 py-4 text-lg font-medium text-navy transition-colors duration-150 group-hover:bg-sand-200 lg:px-5 lg:text-xl">
                       {program.name}
                     </th>

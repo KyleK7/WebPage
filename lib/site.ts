@@ -20,6 +20,16 @@ export const site = {
   nmlsConsumerAccess: "https://www.nmlsconsumeraccess.org",
 } as const;
 
+/**
+ * The address the site is served from, used for share previews, the sitemap
+ * and robots.txt. Set NEXT_PUBLIC_SITE_URL once the domain is known.
+ */
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 /** True once a real booking link replaces the placeholder. */
 export const bookingIsLive = (site.calendlyUrl as string).startsWith("https://");
 

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { navLinks, site } from "@/lib/site";
@@ -86,12 +87,13 @@ export default function SiteFooter() {
             </ul>
             <p className="mt-3">
               <a
-                className="link inline-flex min-h-11 items-center"
+                className="link inline-flex min-h-11 items-center gap-1"
                 href={site.nmlsConsumerAccess}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 Verify on NMLS Consumer Access
+                <ArrowUpRight aria-hidden="true" className="size-4 flex-none" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </p>

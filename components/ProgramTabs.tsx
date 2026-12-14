@@ -16,7 +16,8 @@ const programs = [
       "As little as 3% down on a primary home, and mortgage insurance that comes off once you've built enough equity.",
     figure: "3%",
     figureLabel: "minimum down",
-    href: "/loans#conventional",
+    href: "/loans#compare-conventional",
+    apply: "/pre-approve?loan=conventional",
   },
   {
     id: "va",
@@ -27,7 +28,8 @@ const programs = [
       "Earned by service. Finance the full price with no monthly mortgage insurance, for veterans, active duty and eligible surviving spouses.",
     figure: "0%",
     figureLabel: "minimum down",
-    href: "/loans#va",
+    href: "/loans#compare-va",
+    apply: "/pre-approve?loan=va",
   },
   {
     id: "fha",
@@ -38,7 +40,8 @@ const programs = [
       "A government-insured loan with forgiving credit rules. Gift funds can cover the down payment.",
     figure: "3.5%",
     figureLabel: "minimum down",
-    href: "/loans#fha",
+    href: "/loans#compare-fha",
+    apply: "/pre-approve?loan=fha",
   },
   {
     id: "self-employed",
@@ -49,7 +52,8 @@ const programs = [
       "Qualify on bank statements instead of tax returns, or on the rent a property earns compared with its payment.",
     figure: "10%",
     figureLabel: "typical minimum down",
-    href: "/loans#self-employed",
+    href: "/loans#compare-self-employed",
+    apply: "/pre-approve?loan=self-employed",
   },
   {
     id: "refinance",
@@ -60,7 +64,8 @@ const programs = [
       "Change your rate or term, or turn some of your home's equity into cash. We compare the new payment and the closing costs against what you have now.",
     figure: null,
     figureLabel: null,
-    href: "/pre-approve",
+    href: null,
+    apply: "/pre-approve?goal=refinance",
   },
 ];
 
@@ -151,15 +156,15 @@ export default function ProgramTabs() {
               <p className="mt-2 text-lead text-navy">{program.line}</p>
               <p className="mt-3 max-w-[58ch]">{program.detail}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-                <Link href="/pre-approve" className="btn btn-navy">
-                  Get pre-approved
+                <Link href={program.apply} className="btn btn-navy">
+                  {program.href ? "Get pre-approved" : "Start a refinance"}
                 </Link>
-                {program.href !== "/pre-approve" && (
+                {program.href && (
                   <Link
                     href={program.href}
                     className="link inline-flex min-h-11 items-center text-navy"
                   >
-                    How {program.tab} compares
+                    See {program.tab} in the comparison
                   </Link>
                 )}
               </div>

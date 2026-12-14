@@ -30,6 +30,8 @@ export default function SiteHeader() {
   // The menu closes by itself whenever the route changes.
   const open = openOn === pathname;
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const onForm = pathname.startsWith("/pre-approve");
 
   useEffect(() => {
     if (!open) return;
@@ -39,12 +41,20 @@ export default function SiteHeader() {
         toggleRef.current?.focus();
       }
     };
+    // A tap anywhere outside the header closes the menu too.
+    const onPointer = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenOn(null);
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-sand">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line bg-sand">
       <div className="container-page flex min-h-[68px] items-center justify-between gap-2 min-[360px]:gap-4">
         <Link href="/" className="flex min-h-11 min-w-0 flex-col justify-center py-2 leading-tight">
           <span className="display line-clamp-2 text-sm leading-tight text-navy [overflow-wrap:anywhere] min-[360px]:text-base sm:text-xl">
@@ -82,12 +92,22 @@ export default function SiteHeader() {
               {site.phone}
             </span>
           </a>
-          <Link
-            href="/pre-approve"
-            className="btn btn-primary min-h-11 shrink-0 px-3 text-[0.8125rem] min-[360px]:px-4 min-[360px]:text-[0.9375rem]"
-          >
-            Get Pre-Approved
-          </Link>
+          {onForm ? (
+            // On the form itself the button would only link to this page.
+            <a
+              href={site.phoneHref}
+              className="btn btn-secondary min-h-11 shrink-0 px-3 text-[0.8125rem] min-[360px]:px-4 min-[360px]:text-[0.9375rem] lg:hidden"
+            >
+              Call or text
+            </a>
+          ) : (
+            <Link
+              href="/pre-approve"
+              className="btn btn-primary min-h-11 shrink-0 px-3 text-[0.8125rem] min-[360px]:px-4 min-[360px]:text-[0.9375rem]"
+            >
+              Get Pre-Approved
+            </Link>
+          )}
           <button
             type="button"
             ref={toggleRef}

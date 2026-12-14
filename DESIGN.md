@@ -253,3 +253,14 @@ scroll clear of the bar.
 - **Program tabs** scroll sideways below 640px with the page's 20px edge
   padding, and wrap from 640px up. Every tab has a 1px border so the
   selected pill does not change size.
+
+## Usability rules (from the design audit)
+
+- **Typed number boxes** select their whole value on focus, so typing replaces it. A value outside the range is changed to the nearest allowed one and a line under the control says so.
+- **Every control pair agrees.** A slider and its number box share one range (rate: 2% to 12%).
+- **The calculator can be reset** to its example numbers once anything is changed.
+- **The pre-approval form** shows "Your answers" with Change links on the last step, offers Start over, says when earlier answers were kept, and moves focus to the first answer that needs fixing.
+- **Links carry context.** A loan's "Get pre-approved" passes `?loan=<id>`; refinance passes `?goal=refinance`; "See … in the comparison" lands on that loan's table row, tinted `teal-100`.
+- **No dead ends.** `app/not-found.tsx` and `app/error.tsx` use the site's own layout and offer the main pages and the phone number.
+- **Share previews.** `app/layout.tsx` sets Open Graph tags and `app/opengraph-image.tsx` draws the preview. Set `NEXT_PUBLIC_SITE_URL` to the live domain so previews, `robots.txt` and `sitemap.xml` use it.
+- **External links** show an arrow icon and say "opens in a new tab" to screen readers.
