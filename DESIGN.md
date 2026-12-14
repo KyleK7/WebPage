@@ -1,24 +1,26 @@
-# Simplicity Mortgage — design system
+# Design system
 
 The source of truth for the landing page. Tokens here are mirrored in
-`app/globals.css` (`@theme`) — change them in both places.
+`app/globals.css` (`@theme`) — change them in both places. Business details
+(name, phone, licence numbers, reviews) live in `lib/site.ts`, not in the
+page.
 
 ## Who this is for
 
-- **Subject:** Simplicity Mortgage, a locally owned mortgage brokerage in Port
-  Orange, Florida (founded 2018). Brokers who shop 15+ lenders and stay the
-  borrower's single point of contact from application to closing.
-- **Audience:** home buyers on Florida's central Atlantic coast — first-time
-  buyers, veterans, condo buyers, self-employed borrowers, people building.
-- **The page's job:** get a visitor to start the online application or
-  call/text 386.401.9000.
+- **Subject:** an independent mortgage brokerage on Florida's Atlantic coast.
+- **Audience:** home buyers — first-time buyers, veterans, condo buyers,
+  self-employed borrowers, people building.
+- **The page's job:** get a visitor to start an application or call.
+- **The edge over competitors:** local broker sites are mostly menus of loan
+  acronyms. This one answers the buyer's two real questions on the page
+  itself: which loan fits me, and what will it cost a month.
 
 ## Concept: sunrise over the Atlantic, printed like a citrus crate label
 
-The town is literally Port *Orange*, on an east-facing coast. The identity
-borrows from old Florida citrus crate labels and A1A motel signs: flat,
-saturated colour blocks, a heavy condensed grotesque, a half-sun on a horizon.
-Flat ink, no gradients, no glass, no drop shadows.
+An east-facing coast and a citrus-growing state. The identity borrows from
+old Florida citrus crate labels and A1A motel signs: flat, saturated colour
+blocks, a heavy condensed grotesque, a half-sun on a horizon. Flat ink, no
+gradients, no glass, no drop shadows.
 
 **The one bold thing** is the hero: a mangrove-green field with a huge orange
 half-sun rising on the horizon behind the headline. Everything below it is
@@ -103,7 +105,7 @@ The hero sun is a true half-circle. Nothing else is circular.
 - Hover: primary shifts to `sun`; secondary fills with its border colour and
   inverts text. 150ms colour transition only — nothing moves or scales.
 - Focus: 3px outline, `mangrove` on light / `sun` on dark, 3px offset.
-- Labels say what happens: "Start my application", "Call or text Freddy".
+- Labels say what happens: "Start my application", "Call or text us".
   No arrows appended to labels.
 - Minimum hit area 44px.
 
@@ -132,8 +134,10 @@ The hero sun is a true half-circle. Nothing else is circular.
 ## Voice
 
 - Plain, local, direct. Say what a thing is, not how great it is.
-- Use real numbers from the brokerage (3% down, 15+ lenders, about 15
-  minutes to apply). Never invent rates, fees, ratings or review counts.
-- Testimonials are quoted exactly as clients wrote them.
+- Use real programme numbers (3% down, 3.5% down). Never invent rates,
+  fees, ratings or review counts.
+- Reviews are our own clients' words, quoted exactly. Never borrow another
+  company's reviews, claims or licence numbers.
+- Never mention or disparage a competitor on the page.
 - Any payment estimate states that it's principal and interest only and
   not a loan offer.
