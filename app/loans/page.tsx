@@ -62,7 +62,7 @@ const programs = [
   },
   {
     id: "self-employed",
-    name: "Self-Employed / DSCR",
+    name: "Self-employed / DSCR",
     figure: "10%",
     figureLabel: "typical minimum down",
     summary:
@@ -75,10 +75,10 @@ const programs = [
 ];
 
 const columns = [
-  { key: "down", label: "Minimum Down Payment" },
-  { key: "credit", label: "Credit Flexibility" },
-  { key: "insurance", label: "Mortgage Insurance (PMI / Funding Fee)" },
-  { key: "ideal", label: "Ideal Borrower Profile" },
+  { key: "down", label: "Minimum down payment" },
+  { key: "credit", label: "Credit flexibility" },
+  { key: "insurance", label: "Mortgage insurance (PMI / funding fee)" },
+  { key: "ideal", label: "Ideal borrower profile" },
 ] as const;
 
 const coastalNotes = [
@@ -208,7 +208,7 @@ export default function LoansPage() {
       <section className="section border-b border-line bg-white">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <h2 className="display text-h2">Florida &amp; Coastal Buyer Notes</h2>
+            <h2 className="display text-h2">Florida and coastal buyer notes</h2>
             <p className="mt-4 text-lead">
               Three costs catch buyers off guard here. {site.name} puts all
               three on the table early in pre-approval.
@@ -236,7 +236,7 @@ export default function LoansPage() {
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link href="/pre-approve" className="btn btn-primary">
-              Start 3-Minute Pre-Approval
+              Start 3-minute pre-approval
             </Link>
             <a href={site.phoneHref} className="btn btn-secondary nums">
               Call or text {site.phone}

@@ -24,9 +24,9 @@ const PMI_RATE = 0.5;
 const formatUsd = (n: number) => usd.format(n);
 
 const terms = [
-  { id: "fixed30", label: "30-Yr Fixed", years: 30 },
-  { id: "fixed15", label: "15-Yr Fixed", years: 15 },
-  { id: "va30", label: "VA 30-Yr", years: 30 },
+  { id: "fixed30", label: "30-yr fixed", years: 30 },
+  { id: "fixed15", label: "15-yr fixed", years: 15 },
+  { id: "va30", label: "VA 30-yr", years: 30 },
 ] as const;
 type TermId = (typeof terms)[number]["id"];
 
@@ -651,7 +651,7 @@ export default function PaymentCalculator() {
 
         <div className="grid gap-4">
           <Link href={`/pre-approve?${scenario}`} className="btn btn-primary">
-            Send Me This Scenario
+            Send me this scenario
           </Link>
           <p className="text-small text-sand/80">
             Opens the pre-approval form with these numbers filled in. An

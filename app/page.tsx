@@ -10,15 +10,15 @@ import { site } from "@/lib/site";
 
 const steps = [
   {
-    title: "15-Min Strategy Call",
+    title: "15-minute strategy call",
     body: "We talk through your budget, timeline and the kind of home you want. You leave knowing which loan fits and what to gather.",
   },
   {
-    title: "Same-Day Verified Pre-Approval",
+    title: "Same-day verified pre-approval",
     body: "Send your documents and your income and assets are reviewed up front, so the letter holds up when a listing agent calls to check it.",
   },
   {
-    title: "On-Time Closing in Port Orange",
+    title: "On-time closing in Port Orange",
     body: "One person keeps you, your agent and the title company on the same page, from contract to keys.",
   },
 ];
@@ -66,10 +66,10 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/pre-approve" className="btn btn-primary">
-                Start 3-Minute Pre-Approval
+                Start 3-minute pre-approval
               </Link>
               <a href="#calculator" className="btn btn-secondary">
-                Calculate Payment
+                Calculate payment
               </a>
             </div>
             <p className="mt-6 text-small text-muted">
@@ -223,7 +223,7 @@ export default function Home() {
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link href="/pre-approve" className="btn btn-primary">
-              Start 3-Minute Pre-Approval
+              Start 3-minute pre-approval
             </Link>
             <a href={site.phoneHref} className="btn btn-secondary nums">
               Call or text {site.phone}

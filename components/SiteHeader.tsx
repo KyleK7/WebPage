@@ -105,7 +105,7 @@ export default function SiteHeader() {
               href="/pre-approve"
               className="btn btn-primary min-h-11 shrink-0 px-3 text-[0.8125rem] min-[360px]:px-4 min-[360px]:text-[0.9375rem]"
             >
-              Get Pre-Approved
+              Get pre-approved
             </Link>
           )}
           <button

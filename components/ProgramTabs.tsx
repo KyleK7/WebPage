@@ -10,7 +10,7 @@ const programs = [
   {
     id: "conventional",
     tab: "Conventional",
-    name: "Conventional Loans",
+    name: "Conventional loans",
     line: "Best for strong credit & primary or second homes",
     detail:
       "As little as 3% down on a primary home, and mortgage insurance that comes off once you've built enough equity.",
@@ -22,7 +22,7 @@ const programs = [
   {
     id: "va",
     tab: "VA",
-    name: "VA Home Loans",
+    name: "VA home loans",
     line: "$0 down & zero PMI for our Volusia County veterans & military families",
     detail:
       "Earned by service. Finance the full price with no monthly mortgage insurance, for veterans, active duty and eligible surviving spouses.",
@@ -34,7 +34,7 @@ const programs = [
   {
     id: "fha",
     tab: "FHA",
-    name: "FHA Loans",
+    name: "FHA loans",
     line: "Flexible credit guidelines & 3.5% down for first-time buyers",
     detail:
       "A government-insured loan with forgiving credit rules. Gift funds can cover the down payment.",
@@ -45,8 +45,8 @@ const programs = [
   },
   {
     id: "self-employed",
-    tab: "Self-Employed & DSCR",
-    name: "Self-Employed & DSCR",
+    tab: "Self-employed & DSCR",
+    name: "Self-employed & DSCR",
     line: "Bank-statement & rental cash-flow loans for business owners & investors",
     detail:
       "Qualify on bank statements instead of tax returns, or on the rent a property earns compared with its payment.",
@@ -57,8 +57,8 @@ const programs = [
   },
   {
     id: "refinance",
-    tab: "Refinance & Equity",
-    name: "Refinance & Equity",
+    tab: "Refinance & equity",
+    name: "Refinance & equity",
     line: "Rate-and-term or cash-out strategies",
     detail:
       "Change your rate or term, or turn some of your home's equity into cash. We compare the new payment and the closing costs against what you have now.",

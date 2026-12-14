@@ -34,8 +34,8 @@ export const siteUrl =
 export const bookingIsLive = (site.calendlyUrl as string).startsWith("https://");
 
 export const navLinks = [
-  { label: "Loan Programs", href: "/loans" },
-  { label: "Payment Calculator", href: "/#calculator" },
+  { label: "Loan programs", href: "/loans" },
+  { label: "Payment calculator", href: "/#calculator" },
   { label: "Reviews", href: "/#reviews" },
   { label: "About", href: "/about" },
 ] as const;

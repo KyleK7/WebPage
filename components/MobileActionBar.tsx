@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import { Phone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -24,14 +24,14 @@ export default function MobileActionBar() {
       >
         <a
           href={site.phoneHref}
-          aria-label={`Call or text ${site.name}`}
+          aria-label={`Call ${site.name}`}
           className="btn btn-secondary min-w-0 px-3 text-[0.9375rem]"
         >
-          <MessageCircle aria-hidden="true" className="size-[1.125rem] flex-none" />
-          <span className="truncate">Call/Text {site.firstName}</span>
+          <Phone aria-hidden="true" className="size-[1.125rem] flex-none" />
+          <span className="truncate">Call {site.firstName}</span>
         </a>
         <Link href="/pre-approve" className="btn btn-primary min-w-0 px-3 text-[0.9375rem]">
-          Get Pre-Approved
+          Get pre-approved
         </Link>
       </nav>
   );

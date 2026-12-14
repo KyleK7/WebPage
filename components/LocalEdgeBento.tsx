@@ -12,7 +12,7 @@ export default function LocalEdgeBento({ id }: { id?: string }) {
     <section id={id} className="on-dark section bg-navy text-sand">
       <div className="container-page">
         <h2 className="display max-w-[20ch] text-h2">
-          Why Local Beats Online Call Centers
+          Why local beats online call centers
         </h2>
         <p className="mt-4 max-w-[52ch] text-lead text-sand/80">
           An online lender can quote a rate. Getting an offer accepted and
@@ -25,7 +25,7 @@ export default function LocalEdgeBento({ id }: { id?: string }) {
               <FileCheck2 aria-hidden="true" className="size-8 text-chart-tax" strokeWidth={1.5} />
               <div className="mt-6 md:mt-0">
                 <h3 className="display text-[clamp(1.5rem,2.4vw,2rem)] leading-tight">
-                  Same-Day Verified Pre-Approval Letters
+                  Same-day verified pre-approval letters
                 </h3>
                 <p className="mt-3 max-w-[48ch] text-sand/80">
                   Custom-tailored to the exact property address before you
@@ -39,7 +39,7 @@ export default function LocalEdgeBento({ id }: { id?: string }) {
             <article className="bento-tile flex h-full flex-col">
               <MapPin aria-hidden="true" className="size-8 text-chart-insurance" strokeWidth={1.5} />
               <h3 className="display mt-6 text-h3 leading-tight">
-                Local Listing Agent Reputation
+                Local listing agent reputation
               </h3>
               <p className="mb-6 mt-3 text-sand/80">
                 Port Orange &amp; Volusia County agents recognize{" "}
@@ -65,7 +65,7 @@ export default function LocalEdgeBento({ id }: { id?: string }) {
             <article className="bento-tile h-full">
               <Waves aria-hidden="true" className="size-8 text-chart-tax" strokeWidth={1.5} />
               <h3 className="display mt-6 text-h3 leading-tight">
-                Florida Insurance &amp; Condo Expertise
+                Florida insurance &amp; condo expertise
               </h3>
               <p className="mt-3 text-sand/80">
                 We factor windstorm, flood zones, and HOA budgets upfront, so
@@ -78,7 +78,7 @@ export default function LocalEdgeBento({ id }: { id?: string }) {
             <article className="bento-tile flex h-full flex-col">
               <Phone aria-hidden="true" className="size-8 text-chart-insurance" strokeWidth={1.5} />
               <h3 className="display mt-6 text-h3 leading-tight">
-                Direct Cell &amp; Weekend Access
+                Direct cell &amp; weekend access
               </h3>
               <p className="mt-3 text-sand/80">
                 Text or call {site.name} when making Sunday offers.

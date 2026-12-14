@@ -5,8 +5,8 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { site } from "@/lib/site";
 
-const goals = ["Buying a Home", "Refinancing", "Investment / DSCR Property"];
-const propertyTypes = ["Single-Family Home", "Condo/Townhome", "Multi-Family"];
+const goals = ["Buying a home", "Refinancing", "Investment / DSCR property"];
+const propertyTypes = ["Single-family home", "Condo/townhome", "Multi-family"];
 const cities = [
   "Port Orange",
   "Daytona Beach",
@@ -17,7 +17,7 @@ const cities = [
 ];
 const downPayments = ["0% VA", "3%–3.5%", "5%–10%", "20%+"];
 const timelines = [
-  "Under contract / Making offers now",
+  "Under contract / making offers now",
   "1–3 months",
   "Just researching",
 ];
@@ -49,9 +49,9 @@ type Answers = {
 };
 
 const termLabels: Record<string, string> = {
-  fixed30: "30-Yr Fixed",
-  fixed15: "15-Yr Fixed",
-  va30: "VA 30-Yr",
+  fixed30: "30-yr fixed",
+  fixed15: "15-yr fixed",
+  va30: "VA 30-yr",
 };
 
 const loanLabels: Record<string, string> = {
@@ -59,7 +59,7 @@ const loanLabels: Record<string, string> = {
   va: "VA",
   fha: "FHA",
   jumbo: "Jumbo",
-  "self-employed": "Self-Employed / DSCR",
+  "self-employed": "Self-employed / DSCR",
 };
 
 /** Reads a loan choice (`?loan=`) or a call request (`?call=`), or null. */
@@ -96,10 +96,10 @@ function readScenario(search: string): Partial<Answers> | null {
 
   const dollars = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
   return {
-    goal: "Buying a Home",
+    goal: "Buying a home",
     price: Math.min(PRICE.max, Math.max(PRICE.min, Math.round(price / PRICE.step) * PRICE.step)),
     downPayment:
-      term === "VA 30-Yr" || down === 0
+      term === "VA 30-yr" || down === 0
         ? "0% VA"
         : down < 5
           ? "3%–3.5%"
@@ -252,7 +252,7 @@ export default function PreApproveForm() {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       try {
-        // Arriving from the calculator's "Send Me This Scenario" button.
+        // Arriving from the calculator's "Send me this scenario" button.
         const fromCalculator =
           readScenario(window.location.search) ?? readContext(window.location.search);
         if (fromCalculator) {
@@ -525,7 +525,7 @@ export default function PreApproveForm() {
               onChange={(v) => set("propertyType", v)}
               error={errors.propertyType}
             />
-            {answers.propertyType === "Condo/Townhome" && (
+            {answers.propertyType === "Condo/townhome" && (
               <p className="-mt-4 rounded-control bg-teal-100 px-4 py-3 text-small text-navy">
                 We verify Florida condo/HOA and flood requirements early, so
                 there are no surprises after you&rsquo;re under contract.

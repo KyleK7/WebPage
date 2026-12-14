@@ -66,7 +66,7 @@ export default function SiteFooter() {
                   href="/pre-approve"
                   className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4"
                 >
-                  Get Pre-Approved
+                  Get pre-approved
                 </Link>
               </li>
             </ul>

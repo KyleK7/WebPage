@@ -87,9 +87,9 @@ Rules
 Rules
 
 - Sentence case for body and headings. No letter-spaced all-caps eyebrows.
-  Exception: labels pinned by the brief keep their Title Case ("Get
-  Pre-Approved", "Start 3-Minute Pre-Approval", the three process step names,
-  the loan names and comparison column headings).
+  This includes buttons, navigation, tabs, form options and table headings
+  ("Get pre-approved", "Start 3-minute pre-approval"). Only proper nouns and
+  acronyms keep capitals (Port Orange, VA, FHA, DSCR, PMI).
 - Measure ≤ 64ch. Left-aligned; nothing is centred except the confirmation
   screen.
 - Every number that can change (calculator totals, slider read-outs) is set
@@ -167,7 +167,7 @@ Identical on every route.
 ## Voice
 
 - Plain and local. "Monthly payment", not "PITI".
-- Buttons say what happens: "Start 3-Minute Pre-Approval", "Calculate
+- Buttons say what happens: "Start 3-minute pre-approval", "Calculate
   Payment".
 - Reviews must be real borrowers' words. Until then the placeholders show.
 - Estimates are labelled as estimates, with what's left out.
@@ -216,8 +216,8 @@ selected, white with a `control` border otherwise. Arrow keys move between
 tabs.
 
 **Mobile action bar** (`MobileActionBar`): below 768px, a floating white
-bar 12px from the bottom edge with two 48px buttons, Call/Text
-(`.btn-secondary`) and Get Pre-Approved (`.btn-primary`). Hidden on
+bar 12px from the bottom edge with two 48px buttons, Call
+(`.btn-secondary`) and Get pre-approved (`.btn-primary`). Hidden on
 `/pre-approve`, where it would cover the form's own Back and Next buttons.
 Solid white with no blur and no shadow; a 1px `control` border separates
 it from the page behind. `SiteFooter` has `pb-24 md:pb-0` so
