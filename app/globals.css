@@ -14,6 +14,10 @@
   --color-terracotta-700: #9c4221;
   --color-teal: #2c7a7b;
   --color-teal-100: #dcefec;
+  /* Chart tints, for marks on navy only */
+  --color-chart-tax: #7cc4c1;
+  --color-chart-insurance: #f0a070;
+  --color-chart-pmi: #9fb3c8;
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
@@ -158,6 +162,21 @@
       color 150ms,
       border-color 150ms;
   }
+  .btn {
+    transition:
+      background-color 200ms ease-out,
+      color 200ms ease-out,
+      border-color 200ms ease-out,
+      transform 120ms ease-out;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active:not(:disabled) {
+      transform: none;
+    }
+  }
   .btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
@@ -212,6 +231,41 @@
   }
   .on-dark .link:hover {
     color: #fff;
+  }
+
+  /* Glass tile, used only on the navy "why local" section. */
+  .bento-tile {
+    border-radius: var(--radius-panel);
+    padding: 24px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+    transition:
+      border-color 250ms ease-out,
+      background-color 250ms ease-out,
+      transform 250ms ease-out;
+  }
+  @media (min-width: 640px) {
+    .bento-tile {
+      padding: 32px;
+    }
+  }
+  @media (hover: hover) {
+    .bento-tile:hover {
+      border-color: rgb(255 255 255 / 0.38);
+      background: rgb(255 255 255 / 0.1);
+      transform: translateY(-3px);
+    }
+  }
+  .bento-tile:focus-within {
+    border-color: rgb(255 255 255 / 0.38);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bento-tile:hover {
+      transform: none;
+    }
   }
 
   .panel {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import Headshot from "@/components/Headshot";
-import ServiceAreaMap from "@/components/ServiceAreaMap";
+import LocalEdgeBento from "@/components/LocalEdgeBento";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,21 +10,6 @@ export const metadata: Metadata = {
   description:
     "A local Port Orange mortgage loan officer you can call or text directly. Why a Volusia County lender beats an out-of-state call center.",
 };
-
-const advantages = [
-  {
-    title: "Listing agents recognize the letter",
-    body: "In a multiple-offer situation the seller's agent calls the lender. A pre-approval from someone they've closed with in Volusia County is easier to say yes to than one from a 1-800 number.",
-  },
-  {
-    title: "Available on weekends for urgent offers",
-    body: "Most offers get written on Saturday and Sunday. If you find the house on a weekend, you can get an updated letter for that exact price the same day.",
-  },
-  {
-    title: "Local closing coordinators on speed dial",
-    body: "Working relationships with local title companies, insurance agents and appraisers mean problems get solved with a phone call instead of a ticket queue.",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -71,31 +56,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <h2 className="display text-h2">
-              Why local beats an out-of-state call center
-            </h2>
-            <p className="mt-4 text-muted">
-              An out-of-state lender can quote a rate. Getting an offer
-              accepted and closed on time in Volusia County takes someone who
-              works here.
-            </p>
-            <ServiceAreaMap className="mt-8 hidden w-full max-w-[18rem] lg:block" />
-          </div>
-          <ul className="lg:col-span-8">
-            {advantages.map((item) => (
-              <li key={item.title} className="border-b border-line py-6 first:border-t">
-                <h3 className="display text-h3">{item.title}</h3>
-                <p className="mt-2 max-w-[62ch]">{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <LocalEdgeBento />
 
-      <section id="book" className="section border-t border-line bg-sand-200">
+      <section id="book" className="section bg-sand-200">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <h2 className="display text-h2">Book a 15-minute strategy call</h2>

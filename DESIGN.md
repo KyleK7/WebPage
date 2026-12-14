@@ -162,3 +162,51 @@ Identical on every route.
   Payment".
 - Reviews must be real borrowers' words. Until then the placeholders show.
 - Estimates are labelled as estimates, with what's left out.
+
+## Interaction layer
+
+Added on top of the system above; the palette is unchanged.
+
+**Chart tints** (marks on navy only, never text or backgrounds):
+
+| Token             | Hex       | Use in the payment ring       |
+| ----------------- | --------- | ----------------------------- |
+| `sand`            | `#FAF8F5` | Principal & interest          |
+| `chart-tax`       | `#7CC4C1` | Property taxes (teal tint)    |
+| `chart-insurance` | `#F0A070` | Homeowners insurance (terracotta tint) |
+| `chart-pmi`       | `#9FB3C8` | Mortgage insurance (navy tint) |
+
+**Payment ring** (`PaymentCalculator`): a donut with the monthly total in
+the middle and a labelled list underneath, so colour is never the only key.
+PMI is estimated at 0.5% of the loan per year and is $0 at 20% down or on a
+VA loan. The row stays visible at $0 so the change is noticeable.
+
+**Motion** (`components/Motion.tsx`, framer-motion): one easing,
+`cubic-bezier(0.22, 1, 0.36, 1)`, and nothing longer than 350ms.
+
+| Where                     | What moves                               | Time  |
+| ------------------------- | ---------------------------------------- | ----- |
+| Figures (`AnimatedNumber`)| Count to the new value                   | 250ms |
+| Ring segments             | Arc length and position                  | 300ms |
+| Loan program tabs         | Navy pill slides to the chosen tab       | 260ms |
+| `Reveal`                  | Fade up 14px, once, on entering view     | 320ms |
+| `.btn` press              | Scale to 0.97                            | 120ms |
+| `.bento-tile` hover       | Lift 3px, brighter border                | 250ms |
+
+`Reveal` is for the process steps and the bento tiles only. Everything
+respects `prefers-reduced-motion` by rendering the end state.
+
+**Bento tiles** (`.bento-tile`, `LocalEdgeBento`): the only glass on the
+site. White at 6% over navy with a 16% white border and a 14px backdrop
+blur, on the navy "why local" section, which has soft teal and terracotta
+glows behind it. Grid is six columns from `md`: one wide tile, one tall
+tile spanning two rows, two small tiles.
+
+**Loan program tabs** (`ProgramTabs`): pill tabs, 44px tall, navy when
+selected, white with a `control` border otherwise. Arrow keys move between
+tabs.
+
+**Mobile action bar** (`MobileActionBar`): below 768px, a floating white
+bar 12px from the bottom edge with two 48px buttons, Call/Text
+(`.btn-secondary`) and Get Pre-Approved (`.btn-primary`). Hidden on
+`/pre-approve`, where it would cover the form's own Back and Next buttons.

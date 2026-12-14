@@ -1,7 +1,10 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+
+import { AnimatedNumber, EASE } from "@/components/Motion";
 
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -15,6 +18,10 @@ const clamp = (n: number, min: number, max: number) =>
 const PRICE = { min: 100000, max: 2000000, step: 5000 };
 const DOWN_MAX = 60;
 const RATE = { min: 2, max: 12, step: 0.125 };
+// Yearly private mortgage insurance as a share of the loan. A mid-range
+// example; the real figure depends on credit score and down payment.
+const PMI_RATE = 0.5;
+const formatUsd = (n: number) => usd.format(n);
 
 const terms = [
   { id: "fixed30", label: "30-Yr Fixed", years: 30 },
@@ -143,6 +150,54 @@ function Slider({
   );
 }
 
+type Part = { label: string; value: number; color: string; dot: string };
+
+/** Donut of the monthly payment, with the total in the middle. */
+function PaymentRing({ parts, total }: { parts: Part[]; total: number }) {
+  const reduce = useReducedMotion();
+  const sum = parts.reduce((acc, part) => acc + part.value, 0) || 1;
+  const arcs = parts.map((part, i) => {
+    const share = (part.value / sum) * 100;
+    const start =
+      (parts.slice(0, i).reduce((acc, before) => acc + before.value, 0) / sum) * 100;
+    return { ...part, start, length: share > 1.6 ? share - 0.8 : share };
+  });
+
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[17rem]">
+      <svg viewBox="0 0 120 120" aria-hidden="true" className="size-full -rotate-90">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-navy-700)" strokeWidth="9" />
+        {arcs.map((arc) => (
+          <motion.circle
+            key={arc.label}
+            cx="60"
+            cy="60"
+            r="52"
+            fill="none"
+            stroke={arc.color}
+            strokeWidth="9"
+            pathLength={100}
+            initial={false}
+            animate={{
+              strokeDasharray: `${arc.length} ${100 - arc.length}`,
+              strokeDashoffset: -arc.start,
+            }}
+            transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
+          />
+        ))}
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <p className="text-small font-medium text-sand/80">Estimated monthly</p>
+        <AnimatedNumber
+          value={total}
+          format={formatUsd}
+          className="figure mt-1 text-[clamp(2rem,8vw,2.5rem)] leading-none"
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function PaymentCalculator() {
   const uid = useId();
   const [price, setPrice] = useState(385000);
@@ -163,7 +218,7 @@ export default function PaymentCalculator() {
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => setResultsInView(entry.isIntersecting),
-      { rootMargin: "0px 0px -72px 0px" },
+      { rootMargin: "0px 0px -160px 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -179,7 +234,6 @@ export default function PaymentCalculator() {
     }
     setTerm(next);
   }
-  const showMiNote = term !== "va30" && downPct < 20;
 
   const years = terms.find((t) => t.id === term)!.years;
   const down = Math.round((price * downPct) / 100);
@@ -192,17 +246,29 @@ export default function PaymentCalculator() {
       : (loan * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -n));
   const taxes = withEscrow ? (price * taxRate) / 100 / 12 : 0;
   const insuranceMonthly = withEscrow ? insurance / 12 : 0;
-  const total = principalInterest + taxes + insuranceMonthly;
+  // PMI applies under 20% down, and never on a VA loan.
+  const hasPmi = term !== "va30" && downPct < 20;
+  const pmi = hasPmi ? (loan * PMI_RATE) / 100 / 12 : 0;
+  const total = principalInterest + taxes + insuranceMonthly + pmi;
 
-  const parts = [
-    { label: "Principal & interest", value: principalInterest, color: "bg-sand" },
+  const parts: Part[] = [
+    { label: "Principal & interest", value: principalInterest, color: "var(--color-sand)", dot: "bg-sand" },
     ...(withEscrow
       ? [
-          { label: "Property taxes", value: taxes, color: "bg-[#7cc4c1]" },
-          { label: "Homeowners insurance", value: insuranceMonthly, color: "bg-[#f0a070]" },
+          { label: "Property taxes", value: taxes, color: "var(--color-chart-tax)", dot: "bg-chart-tax" },
+          { label: "Homeowners insurance", value: insuranceMonthly, color: "var(--color-chart-insurance)", dot: "bg-chart-insurance" },
         ]
       : []),
+    { label: "Mortgage insurance (PMI)", value: pmi, color: "var(--color-chart-pmi)", dot: "bg-chart-pmi" },
   ];
+
+  const scenario = new URLSearchParams({
+    price: String(price),
+    down: String(Math.round(downPct * 100) / 100),
+    rate: String(rate),
+    term,
+    payment: String(Math.round(total)),
+  }).toString();
 
   const ids = {
     price: `${uid}-price`,
@@ -426,84 +492,61 @@ export default function PaymentCalculator() {
         {/* Phones: keep the total in view while the sliders move. */}
         <div
           aria-hidden="true"
-          className={`on-dark sticky bottom-0 -mx-5 -mb-5 flex items-center justify-between gap-4 bg-navy px-5 py-3 text-sand transition-opacity duration-150 sm:-mx-8 sm:-mb-8 sm:px-8 lg:hidden ${resultsInView ? "opacity-0" : ""}`}
+          className={`on-dark sticky bottom-[5.75rem] -mx-5 -mb-5 flex items-center justify-between gap-4 bg-navy px-5 py-3 text-sand transition-opacity duration-150 sm:-mx-8 sm:-mb-8 sm:px-8 md:bottom-0 lg:hidden ${resultsInView ? "opacity-0" : ""}`}
         >
           <span className="text-small font-medium text-sand/80">
             Estimated monthly payment
           </span>
-          <span className="figure text-2xl leading-none">
-            {usd.format(Math.round(total))}
-          </span>
+          <AnimatedNumber value={total} format={formatUsd} className="figure text-2xl leading-none" />
         </div>
       </form>
 
       <div ref={resultsRef} className="on-dark bg-navy text-sand lg:col-span-5">
        <div className="flex flex-col gap-8 p-5 sm:p-8 lg:sticky lg:top-[92px]">
-        <div aria-live="polite" aria-atomic="true">
-          <p className="font-medium text-sand/80">Estimated monthly payment</p>
-          <p className="figure mt-2 text-[clamp(2.75rem,6vw,4rem)] leading-none">
-            {usd.format(Math.round(total))}
+        <div>
+          <PaymentRing parts={parts} total={total} />
+          <p aria-live="polite" aria-atomic="true" className="sr-only">
+            Estimated monthly payment {usd.format(Math.round(total))}
           </p>
         </div>
 
-        <div>
-          <div
-            aria-hidden="true"
-            className="flex h-3 gap-0.5 overflow-hidden rounded-full"
-          >
-            {parts.map((part) => (
-              <div
-                key={part.label}
-                className={part.color}
-                style={{ flexGrow: Math.max(part.value, 1), flexBasis: 0 }}
-              />
-            ))}
+        <dl className="nums">
+          {parts.map((part) => (
+            <div
+              key={part.label}
+              className="flex items-center justify-between gap-4 border-b border-navy-700 py-3"
+            >
+              <dt className="flex items-center gap-2.5">
+                <span aria-hidden="true" className={`size-2.5 flex-none rounded-full ${part.dot}`} />
+                {part.label}
+              </dt>
+              <dd className="font-semibold">
+                <AnimatedNumber value={part.value} format={formatUsd} />
+              </dd>
+            </div>
+          ))}
+          <div className="flex items-center justify-between gap-4 border-b border-navy-700 py-3 text-sand/80">
+            <dt>Down payment</dt>
+            <dd className="font-semibold">{usd.format(down)}</dd>
           </div>
-          <dl className="nums mt-4">
-            {parts.map((part) => (
-              <div
-                key={part.label}
-                className="flex items-center justify-between gap-4 border-b border-navy-700 py-3"
-              >
-                <dt className="flex items-center gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className={`size-2.5 flex-none rounded-full ${part.color}`}
-                  />
-                  {part.label}
-                </dt>
-                <dd className="font-semibold">{usd.format(Math.round(part.value))}</dd>
-              </div>
-            ))}
-            {showMiNote && (
-              <div className="flex items-center justify-between gap-4 border-b border-navy-700 py-3">
-                <dt className="flex items-center gap-2.5">
-                  <span aria-hidden="true" className="size-2.5 flex-none rounded-full border border-sand/80" />
-                  Mortgage insurance
-                </dt>
-                <dd className="text-sand/80">Not included</dd>
-              </div>
-            )}
-            <div className="flex items-center justify-between gap-4 border-b border-navy-700 py-3 text-sand/80">
-              <dt>Down payment</dt>
-              <dd className="font-semibold">{usd.format(down)}</dd>
-            </div>
-            <div className="flex items-center justify-between gap-4 py-3 text-sand/80">
-              <dt>Loan amount</dt>
-              <dd className="font-semibold">{usd.format(loan)}</dd>
-            </div>
-          </dl>
-        </div>
+          <div className="flex items-center justify-between gap-4 py-3 text-sand/80">
+            <dt>Loan amount</dt>
+            <dd className="font-semibold">{usd.format(loan)}</dd>
+          </div>
+        </dl>
 
         <div className="grid gap-4">
-          <Link href="/pre-approve" className="btn btn-primary">
-            Get Pre-Approved
+          <Link href={`/pre-approve?${scenario}`} className="btn btn-primary">
+            Send Me This Scenario
           </Link>
           <p className="text-small text-sand/80">
-            An estimate, not a Loan Estimate or a commitment to lend.
-            {showMiNote
-              ? " With less than 20% down, most loans add monthly mortgage insurance, which is not in this figure."
-              : ""}{" "}
+            Opens the pre-approval form with these numbers filled in. An
+            estimate, not a Loan Estimate or a commitment to lend.{" "}
+            {hasPmi
+              ? `PMI is estimated at ${PMI_RATE}% of the loan per year and depends on your credit score.`
+              : term === "va30"
+                ? "VA loans have no monthly mortgage insurance."
+                : "With 20% or more down there is no PMI."}{" "}
             HOA dues and flood insurance are not included.
           </p>
         </div>

@@ -40,10 +40,46 @@ type Answers = {
   price: number;
   downPayment: string;
   timeline: string;
+  /** Numbers carried over from the payment calculator, if any. */
+  scenario: string;
   name: string;
   phone: string;
   email: string;
 };
+
+const termLabels: Record<string, string> = {
+  fixed30: "30-Yr Fixed",
+  fixed15: "15-Yr Fixed",
+  va30: "VA 30-Yr",
+};
+
+/** Turns the calculator's link into pre-filled answers, or null. */
+function readScenario(search: string): Partial<Answers> | null {
+  const params = new URLSearchParams(search);
+  const price = Number(params.get("price"));
+  const down = Number(params.get("down"));
+  const rate = Number(params.get("rate"));
+  const payment = Number(params.get("payment"));
+  const term = termLabels[params.get("term") ?? ""];
+  if (!params.has("price") || !term) return null;
+  if (![price, down, rate, payment].every((n) => Number.isFinite(n) && n >= 0)) return null;
+  if (price < 50000 || price > 5000000 || down > 100 || rate > 20) return null;
+
+  const dollars = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  return {
+    goal: "Buying a Home",
+    price: Math.min(PRICE.max, Math.max(PRICE.min, Math.round(price / PRICE.step) * PRICE.step)),
+    downPayment:
+      term === "VA 30-Yr" || down === 0
+        ? "0% VA"
+        : down < 5
+          ? "3%–3.5%"
+          : down < 20
+            ? "5%–10%"
+            : "20%+",
+    scenario: `${dollars(price)} home, ${down}% down (${dollars((price * down) / 100)}), ${rate}% rate, ${term}, about ${dollars(payment)} a month`,
+  };
+}
 
 type Errors = Partial<Record<keyof Answers | "form", string>>;
 
@@ -155,6 +191,7 @@ export default function PreApproveForm() {
     price: 375000,
     downPayment: "",
     timeline: "",
+    scenario: "",
     name: "",
     phone: "",
     email: "",
@@ -173,6 +210,13 @@ export default function PreApproveForm() {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       try {
+        // Arriving from the calculator's "Send Me This Scenario" button.
+        const fromCalculator = readScenario(window.location.search);
+        if (fromCalculator) {
+          setAnswers((prev) => ({ ...prev, ...fromCalculator }));
+          window.history.replaceState(null, "", window.location.pathname);
+          return;
+        }
         const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null");
         if (saved?.answers && typeof saved.step === "number") {
           restoring.current = true;
@@ -350,6 +394,22 @@ export default function PreApproveForm() {
           />
         </div>
       </div>
+
+      {answers.scenario && (
+        <div className="mt-6 rounded-control bg-teal-100 px-4 py-3">
+          <p className="text-small font-semibold text-navy">
+            Your calculator numbers are attached
+          </p>
+          <p className="nums mt-1 text-small">{answers.scenario}</p>
+          <button
+            type="button"
+            className="link mt-1 inline-flex min-h-11 items-center text-small text-navy"
+            onClick={() => setAnswers((prev) => ({ ...prev, scenario: "" }))}
+          >
+            Remove these numbers
+          </button>
+        </div>
+      )}
 
       <h2 ref={headingRef} tabIndex={-1} className="display mt-8 text-h2 outline-none">
         {step === 2 && refinancing

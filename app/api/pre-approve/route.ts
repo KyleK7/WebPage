@@ -24,6 +24,7 @@ export async function POST(request: Request) {
     price: typeof body.price === "number" ? body.price : null,
     downPayment: text("downPayment"),
     timeline: text("timeline"),
+    scenario: text("scenario"),
     name: text("name"),
     phone: text("phone"),
     email: text("email"),

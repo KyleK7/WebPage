@@ -1,40 +1,12 @@
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
 import Headshot from "@/components/Headshot";
+import LocalEdgeBento from "@/components/LocalEdgeBento";
+import { Reveal } from "@/components/Motion";
 import PaymentCalculator from "@/components/PaymentCalculator";
+import ProgramTabs from "@/components/ProgramTabs";
 import ServiceAreaMap from "@/components/ServiceAreaMap";
 import { site } from "@/lib/site";
-
-const featuredProgram = {
-  name: "Conventional Loans",
-  line: "Best for strong credit & primary or second homes",
-  detail:
-    "As little as 3% down on a primary home, and mortgage insurance that comes off once you've built enough equity.",
-};
-
-const programs = [
-  {
-    name: "VA Home Loans",
-    line: "$0 down & zero PMI for our Volusia County veterans & military families",
-    href: "/loans#va",
-  },
-  {
-    name: "FHA Loans",
-    line: "Flexible credit guidelines & 3.5% down for first-time buyers",
-    href: "/loans#fha",
-  },
-  {
-    name: "Self-Employed & DSCR",
-    line: "Bank-statement & rental cash-flow loans for business owners & investors",
-    href: "/loans#self-employed",
-  },
-  {
-    name: "Refinance & Equity",
-    line: "Rate-and-term or cash-out strategies",
-    href: "/pre-approve",
-  },
-];
 
 const steps = [
   {
@@ -56,21 +28,6 @@ const reviews = [
   { quote: "[REVIEW_1_QUOTE]", name: "[REVIEW_1_NAME]", city: "Port Orange" },
   { quote: "[REVIEW_2_QUOTE]", name: "[REVIEW_2_NAME]", city: "New Smyrna Beach" },
   { quote: "[REVIEW_3_QUOTE]", name: "[REVIEW_3_NAME]", city: "Ormond Beach" },
-];
-
-const localEdge = [
-  {
-    title: "Agents here know the name",
-    body: "Listing agents pick up the phone to check a pre-approval. A letter from a local lender they've closed with before carries weight against other offers.",
-  },
-  {
-    title: "Condo and HOA rules, checked first",
-    body: "Florida condo approvals depend on the building's reserves, inspections and insurance. Those questions get asked before you're under contract, not a week before closing.",
-  },
-  {
-    title: "Flood and wind insurance, priced early",
-    body: "Flood zones and windstorm coverage can move a monthly payment by hundreds of dollars. You see those numbers during pre-approval.",
-  },
 ];
 
 export default function Home() {
@@ -147,42 +104,8 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-10">
-            <Link
-              href="/loans#conventional"
-              className="on-dark panel group flex flex-col justify-between gap-10 bg-navy text-sand lg:col-span-5"
-            >
-              <div>
-                <h3 className="display text-[1.75rem] leading-tight">
-                  {featuredProgram.name}
-                </h3>
-                <p className="mt-3 text-lead">{featuredProgram.line}</p>
-                <p className="mt-4 text-sand/80">{featuredProgram.detail}</p>
-              </div>
-              <p className="font-semibold underline decoration-[1.5px] underline-offset-4 group-hover:text-white">
-                Compare conventional with other loans
-              </p>
-            </Link>
-
-            <ul className="lg:col-span-7">
-              {programs.map((program) => (
-                <li key={program.name} className="border-b border-line first:border-t">
-                  <Link
-                    href={program.href}
-                    className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-5 sm:grid-cols-[14rem_1fr_auto] sm:gap-x-6"
-                  >
-                    <h3 className="display text-h3 transition-colors group-hover:text-terracotta-700">
-                      {program.name}
-                    </h3>
-                    <p className="col-start-1 sm:col-start-2">{program.line}</p>
-                    <ChevronRight
-                      aria-hidden="true"
-                      className="col-start-2 row-span-2 row-start-1 size-5 text-muted transition-colors group-hover:text-terracotta-700 sm:col-start-3 sm:row-span-1"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-10">
+            <ProgramTabs />
           </div>
         </div>
       </section>
@@ -193,7 +116,7 @@ export default function Home() {
           <h2 className="display text-h2">Three steps from hello to keys</h2>
           <ol className="mt-10 grid gap-8 lg:grid-cols-3">
             {steps.map((step, i) => (
-              <li key={step.title} className="flex gap-5 lg:block">
+              <Reveal as="li" key={step.title} delay={i * 0.07} className="flex gap-5 lg:block">
                 <div className="flex flex-none flex-col items-center lg:flex-row">
                   <span className="display nums flex size-12 flex-none items-center justify-center rounded-full bg-navy text-xl text-sand">
                     {i + 1}
@@ -209,7 +132,7 @@ export default function Home() {
                   <h3 className="display text-h3">{step.title}</h3>
                   <p className="mt-2 max-w-[40ch]">{step.body}</p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -217,8 +140,8 @@ export default function Home() {
 
       {/* Reviews and local edge */}
       <section id="reviews" className="section border-t border-line">
-        <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
+        <div className="container-page">
+          <div>
             <h2 className="display text-h2">What local borrowers say</h2>
 
             <figure className="mt-10">
@@ -258,24 +181,13 @@ export default function Home() {
             </figure>
           </div>
 
-          <aside className="on-dark panel self-start bg-navy text-sand lg:col-span-5">
-            <h2 className="display text-[1.75rem] leading-tight">
-              Why local beats an out-of-state call center
-            </h2>
-            <ul className="mt-6">
-              {localEdge.map((item) => (
-                <li key={item.title} className="border-t border-navy-700 py-5 last:pb-0">
-                  <h3 className="font-sans text-body font-semibold">{item.title}</h3>
-                  <p className="mt-1 text-sand/80">{item.body}</p>
-                </li>
-              ))}
-            </ul>
-          </aside>
         </div>
       </section>
 
+      <LocalEdgeBento id="why-local" />
+
       {/* Closing call to action */}
-      <section className="section border-t border-line bg-sand-200">
+      <section className="section bg-sand-200">
         <div className="container-page flex flex-wrap items-center justify-between gap-8">
           <div className="max-w-[40ch]">
             <h2 className="display text-h2">Found a house you like?</h2>
