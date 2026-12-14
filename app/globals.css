@@ -280,17 +280,10 @@
     }
   }
 
-  /* Pinned first column of a sideways-scrolling table: a hairline plus a
-     soft edge so the columns sliding under it read as passing behind. */
+  /* Pinned first column of a sideways-scrolling table: a 1px hairline on
+     its right edge, drawn inset so it travels with the sticky cell. */
   .sticky-col {
-    box-shadow:
-      inset -1px 0 0 var(--color-line),
-      8px 0 10px -8px rgb(16 42 67 / 0.22);
-  }
-  @media (min-width: 1024px) {
-    .sticky-col {
-      box-shadow: inset -1px 0 0 var(--color-line);
-    }
+    box-shadow: inset -1px 0 0 var(--color-line);
   }
 
   .panel {
@@ -355,6 +348,7 @@
     background: transparent;
     cursor: pointer;
     touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
   }
   .range::-webkit-slider-runnable-track {
     height: 6px;
@@ -378,19 +372,49 @@
   .range::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
+    box-sizing: border-box;
     width: 28px;
     height: 28px;
     margin-top: -11px;
     border-radius: 50%;
     border: 2px solid var(--color-navy);
     background: #fff;
+    transition: border-width 120ms ease-out;
   }
   .range::-moz-range-thumb {
-    width: 24px;
-    height: 24px;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     border: 2px solid var(--color-navy);
     background: #fff;
+    transition: border-width 120ms ease-out;
+  }
+  /* Keyboard focus rings the thumb, not the whole 44px hit area. */
+  .range:focus-visible {
+    outline: none;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+  .range:focus-visible::-moz-range-thumb {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+
+  /* Pressed: the ring thickens, so the thumb reads as held without a glow. */
+  .range:hover::-webkit-slider-thumb {
+    border-width: 3px;
+  }
+  .range:hover::-moz-range-thumb {
+    border-width: 3px;
+  }
+  .range:active::-webkit-slider-thumb {
+    border-width: 9px;
+  }
+  .range:active::-moz-range-thumb {
+    border-width: 9px;
   }
 
   /* Choice tile: label wrapping a visually hidden radio. */
@@ -432,4 +456,14 @@
   .choice:has(input:checked) .choice-mark {
     border: 7px solid var(--color-navy);
   }
+}
+
+/* Headlines balance their lines; lead copy and quotes avoid orphans. */
+h1,
+h2 {
+  text-wrap: balance;
+}
+.text-lead,
+blockquote p {
+  text-wrap: pretty;
 }

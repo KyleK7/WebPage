@@ -89,7 +89,7 @@ export default function ProgramTabs() {
       <div
         role="tablist"
         aria-label="Loan programs"
-        className="flex flex-wrap gap-2"
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 py-1.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
         onKeyDown={onKeyDown}
       >
         {programs.map((item, i) => {
@@ -106,18 +106,21 @@ export default function ProgramTabs() {
               aria-selected={selected}
               aria-controls={`${uid}-panel`}
               tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(i)}
-              className={`relative min-h-11 rounded-full px-5 font-semibold transition-colors duration-200 ${
+              onClick={(event) => {
+                setActive(i);
+                event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+              }}
+              className={`relative min-h-11 flex-none whitespace-nowrap rounded-full border px-5 font-semibold transition-colors duration-200 ${
                 selected
-                  ? "text-sand"
-                  : "border border-control bg-white text-navy hover:border-navy"
+                  ? "border-navy text-sand"
+                  : "border-control bg-white text-navy hover:border-navy"
               }`}
             >
               {selected && (
                 <motion.span
                   layoutId={`${uid}-pill`}
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-navy"
+                  className="absolute -inset-px rounded-full bg-navy"
                   transition={{ duration: reduce ? 0 : 0.26, ease: EASE }}
                 />
               )}

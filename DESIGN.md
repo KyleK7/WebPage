@@ -219,8 +219,8 @@ tabs.
 bar 12px from the bottom edge with two 48px buttons, Call/Text
 (`.btn-secondary`) and Get Pre-Approved (`.btn-primary`). Hidden on
 `/pre-approve`, where it would cover the form's own Back and Next buttons.
-Solid white with no blur; its drop shadow is the one shadow on the site,
-because it floats over page content. `SiteFooter` has `pb-24 md:pb-0` so
+Solid white with no blur and no shadow; a 1px `control` border separates
+it from the page behind. `SiteFooter` has `pb-24 md:pb-0` so
 the NMLS numbers, Equal Housing Lender mark and licensing text always
 scroll clear of the bar.
 
@@ -231,8 +231,25 @@ scroll clear of the bar.
   local), sand (reviews), sand-200 (closing call to action), footer. Loans
   runs sand, sand, sand-200 (table), white (coastal notes), sand, footer.
 - `.sticky-col` (loans comparison table): the pinned first column has a
-  1px `line` hairline on its right edge and, below 1024px where the table
-  scrolls sideways, a soft navy edge shadow. This and the mobile action
-  bar are the only shadows on the site.
+  1px `line` hairline on its right edge. Rows are `py-4` and tint to
+  `sand-200` on hover. There are no shadows anywhere on the site.
 - Loan program rows link to `/pre-approve?loan=<id>`, which attaches the
   choice to the request.
+
+## Fine typography and controls
+
+- `h1` and `h2` use `text-wrap: balance`; `.text-lead` and review quotes
+  use `text-wrap: pretty`. Both are set once in `app/globals.css`.
+- Every figure that can change is tabular: the whole calculator carries
+  `.nums`, as do table cells, the form's price readout and phone numbers.
+- **Portrait frame** (`Headshot`): a white mat (`p-2`) with a 1px `line`
+  border around a 4:5 arch, `999px` top radius, `20px` outer and `12px`
+  inner bottom radius. The name and licence chip overlaps the bottom 32px.
+- **Slider** (`.range`): 44px hit area, 6px track filled navy up to the
+  thumb, 28px white thumb with a 2px navy ring that thickens to 3px on
+  hover and 9px while pressed. No halo.
+- **Down payment label** shows the other unit in `muted` beside it, e.g.
+  "Down payment ($38,500)" in percent mode and "(10.0%)" in dollar mode.
+- **Program tabs** scroll sideways below 640px with the page's 20px edge
+  padding, and wrap from 640px up. Every tab has a 1px border so the
+  selected pill does not change size.

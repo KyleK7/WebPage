@@ -164,7 +164,7 @@ function PaymentRing({ parts, total }: { parts: Part[]; total: number }) {
   });
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[17rem]">
+    <div className="relative mx-auto aspect-square w-full max-w-[15rem]">
       <svg viewBox="0 0 120 120" aria-hidden="true" className="size-full -rotate-90">
         <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-navy-700)" strokeWidth="9" />
         {arcs.map((arc) => (
@@ -301,7 +301,7 @@ export default function PaymentCalculator() {
   };
 
   return (
-    <div className="grid overflow-clip rounded-panel border border-line lg:grid-cols-12">
+    <div className="nums grid overflow-clip rounded-panel border border-line lg:grid-cols-12">
       <form
         ref={formRef}
         className="grid gap-7 bg-white p-5 sm:p-8 lg:col-span-7"
@@ -338,9 +338,16 @@ export default function PaymentCalculator() {
         <div>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <label id={`${ids.down}-label`} htmlFor={ids.down} className="font-semibold text-navy">
-              Down payment
+              Down payment{" "}
+              <span className="nums font-normal text-muted">
+                (
+                {downMode === "percent"
+                  ? usd.format(down)
+                  : `${(Math.round(downPct * 10) / 10).toFixed(1)}%`}
+                )
+              </span>
             </label>
-            <div className="flex items-center gap-2">
+            <div className="ml-auto flex items-center gap-2">
               <div
                 role="group"
                 aria-label="Enter down payment as"
@@ -400,11 +407,6 @@ export default function PaymentCalculator() {
             step={0.5}
             valueText={`${downPct}% (${usd.format(down)})`}
           />
-          <p className="nums text-small text-muted">
-            {downMode === "percent"
-              ? `${usd.format(down)} down`
-              : `${(Math.round(downPct * 10) / 10).toFixed(1)}% of the price`}
-          </p>
         </div>
 
         {/* Interest rate */}
@@ -523,7 +525,7 @@ export default function PaymentCalculator() {
       </form>
 
       <div ref={resultsRef} className="on-dark bg-navy text-sand lg:col-span-5">
-       <div className="flex flex-col gap-8 p-5 sm:p-8 lg:sticky lg:top-[92px]">
+       <div className="flex flex-col gap-6 p-5 sm:p-8 lg:sticky lg:top-[92px]">
         <div>
           <PaymentRing parts={parts} total={total} />
           <p aria-live="polite" aria-atomic="true" className="sr-only">
@@ -531,11 +533,11 @@ export default function PaymentCalculator() {
           </p>
         </div>
 
-        <dl className="nums">
+        <dl className="nums border-t border-navy-700">
           {parts.map((part) => (
             <div
               key={part.label}
-              className="flex items-center justify-between gap-4 border-b border-navy-700 py-3"
+              className="flex items-center justify-between gap-4 border-b border-navy-700 py-2.5"
             >
               <dt className="flex items-center gap-2.5">
                 <span aria-hidden="true" className={`size-2.5 flex-none rounded-full ${part.dot}`} />
@@ -546,11 +548,11 @@ export default function PaymentCalculator() {
               </dd>
             </div>
           ))}
-          <div className="flex items-center justify-between gap-4 border-b border-navy-700 py-3 text-sand/80">
+          <div className="flex items-center justify-between gap-4 border-b border-navy-700 py-2.5 text-small text-sand/80">
             <dt>Down payment</dt>
             <dd className="font-semibold">{usd.format(down)}</dd>
           </div>
-          <div className="flex items-center justify-between gap-4 py-3 text-sand/80">
+          <div className="flex items-center justify-between gap-4 py-2.5 text-small text-sand/80">
             <dt>Loan amount</dt>
             <dd className="font-semibold">{usd.format(loan)}</dd>
           </div>

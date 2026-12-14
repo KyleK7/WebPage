@@ -19,7 +19,7 @@ export default function MobileActionBar() {
   return (
       <nav
         aria-label="Quick actions"
-        className="quick-actions fixed inset-x-3 bottom-3 z-40 grid grid-cols-2 gap-2 rounded-[18px] border border-line bg-white p-2 shadow-[0_10px_30px_-10px_rgba(16,42,67,0.45)] md:hidden"
+        className="quick-actions fixed inset-x-3 bottom-3 z-40 grid grid-cols-2 gap-2 rounded-[18px] border border-control bg-white p-2 md:hidden"
         style={{ marginBottom: "env(safe-area-inset-bottom)" }}
       >
         <a

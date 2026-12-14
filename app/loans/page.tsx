@@ -187,12 +187,12 @@ export default function LoansPage() {
               </thead>
               <tbody>
                 {programs.map((program) => (
-                  <tr key={program.id} className="border-t border-line align-top">
-                    <th scope="row" className="display sticky-col sticky left-0 z-10 bg-white px-4 py-5 text-lg font-medium text-navy lg:px-5 lg:text-xl">
+                  <tr key={program.id} className="group border-t border-line align-top transition-colors duration-150 hover:bg-sand-200">
+                    <th scope="row" className="display sticky-col sticky left-0 z-10 bg-white px-4 py-4 text-lg font-medium text-navy transition-colors duration-150 group-hover:bg-sand-200 lg:px-5 lg:text-xl">
                       {program.name}
                     </th>
                     {columns.map((column) => (
-                      <td key={column.key} className="nums px-5 py-5">
+                      <td key={column.key} className="nums px-5 py-4">
                         {program[column.key]}
                       </td>
                     ))}

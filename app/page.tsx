@@ -80,7 +80,7 @@ export default function Home() {
           <div className="min-w-0 lg:col-span-5">
             <div className="mx-auto max-w-[22rem] lg:mr-0">
               <Headshot className="mx-auto max-w-[17rem] sm:max-w-[19rem] lg:max-w-none" />
-              <div className="relative mx-auto -mt-10 max-w-[19rem] rounded-control border border-line bg-white px-5 py-4 lg:mx-5 lg:max-w-none">
+              <div className="relative mx-auto -mt-8 max-w-[15.5rem] rounded-control border border-line bg-white px-5 py-4 sm:max-w-[17rem] lg:mx-6 lg:max-w-none">
                 <p className="display break-words text-xl leading-tight text-navy">{site.name}</p>
                 <p className="mt-0.5 text-small text-muted">{site.title}</p>
                 <ul className="nums mt-3 grid gap-0.5 border-t border-line pt-3 text-small font-semibold text-navy">
