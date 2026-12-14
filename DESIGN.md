@@ -24,8 +24,6 @@ Still sample content, to replace before launch:
 - **Reviews** (`app/page.tsx`): three sample reviews with a visible
   "sample" notice. Swap in real borrower quotes, then set
   `SAMPLE_REVIEWS` to `false`.
-- **Portrait** (`components/Headshot.tsx`): a flat illustrated portrait in
-  the site's colours. Replace with the real photo at `public/headshot.jpg`.
 - **Booking** (`components/BookingPreview.tsx`): day and time are
   preferences sent to `/pre-approve?call=`; once `[CALENDLY_URL]` is a real
   link the button opens it instead.
