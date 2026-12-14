@@ -478,7 +478,7 @@ export default function PaymentCalculator() {
           {withEscrow && (
             <div className="mt-4 grid gap-4">
               <div className="flex items-center justify-between gap-4">
-                <label htmlFor={ids.tax}>Property tax, per year</label>
+                <label htmlFor={ids.tax}>Yearly property tax</label>
                 <NumberField
                   id={ids.tax}
                   value={taxRate}
@@ -490,7 +490,7 @@ export default function PaymentCalculator() {
                 />
               </div>
               <div className="flex items-center justify-between gap-4">
-                <label htmlFor={ids.ins}>Homeowners insurance, per year</label>
+                <label htmlFor={ids.ins}>Yearly insurance</label>
                 <NumberField
                   id={ids.ins}
                   value={insurance}

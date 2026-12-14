@@ -37,7 +37,8 @@ export default function PreApprovePage() {
             <div>
               <dt className="font-semibold text-navy">Who sees my answers?</dt>
               <dd className="mt-1">
-                {site.name} at {site.lender}. {site.nmls}.
+                {site.name} at {site.lender}.{" "}
+                <span className="whitespace-nowrap">{site.nmls}</span>.
               </dd>
             </div>
           </dl>

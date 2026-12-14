@@ -175,7 +175,7 @@ export default function Home() {
               </blockquote>
               <figcaption className="mt-4">
                 <span className="font-semibold text-navy">{reviews[0].name}</span>
-                <span className="text-muted">, closed in {reviews[0].city}</span>
+                <span className="block text-muted">Closed in {reviews[0].city}</span>
               </figcaption>
             </figure>
 
@@ -187,7 +187,7 @@ export default function Home() {
                   </blockquote>
                   <figcaption className="mt-3">
                     <span className="font-semibold text-navy">{review.name}</span>
-                    <span className="text-muted">, closed in {review.city}</span>
+                    <span className="block text-muted">Closed in {review.city}</span>
                   </figcaption>
                 </figure>
               ))}
