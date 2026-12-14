@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "frontend-design-audit": {
+      "commit": "40c9a5f91a523dc152deb789033ef556ca8fd252",
+      "computedHash": "c55e8a61f0fbe5606b60842f855648fa335326549547aa660ad9f1b80b115894",
+      "skillPath": ".claude/skills/frontend-design-audit/SKILL.md",
+      "source": "mistyhx/frontend-design-audit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
