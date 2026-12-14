@@ -140,8 +140,8 @@ export default function Home() {
 
       {/* Reviews and local edge */}
       <section id="reviews" className="section border-t border-line">
-        <div className="container-page">
-          <div>
+        <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
             <h2 className="display text-h2">What local borrowers say</h2>
 
             <figure className="mt-10">
@@ -167,20 +167,19 @@ export default function Home() {
                 </figure>
               ))}
             </div>
-
-            <figure className="mt-12 grid items-center gap-6 border-t border-line pt-8 sm:grid-cols-[minmax(0,17rem)_1fr]">
-              <ServiceAreaMap className="w-full max-w-[17rem]" />
-              <figcaption>
-                <h3 className="display text-h3">Based in Port Orange</h3>
-                <p className="mt-2 max-w-[36ch]">
-                  Closing loans up and down the Volusia County coast and
-                  inland to DeLand, with the same local title companies and
-                  agents each time.
-                </p>
-              </figcaption>
-            </figure>
           </div>
 
+          <figure className="grid items-center gap-6 self-start border-t border-line pt-8 sm:grid-cols-[minmax(0,15rem)_1fr] lg:col-span-5 lg:grid-cols-1 lg:rounded-panel lg:border lg:bg-white lg:p-8">
+            <ServiceAreaMap className="w-full max-w-[15rem] lg:mx-auto lg:max-w-[19rem]" />
+            <figcaption>
+              <h3 className="display text-h3">Based in Port Orange</h3>
+              <p className="mt-2 max-w-[40ch]">
+                Closing loans up and down the Volusia County coast and inland
+                to DeLand, with the same local title companies and agents
+                each time.
+              </p>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

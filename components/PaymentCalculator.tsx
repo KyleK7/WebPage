@@ -66,7 +66,7 @@ function NumberField({
   const parse = (text: string) => Number.parseFloat(text.replace(/[^0-9.]/g, ""));
 
   return (
-    <div className="relative w-[9.75rem] flex-none">
+    <div className="relative w-[8.5rem] flex-none min-[400px]:w-[9.75rem]">
       {prefix && (
         <span
           aria-hidden="true"
@@ -212,13 +212,33 @@ export default function PaymentCalculator() {
   const downBeforeVa = useRef<number | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
   const [resultsInView, setResultsInView] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [formInView, setFormInView] = useState(false);
+
+  // While the controls fill the screen on a phone, the total bar takes the
+  // place of the floating call / pre-approval bar instead of stacking on it.
+  useEffect(() => {
+    const node = formRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setFormInView(entry.isIntersecting),
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  const totalBarShown = formInView && !resultsInView;
+  useEffect(() => {
+    document.body.toggleAttribute("data-calc-total", totalBarShown);
+    return () => document.body.removeAttribute("data-calc-total");
+  }, [totalBarShown]);
 
   useEffect(() => {
     const node = resultsRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => setResultsInView(entry.isIntersecting),
-      { rootMargin: "0px 0px -160px 0px" },
+      { rootMargin: "0px 0px -72px 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -283,6 +303,7 @@ export default function PaymentCalculator() {
   return (
     <div className="grid overflow-clip rounded-panel border border-line lg:grid-cols-12">
       <form
+        ref={formRef}
         className="grid gap-7 bg-white p-5 sm:p-8 lg:col-span-7"
         onSubmit={(e) => e.preventDefault()}
         aria-label="Monthly payment calculator"
@@ -492,7 +513,7 @@ export default function PaymentCalculator() {
         {/* Phones: keep the total in view while the sliders move. */}
         <div
           aria-hidden="true"
-          className={`on-dark sticky bottom-[5.75rem] -mx-5 -mb-5 flex items-center justify-between gap-4 bg-navy px-5 py-3 text-sand transition-opacity duration-150 sm:-mx-8 sm:-mb-8 sm:px-8 md:bottom-0 lg:hidden ${resultsInView ? "opacity-0" : ""}`}
+          className={`on-dark sticky bottom-0 -mx-5 -mb-5 flex items-center justify-between gap-4 bg-navy px-5 py-3 text-sand transition-opacity duration-150 sm:-mx-8 sm:-mb-8 sm:px-8 lg:hidden ${totalBarShown ? "" : "opacity-0"}`}
         >
           <span className="text-small font-medium text-sand/80">
             Estimated monthly payment

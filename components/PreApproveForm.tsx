@@ -550,8 +550,16 @@ export default function PreApproveForm() {
                 <path d="M9 12l2.200 2.200L15 10.500" />
               </svg>
               <span>
-                No hard credit pull required to start &bull; Direct follow-up
-                from {site.name}
+                <span className="block sm:inline">
+                  No hard credit pull required to start
+                </span>
+                <span aria-hidden="true" className="hidden sm:inline">
+                  {" "}
+                  &bull;{" "}
+                </span>
+                <span className="block sm:inline">
+                  Direct follow-up from {site.name}
+                </span>
               </span>
             </p>
           </>
@@ -574,7 +582,7 @@ export default function PreApproveForm() {
       <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:justify-between">
         <button
           type="button"
-          className={`btn btn-secondary ${step === 0 ? "invisible" : ""}`}
+          className={`btn btn-secondary ${step === 0 ? "hidden sm:invisible sm:inline-flex" : ""}`}
           onClick={() => {
             setErrors({});
             setStep(Math.max(0, step - 1));

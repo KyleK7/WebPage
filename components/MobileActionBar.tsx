@@ -21,7 +21,7 @@ export default function MobileActionBar() {
       <div aria-hidden="true" className="h-[5.5rem] bg-navy md:hidden" />
       <nav
         aria-label="Quick actions"
-        className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-2 gap-2 rounded-[18px] border border-line bg-white/95 p-2 shadow-[0_10px_30px_-10px_rgba(16,42,67,0.45)] backdrop-blur md:hidden"
+        className="quick-actions fixed inset-x-3 bottom-3 z-40 grid grid-cols-2 gap-2 rounded-[18px] border border-line bg-white/95 p-2 shadow-[0_10px_30px_-10px_rgba(16,42,67,0.45)] backdrop-blur md:hidden"
         style={{ marginBottom: "env(safe-area-inset-bottom)" }}
       >
         <a
