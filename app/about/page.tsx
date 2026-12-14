@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import BookingPreview from "@/components/BookingPreview";
 import Headshot from "@/components/Headshot";
 import LocalEdgeBento from "@/components/LocalEdgeBento";
 import { site } from "@/lib/site";
@@ -48,7 +49,7 @@ export default function AboutPage() {
               <a href={site.smsHref} className="btn btn-secondary nums">
                 Text {site.phone}
               </a>
-              <a href={site.emailHref} className="btn btn-secondary break-all">
+              <a href={site.emailHref} className="btn btn-secondary break-words">
                 {site.email}
               </a>
             </div>
@@ -75,21 +76,8 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* Replace this block with the Calendly inline embed for [CALENDLY_URL]. */}
           <div className="lg:col-span-7">
-            <div className="flex min-h-[26rem] flex-col items-center justify-center gap-4 rounded-panel border-2 border-dashed border-muted/60 bg-white p-8 text-center">
-              <svg aria-hidden="true" className="text-teal" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="5" width="18" height="16" rx="2" />
-                <path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6" />
-              </svg>
-              <p className="display text-h3 text-navy">Booking calendar goes here</p>
-              <p className="max-w-[40ch] break-all text-muted">
-                Calendly embed for {site.calendlyUrl}
-              </p>
-              <a href={site.calendlyUrl} className="btn btn-secondary">
-                Open the booking page
-              </a>
-            </div>
+            <BookingPreview />
           </div>
         </div>
       </section>

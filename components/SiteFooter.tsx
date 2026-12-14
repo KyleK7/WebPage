@@ -36,7 +36,7 @@ export default function SiteFooter() {
               </li>
               <li>
                 <a
-                  className="link inline-flex min-h-11 items-center break-all"
+                  className="link inline-flex min-h-11 items-center break-words"
                   href={site.emailHref}
                 >
                   {site.email}

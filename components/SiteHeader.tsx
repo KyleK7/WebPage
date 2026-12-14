@@ -46,7 +46,7 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-sand">
       <div className="container-page flex min-h-[68px] items-center justify-between gap-2 min-[360px]:gap-4">
-        <Link href="/" className="min-w-0 py-2 leading-tight">
+        <Link href="/" className="flex min-h-11 min-w-0 flex-col justify-center py-2 leading-tight">
           <span className="display line-clamp-2 text-sm leading-tight text-navy [overflow-wrap:anywhere] min-[360px]:text-base sm:text-xl">
             {site.name}
           </span>

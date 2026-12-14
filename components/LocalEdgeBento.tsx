@@ -85,7 +85,7 @@ export default function LocalEdgeBento({ id }: { id?: string }) {
               </p>
               <a
                 href={site.phoneHref}
-                className="nums link mt-auto inline-flex min-h-11 items-center self-start break-all pt-3 font-semibold"
+                className="nums link mt-auto inline-flex min-h-11 items-center self-start break-words pt-3 font-semibold"
               >
                 {site.phone}
               </a>

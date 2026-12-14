@@ -23,11 +23,29 @@ const steps = [
   },
 ];
 
-// Replace with real borrower reviews. The city labels show the mix to aim for.
+// Sample placeholder reviews — swap with verified borrower quotes before launch
+// Set SAMPLE_REVIEWS to false once every quote below is a real borrower's
+// own words; that removes the on-page "sample" notice.
+const SAMPLE_REVIEWS = true;
 const reviews = [
-  { quote: "[REVIEW_1_QUOTE]", name: "[REVIEW_1_NAME]", city: "Port Orange" },
-  { quote: "[REVIEW_2_QUOTE]", name: "[REVIEW_2_NAME]", city: "New Smyrna Beach" },
-  { quote: "[REVIEW_3_QUOTE]", name: "[REVIEW_3_NAME]", city: "Ormond Beach" },
+  {
+    quote:
+      "Kyle walked us through the flood and wind insurance numbers before we made an offer, so the payment we closed on was the one we had planned for.",
+    name: "Danielle R.",
+    city: "Port Orange",
+  },
+  {
+    quote:
+      "Our condo needed extra HOA paperwork. He chased it down himself and we still closed on the date in the contract.",
+    name: "Marcus and Jen T.",
+    city: "New Smyrna Beach",
+  },
+  {
+    quote:
+      "I texted on a Sunday about a house we had just seen, and had an updated letter for our agent that afternoon.",
+    name: "Carol W.",
+    city: "Ormond Beach",
+  },
 ];
 
 export default function Home() {
@@ -61,11 +79,11 @@ export default function Home() {
 
           <div className="min-w-0 lg:col-span-5">
             <div className="mx-auto max-w-[22rem] lg:mr-0">
-              <Headshot />
-              <div className="relative mx-4 -mt-6 rounded-control border border-line bg-white px-5 py-4">
-                <p className="display break-words text-xl text-navy">{site.name}</p>
-                <p className="text-small text-muted">{site.title}</p>
-                <ul className="nums mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-3 text-small font-semibold text-navy">
+              <Headshot className="mx-auto max-w-[17rem] sm:max-w-[19rem] lg:max-w-none" />
+              <div className="relative mx-auto -mt-10 max-w-[19rem] rounded-control border border-line bg-white px-5 py-4 lg:mx-5 lg:max-w-none">
+                <p className="display break-words text-xl leading-tight text-navy">{site.name}</p>
+                <p className="mt-0.5 text-small text-muted">{site.title}</p>
+                <ul className="nums mt-3 grid gap-0.5 border-t border-line pt-3 text-small font-semibold text-navy">
                   <li className="min-w-0 break-words">{site.nmls}</li>
                   <li className="min-w-0 break-words">{site.lender}</li>
                 </ul>
@@ -138,11 +156,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Reviews and local edge */}
-      <section id="reviews" className="section border-t border-line">
+      <LocalEdgeBento id="why-local" />
+
+      {/* Reviews and service area */}
+      <section id="reviews" className="section">
         <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <h2 className="display text-h2">What local borrowers say</h2>
+            {SAMPLE_REVIEWS && (
+              <p className="mt-4 inline-block rounded-control bg-teal-100 px-3 py-1.5 text-small font-semibold text-navy">
+                Sample reviews shown for layout. Real borrower reviews go here.
+              </p>
+            )}
 
             <figure className="mt-10">
               <blockquote className="display text-[clamp(1.5rem,2.6vw,2rem)] leading-snug text-navy">
@@ -169,21 +194,22 @@ export default function Home() {
             </div>
           </div>
 
-          <figure className="grid items-center gap-6 self-start border-t border-line pt-8 sm:grid-cols-[minmax(0,15rem)_1fr] lg:col-span-5 lg:grid-cols-1 lg:rounded-panel lg:border lg:bg-white lg:p-8">
+          <aside
+            aria-labelledby="service-area-heading"
+            className="grid items-center gap-6 self-start border-t border-line pt-8 sm:grid-cols-[minmax(0,15rem)_1fr] lg:col-span-5 lg:grid-cols-1 lg:rounded-panel lg:border lg:bg-white lg:p-8"
+          >
             <ServiceAreaMap className="w-full max-w-[15rem] lg:mx-auto lg:max-w-[19rem]" />
-            <figcaption>
-              <h3 className="display text-h3">Based in Port Orange</h3>
+            <div>
+              <h3 id="service-area-heading" className="display text-h3">Based in Port Orange</h3>
               <p className="mt-2 max-w-[40ch]">
                 Closing loans up and down the Volusia County coast and inland
                 to DeLand, with the same local title companies and agents
                 each time.
               </p>
-            </figcaption>
-          </figure>
+            </div>
+          </aside>
         </div>
       </section>
-
-      <LocalEdgeBento id="why-local" />
 
       {/* Closing call to action */}
       <section className="section bg-sand-200">

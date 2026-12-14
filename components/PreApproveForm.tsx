@@ -53,6 +53,33 @@ const termLabels: Record<string, string> = {
   va30: "VA 30-Yr",
 };
 
+const loanLabels: Record<string, string> = {
+  conventional: "Conventional",
+  va: "VA",
+  fha: "FHA",
+  jumbo: "Jumbo",
+  "self-employed": "Self-Employed / DSCR",
+};
+
+/** Reads a loan choice (`?loan=`) or a call request (`?call=`), or null. */
+function readContext(search: string): Partial<Answers> | null {
+  const params = new URLSearchParams(search);
+  const loanId = params.get("loan") ?? "";
+  const loan = loanLabels[loanId];
+  const call = params.get("call") ?? "";
+  if (loan) {
+    return {
+      scenario: `Interested in a ${loan} loan`,
+      ...(loanId === "va" ? { downPayment: "0% VA" } : {}),
+      ...(loanId === "fha" ? { downPayment: "3%–3.5%" } : {}),
+    };
+  }
+  if (/^(Mon|Tue|Wed|Thu|Fri|Sat) \d{1,2}:\d{2} [AP]M$/.test(call)) {
+    return { scenario: `Requested a 15-minute call: ${call.replace(" ", " at ")}` };
+  }
+  return null;
+}
+
 /** Turns the calculator's link into pre-filled answers, or null. */
 function readScenario(search: string): Partial<Answers> | null {
   const params = new URLSearchParams(search);
@@ -211,7 +238,8 @@ export default function PreApproveForm() {
     const frame = requestAnimationFrame(() => {
       try {
         // Arriving from the calculator's "Send Me This Scenario" button.
-        const fromCalculator = readScenario(window.location.search);
+        const fromCalculator =
+          readScenario(window.location.search) ?? readContext(window.location.search);
         if (fromCalculator) {
           setAnswers((prev) => ({ ...prev, ...fromCalculator }));
           window.history.replaceState(null, "", window.location.pathname);
@@ -398,7 +426,7 @@ export default function PreApproveForm() {
       {answers.scenario && (
         <div className="mt-6 rounded-control bg-teal-100 px-4 py-3">
           <p className="text-small font-semibold text-navy">
-            Your calculator numbers are attached
+            Attached to your request
           </p>
           <p className="nums mt-1 text-small">{answers.scenario}</p>
           <button
@@ -406,7 +434,7 @@ export default function PreApproveForm() {
             className="link mt-1 inline-flex min-h-11 items-center text-small text-navy"
             onClick={() => setAnswers((prev) => ({ ...prev, scenario: "" }))}
           >
-            Remove these numbers
+            Remove this
           </button>
         </div>
       )}

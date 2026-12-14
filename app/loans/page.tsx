@@ -9,8 +9,8 @@ export const metadata: Metadata = {
     "Conventional, VA, FHA, jumbo and self-employed / DSCR loans compared for Volusia County buyers: down payment, credit, mortgage insurance and who each one suits.",
 };
 
-// Typical programme guidelines. Lender overlays vary — confirm against
-// [LENDER_NAME]'s current guidelines before launch.
+// Typical programme guidelines. Lender overlays vary, so check these
+// against your lender's current guidelines before launch.
 const programs = [
   {
     id: "conventional",
@@ -18,7 +18,7 @@ const programs = [
     figure: "3%",
     figureLabel: "minimum down",
     summary:
-      "The most flexible loan for buyers with solid credit. It works for a primary home, a second home at the beach, or a rental.",
+      "The flexible choice for solid credit. Works for a primary home, a beach second home or a rental.",
     down: "3% on a primary home; 10% on a second home; 15% and up on a rental",
     credit: "Stricter. Usually a 620 score or higher, with better pricing as scores rise",
     insurance: "Monthly PMI (private mortgage insurance) under 20% down. It comes off once you reach 20% equity",
@@ -30,7 +30,7 @@ const programs = [
     figure: "0%",
     figureLabel: "minimum down",
     summary:
-      "Earned by service. Finance the full price with no monthly mortgage insurance, for veterans, active duty and eligible surviving spouses.",
+      "Nothing down and no monthly mortgage insurance, for veterans, active duty and eligible spouses.",
     down: "0% for eligible borrowers",
     credit: "Flexible. The VA sets no minimum score; lenders set their own",
     insurance: "No monthly PMI. A one-time funding fee that can be financed, waived for veterans with a service-connected disability",
@@ -42,7 +42,7 @@ const programs = [
     figure: "3.5%",
     figureLabel: "minimum down",
     summary:
-      "A government-insured loan with forgiving credit rules. Popular with first-time buyers, and gift funds can cover the down payment.",
+      "Forgiving credit rules for first-time buyers. Gift funds can cover the down payment.",
     down: "3.5% with a 580 score or higher",
     credit: "Most flexible. Lower scores allowed, and more of your income can go to debts",
     insurance: "An upfront premium plus a monthly premium (MIP), usually for the life of the loan",
@@ -54,7 +54,7 @@ const programs = [
     figure: "10%",
     figureLabel: "typical minimum down",
     summary:
-      "For loans above $832,750, the 2026 conforming limit in Volusia County: oceanfront homes, larger properties and high-value condos.",
+      "For loans above $832,750, the 2026 Volusia County limit. Oceanfront homes and high-value condos.",
     down: "Usually 10% to 20%",
     credit: "Strictest. Often a 700 score or higher, plus cash reserves after closing",
     insurance: "Varies by lender. Often none with 20% down",
@@ -66,7 +66,7 @@ const programs = [
     figure: "10%",
     figureLabel: "typical minimum down",
     summary:
-      "Qualify on bank statements instead of tax returns, or on the rent a property earns compared with its payment (a DSCR loan) instead of your personal income.",
+      "Qualify on bank statements instead of tax returns, or on a rental's income (DSCR) instead of yours.",
     down: "Usually 10% to 25%",
     credit: "Moderate. Score minimums vary by lender; rates run higher than standard loans",
     insurance: "Usually none",
@@ -124,22 +124,22 @@ export default function LoansPage() {
                 className="scroll-mt-24 border-b border-line first:border-t"
               >
                 <Link
-                  href="/pre-approve"
-                  className="group grid gap-x-10 gap-y-4 py-8 lg:grid-cols-12 lg:items-center"
+                  href={`/pre-approve?loan=${program.id}`}
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 gap-y-2 py-7 lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:py-8"
                 >
-                  <div className="order-2 lg:order-none lg:col-span-3">
-                    <p className="display nums text-[clamp(2.25rem,4vw,3rem)] leading-none text-navy">
+                  <div className="col-start-2 row-start-1 text-right lg:col-span-2 lg:col-start-auto lg:row-start-auto lg:text-left">
+                    <p className="display nums text-[clamp(2rem,4vw,3rem)] leading-none text-navy">
                       {program.figure}
                     </p>
                     <p className="mt-1 text-small text-muted">{program.figureLabel}</p>
                   </div>
-                  <div className="order-1 lg:order-none lg:col-span-7">
-                    <h3 className="display text-[1.75rem] leading-tight transition-colors group-hover:text-terracotta-700">
+                  <div className="contents lg:col-span-7 lg:block">
+                    <h3 className="display col-start-1 row-start-1 min-w-0 self-center text-[1.75rem] leading-tight transition-colors duration-150 group-hover:text-terracotta-700">
                       {program.name}
                     </h3>
-                    <p className="mt-2 max-w-[56ch]">{program.summary}</p>
+                    <p className="col-span-2 row-start-2 max-w-[52ch] lg:mt-2">{program.summary}</p>
                   </div>
-                  <p className="order-3 font-semibold text-navy underline decoration-[1.5px] underline-offset-4 group-hover:text-terracotta-700 lg:order-none lg:col-span-2 lg:text-right">
+                  <p className="col-span-2 row-start-3 inline-flex min-h-11 items-center font-semibold text-navy underline decoration-[1.5px] underline-offset-4 transition-colors duration-150 group-hover:text-terracotta-700 lg:col-span-3 lg:row-start-auto lg:justify-end">
                     Get pre-approved
                     <span className="sr-only"> for a {program.name} loan</span>
                   </p>
@@ -151,7 +151,7 @@ export default function LoansPage() {
       </section>
 
       {/* Comparison */}
-      <section className="section border-y border-line bg-sand-200">
+      <section className="section border-t border-line bg-sand-200">
         <div className="container-page">
           <h2 className="display text-h2">Side by side</h2>
           <p className="mt-4 max-w-[60ch] text-muted">
@@ -175,7 +175,7 @@ export default function LoansPage() {
               </caption>
               <thead>
                 <tr className="bg-navy text-sand">
-                  <th scope="col" className="sticky left-0 z-10 w-[8.5rem] bg-navy px-4 py-4 font-semibold lg:w-[16%] lg:px-5">
+                  <th scope="col" className="sticky-col sticky left-0 z-10 w-[8.5rem] bg-navy px-4 py-4 font-semibold lg:w-[16%] lg:px-5">
                     Loan
                   </th>
                   {columns.map((column) => (
@@ -188,7 +188,7 @@ export default function LoansPage() {
               <tbody>
                 {programs.map((program) => (
                   <tr key={program.id} className="border-t border-line align-top">
-                    <th scope="row" className="display sticky left-0 z-10 border-r border-line bg-white px-4 py-5 text-lg font-medium text-navy lg:px-5 lg:text-xl">
+                    <th scope="row" className="display sticky-col sticky left-0 z-10 bg-white px-4 py-5 text-lg font-medium text-navy lg:px-5 lg:text-xl">
                       {program.name}
                     </th>
                     {columns.map((column) => (
@@ -205,20 +205,20 @@ export default function LoansPage() {
       </section>
 
       {/* Coastal notes */}
-      <section className="on-dark section bg-navy text-sand">
+      <section className="section border-b border-line bg-white">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <h2 className="display text-h2">Florida &amp; Coastal Buyer Notes</h2>
-            <p className="mt-4 text-lead text-sand/80">
+            <p className="mt-4 text-lead">
               Three costs catch buyers off guard here. {site.name} puts all
               three on the table early in pre-approval.
             </p>
           </div>
           <ul className="lg:col-span-8">
             {coastalNotes.map((note) => (
-              <li key={note.title} className="border-b border-navy-700 py-6 first:border-t">
+              <li key={note.title} className="border-b border-line py-6 first:border-t">
                 <h3 className="display text-h3">{note.title}</h3>
-                <p className="mt-2 max-w-[58ch] text-sand/80">{note.body}</p>
+                <p className="mt-2 max-w-[58ch]">{note.body}</p>
               </li>
             ))}
           </ul>

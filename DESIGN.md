@@ -5,12 +5,12 @@ The source of truth for every route. Tokens are mirrored in
 
 ## Brand placeholders
 
-Search-and-replace these exact strings across the project before launch.
-They are defined once in `lib/site.ts` and rendered everywhere from there.
+The loan officer's name is set: Kyle Kling (`site.name`, `site.firstName`).
+Replace the remaining bracketed strings before launch. They are defined
+once in `lib/site.ts` and rendered everywhere from there.
 
 | Placeholder             | Meaning                                  |
 | ----------------------- | ---------------------------------------- |
-| `[LOAN_OFFICER_NAME]`   | Loan officer's full name                 |
 | `[LENDER_NAME]`         | Company / lender                         |
 | `[INDIVIDUAL_NMLS]`     | Shown as `NMLS #[INDIVIDUAL_NMLS]`       |
 | `[COMPANY_NMLS]`        | Shown as `Company NMLS #[COMPANY_NMLS]`  |
@@ -18,7 +18,17 @@ They are defined once in `lib/site.ts` and rendered everywhere from there.
 | `[EMAIL_ADDRESS]`       | Direct email                             |
 | `[LICENSED_STATES]`     | States the officer is licensed in        |
 | `[CALENDLY_URL]`        | 15-minute strategy call booking link     |
-| `[REVIEW_n_QUOTE]`, `[REVIEW_n_NAME]` | Real borrower reviews (n = 1–3) |
+
+Still sample content, to replace before launch:
+
+- **Reviews** (`app/page.tsx`): three sample reviews with a visible
+  "sample" notice. Swap in real borrower quotes, then set
+  `SAMPLE_REVIEWS` to `false`.
+- **Portrait** (`components/Headshot.tsx`): a flat illustrated portrait in
+  the site's colours. Replace with the real photo at `public/headshot.jpg`.
+- **Booking** (`components/BookingPreview.tsx`): day and time are
+  preferences sent to `/pre-approve?call=`; once `[CALENDLY_URL]` is a real
+  link the button opens it instead.
 
 Fixed copy: title "Senior Mortgage Loan Officer"; primary market
 "Port Orange & Volusia County, FL".
@@ -215,3 +225,16 @@ Solid white with no blur; its drop shadow is the one shadow on the site,
 because it floats over page content. `SiteFooter` has `pb-24 md:pb-0` so
 the NMLS numbers, Equal Housing Lender mark and licensing text always
 scroll clear of the bar.
+
+## Section rhythm and the pinned table column
+
+- Navy is used for one band per page plus the footer, and never directly
+  before the footer. Home runs sand, sand, sand-200, sand, navy (why
+  local), sand (reviews), sand-200 (closing call to action), footer. Loans
+  runs sand, sand, sand-200 (table), white (coastal notes), sand, footer.
+- `.sticky-col` (loans comparison table): the pinned first column has a
+  1px `line` hairline on its right edge and, below 1024px where the table
+  scrolls sideways, a soft navy edge shadow. This and the mobile action
+  bar are the only shadows on the site.
+- Loan program rows link to `/pre-approve?loan=<id>`, which attaches the
+  choice to the request.

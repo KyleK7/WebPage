@@ -28,7 +28,7 @@ export default function MobileActionBar() {
           className="btn btn-secondary min-w-0 px-3 text-[0.9375rem]"
         >
           <MessageCircle aria-hidden="true" className="size-[1.125rem] flex-none" />
-          <span className="truncate">Call/Text {site.name}</span>
+          <span className="truncate">Call/Text {site.firstName}</span>
         </a>
         <Link href="/pre-approve" className="btn btn-primary min-w-0 px-3 text-[0.9375rem]">
           Get Pre-Approved
