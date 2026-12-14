@@ -20,7 +20,7 @@ export function EqualHousingMark({ className = "" }: { className?: string }) {
 
 export default function SiteFooter() {
   return (
-    <footer className="on-dark bg-navy text-sand">
+    <footer className="on-dark bg-navy pb-24 text-sand md:pb-0">
       <div className="container-page section">
         <div className="grid gap-12 lg:grid-cols-12">
           <address className="not-italic lg:col-span-5">

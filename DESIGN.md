@@ -55,7 +55,8 @@ Rules
   sand use `terracotta-700`, never `terracotta` (4.3:1 fails AA).
 - Body text is `ink` on sand, `sand` on navy. Secondary text is `muted` on
   sand, `sand` at 80% on navy. Nothing lighter.
-- No gradients as decoration, no purple, no glass, no bank blue.
+- No gradients as decoration, no purple, no glass, no blur or glow, no
+  bank blue.
 - Shadows: none. Separation comes from hairlines and the sand/navy/white
   surfaces.
 
@@ -190,16 +191,16 @@ VA loan. The row stays visible at $0 so the change is noticeable.
 | Ring segments             | Arc length and position                  | 300ms |
 | Loan program tabs         | Navy pill slides to the chosen tab       | 260ms |
 | `Reveal`                  | Fade up 14px, once, on entering view     | 320ms |
-| `.btn` press              | Scale to 0.97                            | 120ms |
-| `.bento-tile` hover       | Lift 3px, brighter border                | 250ms |
+| `.btn` press              | `transform: scale(0.97)` on `:active`    | 120ms |
+| `.bento-tile` hover       | Lift 3px, border lightens to sand at 55% | 250ms |
 
 `Reveal` is for the process steps and the bento tiles only. Everything
 respects `prefers-reduced-motion` by rendering the end state.
 
-**Bento tiles** (`.bento-tile`, `LocalEdgeBento`): the only glass on the
-site. White at 6% over navy with a 16% white border and a 14px backdrop
-blur, on the navy "why local" section, which has soft teal and terracotta
-glows behind it. Grid is six columns from `md`: one wide tile, one tall
+**Bento tiles** (`.bento-tile`, `LocalEdgeBento`): flat tiles on the navy
+"why local" section. A 1px `navy-700` (`#243B53`) hairline border, no
+fill, no backdrop blur, no shadow and nothing glowing behind them; type is
+`sand`, body copy `sand` at 80%. Grid is six columns from `md`: one wide tile, one tall
 tile spanning two rows, two small tiles.
 
 **Loan program tabs** (`ProgramTabs`): pill tabs, 44px tall, navy when
@@ -210,3 +211,7 @@ tabs.
 bar 12px from the bottom edge with two 48px buttons, Call/Text
 (`.btn-secondary`) and Get Pre-Approved (`.btn-primary`). Hidden on
 `/pre-approve`, where it would cover the form's own Back and Next buttons.
+Solid white with no blur; its drop shadow is the one shadow on the site,
+because it floats over page content. `SiteFooter` has `pb-24 md:pb-0` so
+the NMLS numbers, Equal Housing Lender mark and licensing text always
+scroll clear of the bar.

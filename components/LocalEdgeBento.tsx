@@ -4,19 +4,13 @@ import { Reveal } from "@/components/Motion";
 import { site } from "@/lib/site";
 
 /**
- * Four reasons to use a local lender, as an uneven grid of glass tiles on
- * navy. Shared by the home and About pages.
+ * Four reasons to use a local lender, as an uneven grid of flat, hairline-
+ * bordered tiles on navy. Shared by the home and About pages.
  */
 export default function LocalEdgeBento({ id }: { id?: string }) {
   return (
-    <section id={id} className="on-dark section relative overflow-clip bg-navy text-sand">
-      {/* Soft colour behind the tiles so their glass has something to blur. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-24 top-1/4 size-[26rem] rounded-full bg-teal/30 blur-3xl" />
-        <div className="absolute -right-20 bottom-0 size-[22rem] rounded-full bg-terracotta/20 blur-3xl" />
-      </div>
-
-      <div className="container-page relative">
+    <section id={id} className="on-dark section bg-navy text-sand">
+      <div className="container-page">
         <h2 className="display max-w-[20ch] text-h2">
           Why Local Beats Online Call Centers
         </h2>
@@ -51,7 +45,7 @@ export default function LocalEdgeBento({ id }: { id?: string }) {
                 Port Orange &amp; Volusia County agents recognize{" "}
                 {site.lender} closes on time.
               </p>
-              <ul className="nums mt-auto grid gap-2 border-t border-white/15 pt-5 text-small font-semibold">
+              <ul className="nums mt-auto grid gap-2 border-t border-navy-700 pt-5 text-small font-semibold">
                 {["Ormond Beach", "Daytona Beach", "Port Orange", "New Smyrna Beach", "DeLand"].map(
                   (town) => (
                     <li key={town} className="flex items-center gap-2.5">
