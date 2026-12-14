@@ -1,32 +1,49 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  axes: ["opsz"],
 });
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} | Home loans`,
+  title: {
+    default: `${site.name} | Home loans in ${site.market}`,
+    template: `%s | ${site.name}`,
+  },
   description:
-    "See which home loan fits your situation, how much cash you need and what the monthly payment looks like.",
+    "Clear, stress-free home financing in Port Orange, Daytona Beach and Volusia County. Local pre-approvals and direct communication with your loan officer.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${sourceSerif.variable} antialiased`}
+      className={`${fraunces.variable} ${dmSans.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

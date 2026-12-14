@@ -1,0 +1,453 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+
+import { site } from "@/lib/site";
+
+const goals = ["Buying a Home", "Refinancing", "Investment / DSCR Property"];
+const propertyTypes = ["Single-Family Home", "Condo/Townhome", "Multi-Family"];
+const cities = [
+  "Port Orange",
+  "Daytona Beach",
+  "New Smyrna Beach",
+  "Ormond Beach",
+  "DeLand",
+  "Other FL",
+];
+const downPayments = ["0% VA", "3%–3.5%", "5%–10%", "20%+"];
+const timelines = [
+  "Under contract / Making offers now",
+  "1–3 months",
+  "Just researching",
+];
+
+const PRICE = { min: 200000, max: 1500000, step: 25000 };
+const stepTitles = [
+  "What are you looking to do?",
+  "What kind of property, and where?",
+  "Price, down payment and timing",
+  "Where should we send your next steps?",
+];
+
+type Answers = {
+  goal: string;
+  propertyType: string;
+  city: string;
+  price: number;
+  downPayment: string;
+  timeline: string;
+  name: string;
+  phone: string;
+  email: string;
+};
+
+type Errors = Partial<Record<keyof Answers | "form", string>>;
+
+const formatPrice = (price: number) =>
+  price >= PRICE.max
+    ? "$1.5M+"
+    : price >= 1000000
+      ? `$${(price / 1000000).toFixed(price % 100000 === 0 ? 1 : 3).replace(/0+$/, "").replace(/\.$/, "")}M`
+      : `$${Math.round(price / 1000)}k`;
+
+function ChoiceGroup({
+  legend,
+  name,
+  options,
+  value,
+  onChange,
+  error,
+  columns = 1,
+}: {
+  legend: string;
+  name: string;
+  options: string[];
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+  columns?: 1 | 2;
+}) {
+  const errorId = `${name}-error`;
+  return (
+    <fieldset aria-describedby={error ? errorId : undefined}>
+      <legend className="font-semibold text-navy">{legend}</legend>
+      <div className={`mt-3 grid gap-3 ${columns === 2 ? "sm:grid-cols-2" : ""}`}>
+        {options.map((option) => (
+          <label key={option} className="choice">
+            <input
+              type="radio"
+              className="sr-only"
+              name={name}
+              value={option}
+              checked={value === option}
+              onChange={() => onChange(option)}
+            />
+            <span aria-hidden="true" className="choice-mark" />
+            <span>{option}</span>
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={errorId} role="alert" className="mt-2 text-small font-semibold text-terracotta-700">
+          {error}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
+function TextField({
+  label,
+  name,
+  type,
+  autoComplete,
+  inputMode,
+  value,
+  onChange,
+  error,
+}: {
+  label: string;
+  name: string;
+  type: string;
+  autoComplete: string;
+  inputMode?: "tel" | "email" | "text";
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+}) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="font-semibold text-navy">
+        {label}
+      </label>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        inputMode={inputMode}
+        className="field mt-2"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+      />
+      {error && (
+        <p id={`${id}-error`} role="alert" className="mt-2 text-small font-semibold text-terracotta-700">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default function PreApproveForm() {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<Answers>({
+    goal: "",
+    propertyType: "",
+    city: "",
+    price: 385000,
+    downPayment: "",
+    timeline: "",
+    name: "",
+    phone: "",
+    email: "",
+  });
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+
+  // Move focus to the step heading whenever the step (or screen) changes.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    headingRef.current?.focus();
+  }, [step, status]);
+
+  const set = <K extends keyof Answers>(key: K, value: Answers[K]) => {
+    setAnswers((prev) => ({ ...prev, [key]: value }));
+    setErrors((prev) => ({ ...prev, [key]: undefined, form: undefined }));
+  };
+
+  function validate(current: number): Errors {
+    const e: Errors = {};
+    if (current === 0 && !answers.goal) e.goal = "Choose one to continue.";
+    if (current === 1) {
+      if (!answers.propertyType) e.propertyType = "Choose a property type.";
+      if (!answers.city) e.city = "Choose a city.";
+    }
+    if (current === 2) {
+      if (!answers.downPayment) e.downPayment = "Choose a down payment range.";
+      if (!answers.timeline) e.timeline = "Choose a timeline.";
+    }
+    if (current === 3) {
+      if (answers.name.trim().length < 2) e.name = "Enter your full name.";
+      if (answers.phone.replace(/\D/g, "").length < 10)
+        e.phone = "Enter a 10-digit phone number.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email.trim()))
+        e.email = "Enter an email address, like name@example.com.";
+    }
+    return e;
+  }
+
+  async function next() {
+    const found = validate(step);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+    if (step < 3) {
+      setStep(step + 1);
+      return;
+    }
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/pre-approve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(answers),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      setStatus("done");
+    } catch {
+      setStatus("idle");
+      setErrors({
+        form: `Your request didn't send. Try again, or call or text ${site.phone}.`,
+      });
+    }
+  }
+
+  if (status === "done") {
+    const firstName = answers.name.trim().split(/\s+/)[0];
+    return (
+      <div className="panel border border-line bg-white text-center">
+        <span
+          aria-hidden="true"
+          className="mx-auto flex size-14 items-center justify-center rounded-full bg-teal-100 text-teal"
+        >
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12.5l4.500 4.500L19 7.500" />
+          </svg>
+        </span>
+        <h2 ref={headingRef} tabIndex={-1} className="display mt-5 text-h2 outline-none">
+          Request sent, {firstName}.
+        </h2>
+        <p className="mx-auto mt-4 max-w-[46ch] text-lead">
+          {site.name} will follow up directly by phone or email to go over
+          your numbers and next steps.
+        </p>
+        <div className="mx-auto mt-8 max-w-md rounded-control bg-sand-200 p-5">
+          <p className="font-semibold text-navy">
+            Need an offer letter today?
+          </p>
+          <p className="mt-1">Call or text and say you&rsquo;re making an offer.</p>
+          <a href={site.phoneHref} className="btn btn-primary nums mt-4 w-full">
+            Call or text {site.phone}
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  const fill = ((answers.price - PRICE.min) / (PRICE.max - PRICE.min)) * 100;
+
+  return (
+    <form
+      noValidate
+      className="panel border border-line bg-white"
+      onSubmit={(e) => {
+        e.preventDefault();
+        next();
+      }}
+    >
+      <div>
+        <div className="flex items-baseline justify-between gap-4 text-small font-semibold">
+          <p className="nums text-navy">Step {step + 1} of 4</p>
+          <p className="text-muted">About 3 minutes</p>
+        </div>
+        <div
+          role="progressbar"
+          aria-label="Pre-approval progress"
+          aria-valuemin={1}
+          aria-valuemax={4}
+          aria-valuenow={step + 1}
+          aria-valuetext={`Step ${step + 1} of 4`}
+          className="mt-3 h-2 overflow-hidden rounded-full bg-sand-200"
+        >
+          <div
+            className="h-full rounded-full bg-teal transition-[width] duration-200"
+            style={{ width: `${((step + 1) / 4) * 100}%` }}
+          />
+        </div>
+      </div>
+
+      <h2 ref={headingRef} tabIndex={-1} className="display mt-8 text-h2 outline-none">
+        {stepTitles[step]}
+      </h2>
+
+      <div className="mt-8 grid gap-8">
+        {step === 0 && (
+          <ChoiceGroup
+            legend="Your goal"
+            name="goal"
+            options={goals}
+            value={answers.goal}
+            onChange={(v) => set("goal", v)}
+            error={errors.goal}
+          />
+        )}
+
+        {step === 1 && (
+          <>
+            <ChoiceGroup
+              legend="Property type"
+              name="propertyType"
+              options={propertyTypes}
+              value={answers.propertyType}
+              onChange={(v) => set("propertyType", v)}
+              error={errors.propertyType}
+            />
+            {answers.propertyType === "Condo/Townhome" && (
+              <p className="-mt-4 rounded-control bg-teal-100 px-4 py-3 text-small text-navy">
+                We verify Florida condo/HOA and flood requirements early, so
+                there are no surprises after you&rsquo;re under contract.
+              </p>
+            )}
+            <ChoiceGroup
+              legend="Target city"
+              name="city"
+              options={cities}
+              value={answers.city}
+              onChange={(v) => set("city", v)}
+              error={errors.city}
+              columns={2}
+            />
+          </>
+        )}
+
+        {step === 2 && (
+          <>
+            <div>
+              <div className="flex items-baseline justify-between gap-4">
+                <label htmlFor="price" className="font-semibold text-navy">
+                  Estimated purchase price
+                </label>
+                <output
+                  htmlFor="price"
+                  className="display nums min-w-[5.5ch] text-right text-[1.75rem] leading-none text-navy"
+                >
+                  {formatPrice(answers.price)}
+                </output>
+              </div>
+              <input
+                id="price"
+                type="range"
+                className="range mt-2"
+                min={PRICE.min}
+                max={PRICE.max}
+                step={PRICE.step}
+                value={answers.price}
+                aria-valuetext={formatPrice(answers.price)}
+                onChange={(e) => set("price", Number(e.target.value))}
+                style={{ "--fill": `${fill}%` } as React.CSSProperties}
+              />
+              <div className="nums flex justify-between text-small text-muted">
+                <span>$200k</span>
+                <span>$1.5M+</span>
+              </div>
+            </div>
+            <ChoiceGroup
+              legend="Target down payment"
+              name="downPayment"
+              options={downPayments}
+              value={answers.downPayment}
+              onChange={(v) => set("downPayment", v)}
+              error={errors.downPayment}
+              columns={2}
+            />
+            <ChoiceGroup
+              legend="Buying timeline"
+              name="timeline"
+              options={timelines}
+              value={answers.timeline}
+              onChange={(v) => set("timeline", v)}
+              error={errors.timeline}
+            />
+          </>
+        )}
+
+        {step === 3 && (
+          <>
+            <TextField
+              label="Full name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              value={answers.name}
+              onChange={(v) => set("name", v)}
+              error={errors.name}
+            />
+            <TextField
+              label="Phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              value={answers.phone}
+              onChange={(v) => set("phone", v)}
+              error={errors.phone}
+            />
+            <TextField
+              label="Email"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={answers.email}
+              onChange={(v) => set("email", v)}
+              error={errors.email}
+            />
+            <p className="flex items-start gap-3 rounded-control bg-teal-100 px-4 py-3 text-small font-semibold text-navy">
+              <svg aria-hidden="true" className="mt-0.5 flex-none text-teal" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6l7-3Z" />
+                <path d="M9 12l2.200 2.200L15 10.500" />
+              </svg>
+              <span>
+                No hard credit pull required to start &bull; Direct follow-up
+                from {site.name}
+              </span>
+            </p>
+          </>
+        )}
+      </div>
+
+      {errors.form && (
+        <p role="alert" className="mt-6 rounded-control border border-terracotta-700 px-4 py-3 font-semibold text-terracotta-700">
+          {errors.form}
+        </p>
+      )}
+
+      <div className="mt-10 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:justify-between">
+        <button
+          type="button"
+          className={`btn btn-secondary ${step === 0 ? "invisible" : ""}`}
+          onClick={() => {
+            setErrors({});
+            setStep(Math.max(0, step - 1));
+          }}
+          disabled={status === "sending"}
+          aria-hidden={step === 0}
+          tabIndex={step === 0 ? -1 : undefined}
+        >
+          Back
+        </button>
+        <button type="submit" className="btn btn-primary sm:min-w-48" disabled={status === "sending"}>
+          {step < 3 ? "Next" : status === "sending" ? "Sending…" : "Send my request"}
+        </button>
+      </div>
+    </form>
+  );
+}

@@ -2,78 +2,72 @@
 
 /* Tokens mirror DESIGN.md — change them in both places. */
 @theme {
-  --color-mangrove: #0e3a36;
-  --color-port: #ff7f32;
-  --color-salt: #f1f6f3;
-  --color-seaglass: #bfe3dc;
-  --color-sun: #ffd166;
-  --color-tide: #1f5c56;
+  --color-navy: #102a43;
+  --color-navy-700: #243b53;
+  --color-sand: #faf8f5;
+  --color-sand-200: #f1ece4;
+  --color-line: #e3dbcf;
+  --color-ink: #1f2933;
+  --color-muted: #52606d;
+  --color-terracotta: #c05621;
+  --color-terracotta-700: #9c4221;
+  --color-teal: #2c7a7b;
+  --color-teal-100: #dcefec;
 
-  --font-display: var(--font-bricolage), "Arial Narrow", sans-serif;
-  --font-body: var(--font-source-serif), Georgia, serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
-  --text-hero: clamp(3.25rem, 10.5vw, 9rem);
-  --text-hero--line-height: 0.88;
-  --text-h2: clamp(2.25rem, 5vw, 4.25rem);
-  --text-h2--line-height: 0.95;
-  --text-h3: 1.75rem;
-  --text-h3--line-height: 1.1;
-  --text-lead: 1.375rem;
-  --text-lead--line-height: 1.45;
-  --text-body: 1.125rem;
+  --text-h1: clamp(2.5rem, 5.4vw, 4.5rem);
+  --text-h1--line-height: 1.04;
+  --text-h2: clamp(1.875rem, 3.4vw, 2.875rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.25;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.55;
+  --text-body: 1.0625rem;
   --text-body--line-height: 1.6;
-  --text-ui: 1rem;
-  --text-ui--line-height: 1.3;
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
 
-  --radius-panel: 28px;
-  --radius-tile: 12px;
-
-  --animate-sunrise: sunrise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-settle: settle 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
-
-  @keyframes sunrise {
-    from {
-      transform: translateY(55%);
-    }
-    to {
-      transform: translateY(0);
-    }
-  }
-  @keyframes settle {
-    from {
-      opacity: 0;
-      transform: translateY(0.25em);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  --radius-control: 10px;
+  --radius-panel: 20px;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
 
   body {
-    background: var(--color-salt);
-    color: var(--color-mangrove);
-    font-family: var(--font-body);
+    background: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: 1.6;
   }
 
+  h1,
+  h2,
+  h3 {
+    color: var(--color-navy);
+    text-wrap: balance;
+  }
+
+  .on-dark h1,
+  .on-dark h2,
+  .on-dark h3 {
+    color: var(--color-sand);
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-mangrove);
+    outline: 3px solid var(--color-navy);
     outline-offset: 3px;
   }
 
   .on-dark :focus-visible {
-    outline-color: var(--color-sun);
+    outline-color: var(--color-sand);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -92,80 +86,101 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 78rem;
+    max-width: 76rem;
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: 20px;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 32px;
+    }
+  }
+  @media (min-width: 1024px) {
     .container-page {
       padding-inline: 48px;
     }
   }
 
-  .display {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-stretch: 75%;
-    letter-spacing: -0.02em;
+  .section {
+    padding-block: 64px;
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 96px;
+    }
   }
 
-  .ui {
+  .display {
     font-family: var(--font-display);
-    font-size: var(--text-ui);
-    line-height: 1.3;
     font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .nums {
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     min-height: 48px;
-    padding: 12px 28px;
-    border-radius: 999px;
-    border: 2px solid transparent;
-    font-family: var(--font-display);
-    font-size: var(--text-ui);
+    padding: 12px 22px;
+    border-radius: var(--radius-control);
+    border: 1.5px solid transparent;
     font-weight: 600;
+    font-size: 1rem;
     line-height: 1.2;
     text-align: center;
+    cursor: pointer;
     transition:
       background-color 150ms,
       color 150ms,
       border-color 150ms;
   }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 
   .btn-primary {
-    background: var(--color-port);
-    color: var(--color-mangrove);
+    background: var(--color-terracotta);
+    color: #fff;
   }
-  .btn-primary:hover {
-    background: var(--color-sun);
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-terracotta-700);
   }
 
   .btn-secondary {
-    border-color: currentColor;
+    border-color: var(--color-navy);
+    color: var(--color-navy);
   }
-  .btn-secondary:hover {
-    background: var(--color-mangrove);
-    border-color: var(--color-mangrove);
-    color: var(--color-salt);
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--color-navy);
+    color: var(--color-sand);
   }
-  .on-dark .btn-secondary:hover {
-    background: var(--color-salt);
-    border-color: var(--color-salt);
-    color: var(--color-mangrove);
+  .on-dark .btn-secondary {
+    border-color: var(--color-sand);
+    color: var(--color-sand);
+  }
+  .on-dark .btn-secondary:hover:not(:disabled) {
+    background: var(--color-sand);
+    color: var(--color-navy);
   }
 
-  .link-quiet {
-    font-family: var(--font-display);
+  .link {
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
+    transition: color 150ms;
   }
-  .link-quiet:hover {
-    text-decoration-color: var(--color-port);
+  .link:hover {
+    color: var(--color-terracotta-700);
+  }
+  .on-dark .link:hover {
+    color: #fff;
   }
 
   .panel {
@@ -178,44 +193,133 @@
     }
   }
 
-  .pill {
-    min-height: 44px;
-    padding: 8px 18px;
-    border-radius: 999px;
-    border: 1.5px solid color-mix(in srgb, var(--color-mangrove) 25%, transparent);
-    font-family: var(--font-display);
-    font-size: var(--text-ui);
-    font-weight: 500;
-    line-height: 1.2;
-    transition:
-      background-color 150ms,
-      color 150ms;
-  }
-  .pill:hover {
-    background: color-mix(in srgb, var(--color-mangrove) 8%, transparent);
-  }
-  .pill[aria-selected="true"],
-  .pill[aria-pressed="true"] {
-    background: var(--color-mangrove);
-    border-color: var(--color-mangrove);
-    color: var(--color-salt);
-  }
-
   .field {
     width: 100%;
     min-height: 48px;
     padding: 10px 14px;
-    border-radius: var(--radius-tile);
-    border: 1.5px solid color-mix(in srgb, var(--color-mangrove) 30%, transparent);
-    background: white;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
+    border-radius: var(--radius-control);
+    border: 1.5px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
+    transition: border-color 150ms;
+  }
+  .field:hover {
+    border-color: var(--color-muted);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-terracotta-700);
   }
 
-  input[type="range"].slider {
+  /* Segmented control: a row of buttons with aria-pressed. */
+  .segment {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .segment:hover {
+    color: var(--color-navy);
+  }
+  .segment[aria-pressed="true"] {
+    background: var(--color-navy);
+    color: var(--color-sand);
+  }
+
+  /* Slider: 44px hit area, 28px thumb, track filled up to --fill. */
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
     width: 100%;
     height: 44px;
-    accent-color: var(--color-mangrove);
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--color-navy) var(--fill, 50%),
+      var(--color-line) var(--fill, 50%)
+    );
+  }
+  .range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-line);
+  }
+  .range::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-navy);
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+    border-radius: 50%;
+    border: 2px solid var(--color-navy);
+    background: #fff;
+  }
+  .range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--color-navy);
+    background: #fff;
+  }
+
+  /* Choice tile: label wrapping a visually hidden radio. */
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: var(--radius-control);
+    border: 1.5px solid var(--color-line);
+    background: #fff;
+    font-weight: 600;
+    color: var(--color-navy);
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      border-color 150ms;
+  }
+  .choice:hover {
+    border-color: var(--color-muted);
+  }
+  .choice:has(input:checked) {
+    border-color: var(--color-navy);
+    background: var(--color-teal-100);
+  }
+  .choice:has(input:focus-visible) {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+  .choice-mark {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-muted);
+    background: #fff;
+  }
+  .choice:has(input:checked) .choice-mark {
+    border: 7px solid var(--color-navy);
   }
 }

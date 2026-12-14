@@ -1,143 +1,151 @@
-# Design system
+# Design system — Coastal Editorial & Modern FinTech
 
-The source of truth for the landing page. Tokens here are mirrored in
-`app/globals.css` (`@theme`) — change them in both places. Business details
-(name, phone, licence numbers, reviews) live in `lib/site.ts`, not in the
-page.
+The source of truth for every route. Tokens are mirrored in
+`app/globals.css` (`@theme`); change them in both places.
+
+## Brand placeholders
+
+Search-and-replace these exact strings across the project before launch.
+They are defined once in `lib/site.ts` and rendered everywhere from there.
+
+| Placeholder             | Meaning                                  |
+| ----------------------- | ---------------------------------------- |
+| `[LOAN_OFFICER_NAME]`   | Loan officer's full name                 |
+| `[LENDER_NAME]`         | Company / lender                         |
+| `[INDIVIDUAL_NMLS]`     | Shown as `NMLS #[INDIVIDUAL_NMLS]`       |
+| `[COMPANY_NMLS]`        | Shown as `Company NMLS #[COMPANY_NMLS]`  |
+| `[PHONE_NUMBER]`        | Call and text number                     |
+| `[EMAIL_ADDRESS]`       | Direct email                             |
+| `[LICENSED_STATES]`     | States the officer is licensed in        |
+| `[CALENDLY_URL]`        | 15-minute strategy call booking link     |
+| `[REVIEW_n_QUOTE]`, `[REVIEW_n_NAME]` | Real borrower reviews (n = 1–3) |
+
+Fixed copy: title "Senior Mortgage Loan Officer"; primary market
+"Port Orange & Volusia County, FL".
 
 ## Who this is for
 
-- **Subject:** an independent mortgage brokerage on Florida's Atlantic coast.
-- **Audience:** home buyers — first-time buyers, veterans, condo buyers,
-  self-employed borrowers, people building.
-- **The page's job:** get a visitor to start an application or call.
-- **The edge over competitors:** local broker sites are mostly menus of loan
-  acronyms. This one answers the buyer's two real questions on the page
-  itself: which loan fits me, and what will it cost a month.
-
-## Concept: sunrise over the Atlantic, printed like a citrus crate label
-
-An east-facing coast and a citrus-growing state. The identity borrows from
-old Florida citrus crate labels and A1A motel signs: flat, saturated colour
-blocks, a heavy condensed grotesque, a half-sun on a horizon. Flat ink, no
-gradients, no glass, no drop shadows.
-
-**The one bold thing** is the hero: a mangrove-green field with a huge orange
-half-sun rising on the horizon behind the headline. Everything below it is
-quiet and flat.
+- **Subject:** one named loan officer serving Port Orange, Daytona Beach and
+  Greater Volusia County, Florida.
+- **Audience:** local home buyers, veterans, self-employed borrowers and
+  investors, mostly on a phone.
+- **The site's job:** start a pre-approval, or call/text directly.
+- **Tone:** authoritative, warm, trustworthy. A person, not a bank.
 
 ## Colour
 
-| Token       | Hex       | Use                                                       |
-| ----------- | --------- | --------------------------------------------------------- |
-| `mangrove`  | `#0E3A36` | Hero/footer fields, all text on light surfaces            |
-| `port`      | `#FF7F32` | Primary actions, the sun, selected states. Never body text|
-| `salt`      | `#F1F6F3` | Page background (cool, not cream), text on mangrove       |
-| `seaglass`  | `#BFE3DC` | Secondary surfaces, panels, hover on light                |
-| `sun`       | `#FFD166` | Small highlights only (focus ring on dark, key figures)   |
-| `tide`      | `#1F5C56` | Borders/dividers on mangrove, muted fills on dark         |
+| Token            | Hex       | Use                                                     |
+| ---------------- | --------- | ------------------------------------------------------- |
+| `navy`           | `#102A43` | Headlines, dark sections, footer, selected states       |
+| `navy-700`       | `#243B53` | Borders and muted fills on navy                         |
+| `sand`           | `#FAF8F5` | Page background; text on navy                           |
+| `sand-200`       | `#F1ECE4` | Quiet panels on sand                                    |
+| `line`           | `#E3DBCF` | Hairlines and input borders                             |
+| `ink`            | `#1F2933` | Body text                                               |
+| `muted`          | `#52606D` | Secondary text (6.0:1 on sand)                          |
+| `terracotta`     | `#C05621` | Primary CTA fill only (white text, 4.6:1)               |
+| `terracotta-700` | `#9C4221` | CTA hover; terracotta used as text on sand (6.2:1)      |
+| `teal`           | `#2C7A7B` | Secondary accent: confirmations, progress, data marks   |
+| `teal-100`       | `#DCEFEC` | Reassurance and note backgrounds                        |
 
 Rules
 
-- Text is `mangrove` on light surfaces and `salt` on `mangrove`. No greys:
-  muted text is `mangrove` at 70% opacity (`salt` at 75% on dark).
-- `port` buttons carry `mangrove` text (contrast ≈ 4.9:1). Never white on port.
-- No gradients, no shadows. Depth comes from colour blocks sitting next to
-  each other.
-- One `port` action per viewport where possible.
+- Terracotta fill is reserved for the one primary action in view. As text on
+  sand use `terracotta-700`, never `terracotta` (4.3:1 fails AA).
+- Body text is `ink` on sand, `sand` on navy. Secondary text is `muted` on
+  sand, `sand` at 80% on navy. Nothing lighter.
+- No gradients as decoration, no purple, no glass, no bank blue.
+- Shadows: none. Separation comes from hairlines and the sand/navy/white
+  surfaces.
 
 ## Type
 
-Two families, clearly different jobs.
+| Role                      | Family       | Notes                                           |
+| ------------------------- | ------------ | ----------------------------------------------- |
+| Headlines, quotes, figures| **Fraunces** (variable, optical size) | Weight 500; `letter-spacing: -0.015em` |
+| Body, UI, numbers         | **DM Sans** (variable) | 400 / 500 / 600; tabular numerals for any figure |
 
-| Role            | Family                 | Notes                                             |
-| --------------- | ---------------------- | ------------------------------------------------- |
-| Display, UI, numbers | **Bricolage Grotesque** (variable: `wght`, `wdth`, `opsz`) | Headlines at weight 800, width 75 (condensed). UI at 500–600, width 100. |
-| Body / long copy | **Source Serif 4**     | 400, with 600 for emphasis. Line-height 1.6.      |
-
-Scale (ratio ≈ 1.333, rem):
-
-| Step      | Size                           | Line-height | Use                     |
-| --------- | ------------------------------ | ----------- | ----------------------- |
-| `hero`    | `clamp(3.25rem, 10.5vw, 9rem)` | 0.88        | Hero headline only      |
-| `h2`      | `clamp(2.25rem, 5vw, 4.25rem)` | 0.95        | Section headlines       |
-| `h3`      | `1.75rem`                      | 1.1         | Panel titles            |
-| `lead`    | `1.375rem`                     | 1.45        | Intro paragraphs (serif)|
-| `body`    | `1.125rem`                     | 1.6         | Default copy (serif)    |
-| `ui`      | `1rem`                         | 1.3         | Buttons, tabs, labels   |
-| `small`   | `0.875rem`                     | 1.5         | Legal, footnotes        |
+| Step    | Size                             | Line-height | Use                      |
+| ------- | -------------------------------- | ----------- | ------------------------ |
+| `h1`    | `clamp(2.5rem, 5.4vw, 4.5rem)`   | 1.04        | Page headline            |
+| `h2`    | `clamp(1.875rem, 3.4vw, 2.875rem)` | 1.1       | Section headline         |
+| `h3`    | `1.375rem`                       | 1.25        | Item titles              |
+| `lead`  | `1.1875rem`                      | 1.55        | Intro paragraphs         |
+| `body`  | `1.0625rem`                      | 1.6         | Default copy             |
+| `small` | `0.875rem`                       | 1.5         | Legal, helper text       |
 
 Rules
 
-- Sentence case everywhere. No all-caps labels, no letter-spaced eyebrows.
-- Headlines: `letter-spacing: -0.02em`; don't colour or italicise one word.
-- Body measure ≤ 62ch. Left-aligned throughout; nothing is centred.
-- Figures in tables and the estimator use `font-variant-numeric: tabular-nums`.
+- Sentence case for body and headings. No letter-spaced all-caps eyebrows.
+- Measure ≤ 64ch. Left-aligned; nothing is centred except the confirmation
+  screen.
+- Every number that can change (calculator, sliders, tables) uses
+  `font-variant-numeric: tabular-nums` and sits in a fixed-width box so
+  nothing shifts while dragging.
 
 ## Spacing and layout
 
-- 4px base. Use the steps `4 8 12 16 24 32 48 64 96 128`.
-- Container: `max-width: 78rem`, side padding `24px` (mobile) / `48px` (≥768px).
-- Section rhythm: `96px` top and bottom on desktop, `64px` on mobile.
-- 12-column grid on desktop with deliberately uneven splits (7/5, 5/7, 4/8).
-  No three-equal-column rows of cards.
-- Sections change background colour edge to edge (mangrove → salt → seaglass
-  → salt → mangrove) instead of using divider lines.
+- 4px base. Steps: `4 8 12 16 24 32 48 64 96`.
+- Container: `max-width: 76rem`; side padding `20px` → `32px` (≥640) →
+  `48px` (≥1024).
+- Section padding: `64px` mobile, `96px` desktop, top and bottom. Every
+  section uses the `.section` class; do not hand-tune per section.
+- 12-column grid with uneven splits (7/5, 5/7). Avoid three identical cards
+  in a row; similar items become rows with hairlines, a table, or one
+  featured item plus a list.
 
 ## Shape
 
-| Thing            | Radius  |
-| ---------------- | ------- |
-| Buttons, tabs    | `999px` |
-| Large panels     | `28px`  |
-| Inputs, small tiles | `12px` |
+| Thing                 | Radius                              |
+| --------------------- | ----------------------------------- |
+| Buttons, inputs       | `10px`                              |
+| Panels                | `20px`                              |
+| Headshot frame        | Arch: `999px` top, `20px` bottom    |
 
-The hero sun is a true half-circle. Nothing else is circular.
+## Components
 
-## Buttons
+**Buttons** (`.btn`): min-height 48px, 600 weight, `10px` radius.
 
-| Variant     | Look                                                          | Use                          |
-| ----------- | ------------------------------------------------------------- | ---------------------------- |
-| `primary`   | `port` fill, `mangrove` text, weight 600, `14px 28px` padding  | Start an application          |
-| `secondary` | Transparent, 2px border in current text colour                | Call / text, see rates        |
-| `quiet`     | Text only, 2px underline offset 4px                           | Inline links                  |
+| Variant         | Look                                      | Use                         |
+| --------------- | ----------------------------------------- | --------------------------- |
+| `.btn-primary`  | Terracotta fill, white text               | Get pre-approved            |
+| `.btn-secondary`| 1.5px navy outline (sand outline on navy) | Calculate payment, call     |
+| `.link`         | Underlined, `terracotta-700` on hover     | Inline links                |
 
-- Hover: primary shifts to `sun`; secondary fills with its border colour and
-  inverts text. 150ms colour transition only — nothing moves or scales.
-- Focus: 3px outline, `mangrove` on light / `sun` on dark, 3px offset.
-- Labels say what happens: "Start my application", "Call or text us".
-  No arrows appended to labels.
-- Minimum hit area 44px.
+Hover changes colour only (150ms). Focus is a 3px outline with 3px offset,
+navy on light surfaces and sand on navy.
 
-## Panels (cards)
+**Sticky navigation** (`SiteHeader`): sand background with a hairline,
+wordmark, four links, click-to-call, primary CTA. Below 1024px the links
+fold into a menu; the CTA stays visible.
 
-- A panel is a flat colour block with `28px` radius and `32px` padding
-  (`24px` mobile). No border and no shadow when it sits on a different
-  colour; a 1.5px `mangrove`/15% border only when it sits on its own colour.
-- Panels are never repeated as a row of identical cards. Lists of similar
-  things are tabs, tables, or stacked rows separated by a 1.5px rule.
+**Panels** (`.panel`): `20px` radius, `24px`/`32px` padding. White with a
+hairline on sand, or solid navy. No shadow.
 
-## Selectors (tabs)
+**Choice tiles** (pre-approval steps): a real radio input inside a label,
+min-height 56px, hairline border; selected = navy border + `teal-100` fill +
+check mark.
 
-- Pill buttons in a wrapping row. Unselected: transparent with 1.5px
-  `mangrove`/25% border. Selected: `mangrove` fill, `salt` text.
-- Proper `tablist` / `tab` / `tabpanel` roles and arrow-key movement.
+**Sliders** (`.range`): 44px tall hit area, 28px thumb, 6px track filled
+navy up to the thumb. Always paired with a typed input.
+
+**Trust badge**: `NMLS #[INDIVIDUAL_NMLS]` and `[LENDER_NAME]` on a hairline
+chip beside the headshot.
+
+**Compliance footer** (`SiteFooter`): navy. Contact block, both NMLS numbers,
+Equal Housing Lender mark, NMLS Consumer Access link, licensing disclaimer.
+Identical on every route.
 
 ## Motion
 
-- One orchestrated moment: on load the sun rises over the horizon (900ms,
-  ease-out) and the headline settles. Nothing else animates on scroll.
-- Motion in response to an action (switching tabs, moving a slider) is
-  instant or ≤150ms.
-- `prefers-reduced-motion: reduce` removes the sunrise.
+- Transitions only in response to an action, 150ms, colour or opacity.
+- The pre-approval progress bar animates width over 200ms.
+- `prefers-reduced-motion: reduce` removes all of it.
 
 ## Voice
 
-- Plain, local, direct. Say what a thing is, not how great it is.
-- Use real programme numbers (3% down, 3.5% down). Never invent rates,
-  fees, ratings or review counts.
-- Reviews are our own clients' words, quoted exactly. Never borrow another
-  company's reviews, claims or licence numbers.
-- Never mention or disparage a competitor on the page.
-- Any payment estimate states that it's principal and interest only and
-  not a loan offer.
+- Plain and local. "Monthly payment", not "PITI".
+- Buttons say what happens: "Start 3-Minute Pre-Approval", "Calculate
+  Payment".
+- Reviews must be real borrowers' words. Until then the placeholders show.
+- Estimates are labelled as estimates, with what's left out.
