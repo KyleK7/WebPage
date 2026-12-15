@@ -1,0 +1,553 @@
+@import "tailwindcss";
+
+/* Tokens mirror DESIGN.md — change them in both places. */
+@theme {
+  /* Survey plat: drafting film, survey ink, a red stake flag. */
+  --color-plat: #15302b; /* survey ink: headings, dark bands */
+  --color-plat-700: #2c4a44; /* hairlines on survey ink */
+  --color-film: #eaf0f1; /* drafting film: page background */
+  --color-film-200: #dce6e6; /* alternate bands */
+  --color-line: #c3d2d0; /* dividers on light */
+  --color-lotline: #9fb7b4; /* drawn lot lines, never text */
+  --color-control: #6b807b; /* input and toggle borders */
+  --color-ink: #17231f; /* body text */
+  --color-muted: #4a5b57; /* secondary text */
+  --color-stake: #c8402b; /* stake flag: primary button fill only */
+  --color-stake-700: #a3321f; /* stake red as text, hover */
+  --color-field: #2f6b5f; /* field green: progress, positive marks */
+  --color-field-100: #d5e7e1; /* field green tint: notes */
+  /* Chart tints, for marks on survey ink only */
+  --color-chart-tax: #8fcbbe;
+  --color-chart-insurance: #eba27f;
+  --color-chart-pmi: #afc3bf;
+
+  --font-display: var(--font-schibsted), system-ui, sans-serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+
+  --text-h1: clamp(2.375rem, 5vw, 4rem);
+  --text-h1--line-height: 1.04;
+  --text-h2: clamp(1.875rem, 3.4vw, 2.875rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.25;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.55;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --radius-control: 4px;
+  --radius-panel: 6px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-film);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-plat);
+    text-wrap: balance;
+  }
+
+  .on-dark h1,
+  .on-dark h2,
+  .on-dark h3 {
+    color: var(--color-film);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-plat);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-film);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 32px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 48px;
+    }
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 96px;
+    }
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  /* Static numbers: lining, normal width. */
+  .nums {
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Numbers that change in place: tabular digits, normal-width punctuation
+     (see components/Figure.tsx). */
+  .tnum {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .tnum .p {
+    font-variant-numeric: proportional-nums lining-nums;
+  }
+
+  /* Large figures that change while a slider moves. Pair with .tnum. */
+  .figure {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .hero {
+    padding-block: 48px;
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      padding-block: 80px;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: var(--radius-control);
+    border: 1.5px solid transparent;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      border-color 150ms;
+  }
+  .btn {
+    transition:
+      background-color 200ms ease-out,
+      color 200ms ease-out,
+      border-color 200ms ease-out,
+      transform 120ms ease-out;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active:not(:disabled) {
+      transform: none;
+    }
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn[aria-busy="true"] {
+    opacity: 1;
+    cursor: progress;
+  }
+
+  .btn-plat {
+    background: var(--color-plat);
+    color: var(--color-film);
+  }
+  .btn-plat:hover:not(:disabled) {
+    background: var(--color-plat-700);
+  }
+
+  .btn-primary {
+    background: var(--color-stake);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-stake-700);
+  }
+
+  .btn-secondary {
+    border-color: var(--color-plat);
+    color: var(--color-plat);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--color-plat);
+    color: var(--color-film);
+  }
+  .on-dark .btn-secondary {
+    border-color: var(--color-film);
+    color: var(--color-film);
+  }
+  .on-dark .btn-secondary:hover:not(:disabled) {
+    background: var(--color-film);
+    color: var(--color-plat);
+  }
+
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 150ms;
+  }
+  .link:hover {
+    color: var(--color-stake-700);
+  }
+  .on-dark .link:hover {
+    color: #fff;
+  }
+
+  /* Phones: steps aside while the calculator's own total bar is showing. */
+  .quick-actions {
+    transition:
+      transform 250ms ease-out,
+      opacity 200ms ease-out,
+      visibility 0s;
+  }
+  body[data-calc-total] .quick-actions {
+    transform: translateY(140%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 250ms ease-out,
+      opacity 200ms ease-out,
+      visibility 0s 250ms;
+  }
+
+  /* Flat tile with a hairline border, used only on the survey-ink "why local"
+     section. No fill, blur or shadow. */
+  .bento-tile {
+    border-radius: var(--radius-panel);
+    padding: 24px;
+    border: 1px solid var(--color-plat-700);
+    transition:
+      border-color 250ms ease-out,
+      transform 250ms ease-out;
+  }
+  @media (min-width: 640px) {
+    .bento-tile {
+      padding: 32px;
+    }
+  }
+  @media (hover: hover) {
+    .bento-tile:hover {
+      border-color: rgb(234 240 241 / 0.55);
+      transform: translateY(-3px);
+    }
+  }
+  .bento-tile:focus-within {
+    border-color: rgb(234 240 241 / 0.55);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bento-tile:hover {
+      transform: none;
+    }
+  }
+
+  /* Pinned first column of a sideways-scrolling table: a 1px hairline on
+     its right edge, drawn inset so it travels with the sticky cell. */
+  .sticky-col {
+    box-shadow: inset -1px 0 0 var(--color-line);
+  }
+
+  .panel {
+    border-radius: var(--radius-panel);
+    padding: 24px;
+  }
+  @media (min-width: 768px) {
+    .panel {
+      padding: 32px;
+    }
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: var(--radius-control);
+    border: 1.5px solid var(--color-control);
+    background: #fff;
+    color: var(--color-ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
+    transition: border-color 150ms;
+  }
+  .field:hover {
+    border-color: var(--color-plat);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-stake-700);
+  }
+
+  /* Segmented control: a row of buttons with aria-pressed. */
+  .segment {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .segment:hover {
+    color: var(--color-plat);
+  }
+  .segment[aria-pressed="true"] {
+    background: var(--color-plat);
+    color: var(--color-film);
+  }
+
+  /* Slider: 44px hit area, 28px thumb, track filled up to --fill. */
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--color-plat) var(--fill, 50%),
+      var(--color-line) var(--fill, 50%)
+    );
+  }
+  .range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-line);
+  }
+  .range::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-plat);
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+    border-radius: 50%;
+    border: 2px solid var(--color-plat);
+    background: #fff;
+    transition: border-width 120ms ease-out;
+  }
+  .range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--color-plat);
+    background: #fff;
+    transition: border-width 120ms ease-out;
+  }
+  /* Keyboard focus rings the thumb, not the whole 44px hit area. */
+  .range:focus-visible {
+    outline: none;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    outline: 3px solid var(--color-plat);
+    outline-offset: 3px;
+  }
+  .range:focus-visible::-moz-range-thumb {
+    outline: 3px solid var(--color-plat);
+    outline-offset: 3px;
+  }
+
+  /* Pressed: the ring thickens, so the thumb reads as held without a glow. */
+  .range:hover::-webkit-slider-thumb {
+    border-width: 3px;
+  }
+  .range:hover::-moz-range-thumb {
+    border-width: 3px;
+  }
+  .range:active::-webkit-slider-thumb {
+    border-width: 9px;
+  }
+  .range:active::-moz-range-thumb {
+    border-width: 9px;
+  }
+
+  /* Choice tile: label wrapping a visually hidden radio. */
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: var(--radius-control);
+    border: 1.5px solid var(--color-control);
+    background: #fff;
+    font-weight: 600;
+    color: var(--color-plat);
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      border-color 150ms;
+  }
+  .choice:hover {
+    border-color: var(--color-plat);
+  }
+  .choice:has(input:checked) {
+    border-color: var(--color-plat);
+    background: var(--color-field-100);
+  }
+  .choice:has(input:focus-visible) {
+    outline: 3px solid var(--color-plat);
+    outline-offset: 3px;
+  }
+  .choice-mark {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-muted);
+    background: #fff;
+  }
+  .choice:has(input:checked) .choice-mark {
+    border: 7px solid var(--color-plat);
+  }
+}
+
+/* Headlines balance their lines; lead copy and quotes avoid orphans. */
+h1,
+h2 {
+  text-wrap: balance;
+}
+.text-lead,
+blockquote p {
+  text-wrap: pretty;
+}
+
+/* A comparison row reached from a "See … in the comparison" link. */
+.compare-row:target,
+.compare-row:target > th {
+  background: var(--color-field-100);
+}
+
+/* Survey plat sheet: white paper with a faint drafting grid. */
+.plat-sheet {
+  background-image:
+    linear-gradient(var(--color-film) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-film) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* The one page-load moment: the lot line draws, the pins land, then the
+   payment appears. With reduced motion everything is simply there. */
+.plat-line {
+  stroke-dasharray: 1;
+  animation: plat-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+.plat-pin {
+  animation: plat-fade 200ms ease-out 900ms both;
+}
+.plat-figure {
+  animation: plat-fade 300ms ease-out 1050ms both;
+}
+@keyframes plat-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes plat-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Parcel frame for the portrait: survey pins at each corner. */
+.parcel {
+  position: relative;
+}
+.parcel::before,
+.parcel::after,
+.parcel > .pin-b::before,
+.parcel > .pin-b::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--color-plat);
+  background: white;
+}
+.parcel::before {
+  top: -6px;
+  left: -6px;
+  background: var(--color-stake);
+  border-color: var(--color-stake);
+}
+.parcel::after {
+  top: -6px;
+  right: -6px;
+}
+.parcel > .pin-b::before {
+  bottom: -6px;
+  left: -6px;
+}
+.parcel > .pin-b::after {
+  bottom: -6px;
+  right: -6px;
+}
