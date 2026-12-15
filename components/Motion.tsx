@@ -9,6 +9,8 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
+import { figureHtml } from "@/components/Figure";
+
 /** Shared timing: quick ease-out, never longer than 350ms. */
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -69,12 +71,15 @@ export function AnimatedNumber({
   }, [value, reduce, motionValue]);
 
   useMotionValueEvent(motionValue, "change", (latest) => {
-    if (ref.current) ref.current.textContent = format(Math.round(latest));
+    if (ref.current) ref.current.innerHTML = figureHtml(format(Math.round(latest)));
   });
 
   return (
-    <span ref={ref} className={className}>
-      {initial}
-    </span>
+    <span
+      ref={ref}
+      className={`tnum ${className ?? ""}`}
+      // Our own formatted number; figureHtml escapes everything else.
+      dangerouslySetInnerHTML={{ __html: figureHtml(initial) }}
+    />
   );
 }

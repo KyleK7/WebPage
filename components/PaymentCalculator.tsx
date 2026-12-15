@@ -4,7 +4,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
+import Figure from "@/components/Figure";
 import { AnimatedNumber, EASE } from "@/components/Motion";
+import { DEFAULTS, estimate, PMI_RATE, terms, type TermId } from "@/lib/payment";
 
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -18,28 +20,7 @@ const clamp = (n: number, min: number, max: number) =>
 const PRICE = { min: 100000, max: 2000000, step: 5000 };
 const DOWN_MAX = 60;
 const RATE = { min: 2, max: 12, step: 0.125 };
-// Yearly private mortgage insurance as a share of the loan. A mid-range
-// example; the real figure depends on credit score and down payment.
-const PMI_RATE = 0.5;
 const formatUsd = (n: number) => usd.format(n);
-
-const terms = [
-  { id: "fixed30", label: "30-yr fixed", years: 30 },
-  { id: "fixed15", label: "15-yr fixed", years: 15 },
-  { id: "va30", label: "VA 30-yr", years: 30 },
-] as const;
-type TermId = (typeof terms)[number]["id"];
-
-// The example the calculator opens on, and returns to on reset.
-const DEFAULTS = {
-  price: 385000,
-  downPct: 10,
-  rate: 6.5,
-  term: "fixed30" as TermId,
-  withEscrow: true,
-  taxRate: 1.5,
-  insurance: 4200,
-};
 
 /**
  * A typed number box. While focused it shows exactly what was typed; a
@@ -194,7 +175,7 @@ function Slider({
 /** Says when a typed number was out of range and had to be changed. */
 function FieldNote({ text }: { text?: string | null }) {
   return (
-    <p aria-live="polite" className="text-small font-semibold text-terracotta-700 empty:hidden">
+    <p aria-live="polite" className="text-small font-semibold text-stake-700 empty:hidden">
       {text}
     </p>
   );
@@ -216,7 +197,7 @@ function PaymentRing({ parts, total }: { parts: Part[]; total: number }) {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[15rem]">
       <svg viewBox="0 0 120 120" aria-hidden="true" className="size-full -rotate-90">
-        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-navy-700)" strokeWidth="9" />
+        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-plat-700)" strokeWidth="9" />
         {arcs.map((arc) => (
           <motion.circle
             key={arc.label}
@@ -237,7 +218,7 @@ function PaymentRing({ parts, total }: { parts: Part[]; total: number }) {
         ))}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <p className="text-small font-medium text-sand/80">Estimated monthly</p>
+        <p className="text-small font-medium text-film/80">Estimated monthly</p>
         <AnimatedNumber
           value={total}
           format={formatUsd}
@@ -327,24 +308,11 @@ export default function PaymentCalculator() {
     setTerm(next);
   }
 
-  const years = terms.find((t) => t.id === term)!.years;
-  const down = Math.round((price * downPct) / 100);
-  const loan = Math.max(0, price - down);
-  const monthlyRate = rate / 100 / 12;
-  const n = years * 12;
-  const principalInterest =
-    monthlyRate === 0
-      ? loan / n
-      : (loan * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -n));
-  const taxes = withEscrow ? (price * taxRate) / 100 / 12 : 0;
-  const insuranceMonthly = withEscrow ? insurance / 12 : 0;
-  // PMI applies under 20% down, and never on a VA loan.
-  const hasPmi = term !== "va30" && downPct < 20;
-  const pmi = hasPmi ? (loan * PMI_RATE) / 100 / 12 : 0;
-  const total = principalInterest + taxes + insuranceMonthly + pmi;
+  const { down, loan, principalInterest, taxes, insuranceMonthly, hasPmi, pmi, total } =
+    estimate({ price, downPct, rate, term, withEscrow, taxRate, insurance });
 
   const parts: Part[] = [
-    { label: "Principal & interest", value: principalInterest, color: "var(--color-sand)", dot: "bg-sand" },
+    { label: "Principal & interest", value: principalInterest, color: "var(--color-film)", dot: "bg-film" },
     ...(withEscrow
       ? [
           { label: "Property taxes", value: taxes, color: "var(--color-chart-tax)", dot: "bg-chart-tax" },
@@ -383,7 +351,7 @@ export default function PaymentCalculator() {
         {/* Home price */}
         <div>
           <div className="flex items-center justify-between gap-4">
-            <label id={`${ids.price}-label`} htmlFor={ids.price} className="font-semibold text-navy">
+            <label id={`${ids.price}-label`} htmlFor={ids.price} className="font-semibold text-plat">
               Home price
             </label>
             <NumberField
@@ -411,13 +379,17 @@ export default function PaymentCalculator() {
         {/* Down payment */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <label id={`${ids.down}-label`} htmlFor={ids.down} className="font-semibold text-navy">
+            <label id={`${ids.down}-label`} htmlFor={ids.down} className="font-semibold text-plat">
               Down payment{" "}
               <span className="nums font-normal text-muted">
                 (
-                {downMode === "percent"
-                  ? usd.format(down)
-                  : `${(Math.round(downPct * 10) / 10).toFixed(1)}%`}
+                <Figure
+                  text={
+                    downMode === "percent"
+                      ? usd.format(down)
+                      : `${(Math.round(downPct * 10) / 10).toFixed(1)}%`
+                  }
+                />
                 )
               </span>
             </label>
@@ -425,7 +397,7 @@ export default function PaymentCalculator() {
               <div
                 role="group"
                 aria-label="Enter down payment as"
-                className="flex rounded-control border border-control bg-sand p-0.5"
+                className="flex rounded-control border border-control bg-film p-0.5"
               >
                 <button
                   type="button"
@@ -489,7 +461,7 @@ export default function PaymentCalculator() {
         {/* Interest rate */}
         <div>
           <div className="flex items-center justify-between gap-4">
-            <label id={`${ids.rate}-label`} htmlFor={ids.rate} className="font-semibold text-navy">
+            <label id={`${ids.rate}-label`} htmlFor={ids.rate} className="font-semibold text-plat">
               Interest rate
             </label>
             <NumberField
@@ -521,8 +493,8 @@ export default function PaymentCalculator() {
 
         {/* Loan term */}
         <fieldset>
-          <legend className="font-semibold text-navy">Loan type and term</legend>
-          <div className="mt-2 grid grid-cols-3 rounded-control border border-control bg-sand p-0.5">
+          <legend className="font-semibold text-plat">Loan type and term</legend>
+          <div className="mt-2 grid grid-cols-3 rounded-control border border-control bg-film p-0.5">
             {terms.map((t) => (
               <button
                 key={t.id}
@@ -546,10 +518,10 @@ export default function PaymentCalculator() {
 
         {/* Taxes and insurance */}
         <div className="border-t border-line pt-6">
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold text-navy">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold text-plat">
             <input
               type="checkbox"
-              className="size-5 flex-none accent-navy"
+              className="size-5 flex-none accent-plat"
               checked={withEscrow}
               onChange={(e) => setWithEscrow(e.target.checked)}
               aria-describedby={ids.escrowHelp}
@@ -595,7 +567,7 @@ export default function PaymentCalculator() {
           {changed && (
             <button
               type="button"
-              className="link mt-2 inline-flex min-h-11 items-center text-small font-semibold text-navy"
+              className="link mt-2 inline-flex min-h-11 items-center text-small font-semibold text-plat"
               onClick={reset}
             >
               Reset to the example numbers
@@ -606,16 +578,16 @@ export default function PaymentCalculator() {
         {/* Phones: keep the total in view while the sliders move. */}
         <div
           aria-hidden="true"
-          className={`on-dark sticky bottom-0 -mx-5 -mb-5 flex items-center justify-between gap-4 bg-navy px-5 py-3 text-sand transition-opacity duration-150 sm:-mx-8 sm:-mb-8 sm:px-8 lg:hidden ${totalBarShown ? "" : "opacity-0"}`}
+          className={`on-dark sticky bottom-0 -mx-5 -mb-5 flex items-center justify-between gap-4 bg-plat px-5 py-3 text-film transition-opacity duration-150 sm:-mx-8 sm:-mb-8 sm:px-8 lg:hidden ${totalBarShown ? "" : "opacity-0"}`}
         >
-          <span className="text-small font-medium text-sand/80">
+          <span className="text-small font-medium text-film/80">
             Estimated monthly payment
           </span>
           <AnimatedNumber value={total} format={formatUsd} className="figure text-2xl leading-none" />
         </div>
       </form>
 
-      <div ref={resultsRef} className="on-dark bg-navy text-sand lg:col-span-5">
+      <div ref={resultsRef} className="on-dark bg-plat text-film lg:col-span-5">
        <div className="flex flex-col gap-6 p-5 sm:p-8 lg:sticky lg:top-[92px]">
         <div>
           <PaymentRing parts={parts} total={total} />
@@ -624,11 +596,11 @@ export default function PaymentCalculator() {
           </p>
         </div>
 
-        <dl className="nums border-t border-navy-700">
+        <dl className="nums border-t border-plat-700">
           {parts.map((part) => (
             <div
               key={part.label}
-              className="flex items-center justify-between gap-4 border-b border-navy-700 py-2.5"
+              className="flex items-center justify-between gap-4 border-b border-plat-700 py-2.5"
             >
               <dt className="flex items-center gap-2.5">
                 <span aria-hidden="true" className={`size-2.5 flex-none rounded-full ${part.dot}`} />
@@ -639,13 +611,13 @@ export default function PaymentCalculator() {
               </dd>
             </div>
           ))}
-          <div className="flex items-center justify-between gap-4 border-b border-navy-700 py-2.5 text-small text-sand/80">
+          <div className="flex items-center justify-between gap-4 border-b border-plat-700 py-2.5 text-small text-film/80">
             <dt>Down payment</dt>
-            <dd className="font-semibold">{usd.format(down)}</dd>
+            <dd className="font-semibold"><Figure text={usd.format(down)} /></dd>
           </div>
-          <div className="flex items-center justify-between gap-4 py-2.5 text-small text-sand/80">
+          <div className="flex items-center justify-between gap-4 py-2.5 text-small text-film/80">
             <dt>Loan amount</dt>
-            <dd className="font-semibold">{usd.format(loan)}</dd>
+            <dd className="font-semibold"><Figure text={usd.format(loan)} /></dd>
           </div>
         </dl>
 
@@ -653,7 +625,7 @@ export default function PaymentCalculator() {
           <Link href={`/pre-approve?${scenario}`} className="btn btn-primary">
             Send me this scenario
           </Link>
-          <p className="text-small text-sand/80">
+          <p className="text-small text-film/80">
             Opens the pre-approval form with these numbers filled in. An
             estimate, not a Loan Estimate or a commitment to lend.{" "}
             {hasPmi

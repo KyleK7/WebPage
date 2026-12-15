@@ -20,12 +20,12 @@ export default function ServiceAreaMap({ className = "" }: { className?: string 
       fontFamily="var(--font-sans)"
     >
       {/* Ocean */}
-      <path d="M190 0 C200 80 232 170 268 320 L340 320 L340 0 Z" fill="var(--color-teal-100)" />
+      <path d="M190 0 C200 80 232 170 268 320 L340 320 L340 0 Z" fill="var(--color-field-100)" />
       {/* Coastline */}
-      <path d="M190 0 C200 80 232 170 268 320" fill="none" stroke="var(--color-teal)" strokeWidth="2" />
+      <path d="M190 0 C200 80 232 170 268 320" fill="none" stroke="var(--color-field)" strokeWidth="2" />
       {/* Barrier island */}
-      <path d="M204 10 C214 86 244 172 280 310" fill="none" stroke="var(--color-teal)" strokeWidth="1.5" strokeDasharray="2 5" strokeLinecap="round" />
-      <text x="300" y="150" fontSize="12" fontWeight="600" fill="var(--color-teal)" transform="rotate(76 300 150)" textAnchor="middle">
+      <path d="M204 10 C214 86 244 172 280 310" fill="none" stroke="var(--color-field)" strokeWidth="1.5" strokeDasharray="2 5" strokeLinecap="round" />
+      <text x="300" y="150" fontSize="12" fontWeight="600" fill="var(--color-field)" transform="rotate(76 300 150)" textAnchor="middle">
         Atlantic Ocean
       </text>
       {/* Road inland to DeLand */}
@@ -37,8 +37,8 @@ export default function ServiceAreaMap({ className = "" }: { className?: string 
             cx={town.x}
             cy={town.y}
             r={town.home ? 8 : 5}
-            fill={town.home ? "var(--color-terracotta)" : "var(--color-navy)"}
-            stroke="var(--color-sand)"
+            fill={town.home ? "var(--color-stake)" : "var(--color-plat)"}
+            stroke="var(--color-film)"
             strokeWidth="2"
           />
           <text
@@ -47,7 +47,7 @@ export default function ServiceAreaMap({ className = "" }: { className?: string 
             textAnchor={town.inland ? "middle" : "end"}
             fontSize={town.home ? 16 : 14}
             fontWeight={town.home ? 700 : 600}
-            fill="var(--color-navy)"
+            fill="var(--color-plat)"
           >
             {town.name}
           </text>

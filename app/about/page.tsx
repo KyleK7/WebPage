@@ -24,7 +24,7 @@ export default function AboutPage() {
             <h1 className="display text-h1 break-words">
               Hi, I&rsquo;m {site.name}.
             </h1>
-            <p className="nums mt-4 font-semibold text-navy">
+            <p className="nums mt-4 font-semibold text-plat">
               {site.title} at {site.lender} &middot; {site.nmls}
             </p>
             <div className="mt-6 grid max-w-[62ch] gap-4 text-lead">
@@ -43,7 +43,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={site.phoneHref} className="btn btn-navy nums">
+              <a href={site.phoneHref} className="btn btn-plat nums">
                 Call {site.phone}
               </a>
               <a href={site.smsHref} className="btn btn-secondary nums">
@@ -59,7 +59,7 @@ export default function AboutPage() {
 
       <LocalEdgeBento />
 
-      <section id="book" className="section bg-sand-200">
+      <section id="book" className="section bg-film-200">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <h2 className="display text-h2">Book a 15-minute strategy call</h2>
@@ -70,7 +70,7 @@ export default function AboutPage() {
             </p>
             <p className="mt-6">
               Rather skip the call?{" "}
-              <Link href="/pre-approve" className="link inline-flex min-h-11 items-center text-navy">
+              <Link href="/pre-approve" className="link inline-flex min-h-11 items-center text-plat">
                 Start your pre-approval online
               </Link>
             </p>

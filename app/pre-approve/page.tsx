@@ -26,16 +26,16 @@ export default function PreApprovePage() {
         <div className="lg:col-span-5">
           <dl className="grid gap-5 border-t border-line pt-6">
             <div>
-              <dt className="font-semibold text-navy">Making an offer this week?</dt>
+              <dt className="font-semibold text-plat">Making an offer this week?</dt>
               <dd className="mt-1">
                 Skip the form.{" "}
-                <a href={site.phoneHref} className="link nums inline-flex min-h-11 items-center text-navy">
+                <a href={site.phoneHref} className="link nums inline-flex min-h-11 items-center text-plat">
                   Call or text {site.phone}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="font-semibold text-navy">Who sees my answers?</dt>
+              <dt className="font-semibold text-plat">Who sees my answers?</dt>
               <dd className="mt-1">
                 {site.name} at {site.lender}.{" "}
                 <span className="whitespace-nowrap">{site.nmls}</span>.

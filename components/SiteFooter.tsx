@@ -21,12 +21,12 @@ export function EqualHousingMark({ className = "" }: { className?: string }) {
 
 export default function SiteFooter() {
   return (
-    <footer className="on-dark bg-navy pb-24 text-sand md:pb-0">
+    <footer className="on-dark bg-plat pb-24 text-film md:pb-0">
       <div className="container-page section">
         <div className="grid gap-12 lg:grid-cols-12">
           <address className="not-italic lg:col-span-5">
             <p className="display text-h3">{site.name}</p>
-            <p className="mt-1 text-sand/80">
+            <p className="mt-1 text-film/80">
               {site.title}, {site.lender}
             </p>
             <ul className="mt-6 grid gap-1">
@@ -44,7 +44,7 @@ export default function SiteFooter() {
                 </a>
               </li>
             </ul>
-            <p className="mt-4 text-sand/80">
+            <p className="mt-4 text-film/80">
               Serving {site.market}. Licensed in {site.licensedStates}.
             </p>
           </address>
@@ -100,7 +100,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 grid max-w-[72ch] gap-3 border-t border-navy-700 pt-8 text-small text-sand/80">
+        <div className="mt-12 grid max-w-[72ch] gap-3 border-t border-plat-700 pt-8 text-small text-film/80">
           <p>
             {site.name}, {site.nmls}, is a mortgage loan originator with{" "}
             {site.lender}, {site.companyNmls}. {site.lender} is licensed to

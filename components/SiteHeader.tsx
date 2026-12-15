@@ -54,10 +54,10 @@ export default function SiteHeader() {
   }, [open]);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line bg-sand">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line bg-film">
       <div className="container-page flex min-h-[68px] items-center justify-between gap-2 min-[360px]:gap-4">
         <Link href="/" className="flex min-h-11 min-w-0 flex-col justify-center py-2 leading-tight">
-          <span className="display line-clamp-2 text-sm leading-tight text-navy [overflow-wrap:anywhere] min-[360px]:text-base sm:text-xl">
+          <span className="display line-clamp-2 text-sm leading-tight text-plat [overflow-wrap:anywhere] min-[360px]:text-base sm:text-xl">
             {site.name}
           </span>
           <span className="hidden truncate text-[0.8125rem] text-muted sm:block">
@@ -72,7 +72,7 @@ export default function SiteHeader() {
                 <Link
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className="inline-flex min-h-11 items-center px-1 text-navy transition-colors hover:text-terracotta-700 aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+                  className="inline-flex min-h-11 items-center px-1 text-plat transition-colors hover:text-stake-700 aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
                 >
                   {link.label}
                 </Link>
@@ -84,7 +84,7 @@ export default function SiteHeader() {
         <div className="flex flex-none items-center gap-2 sm:gap-4">
           <a
             href={site.phoneHref}
-            className="nums hidden min-h-11 min-w-11 items-center justify-center gap-2 text-[0.9375rem] font-semibold text-navy transition-colors hover:text-terracotta-700 lg:inline-flex"
+            className="nums hidden min-h-11 min-w-11 items-center justify-center gap-2 text-[0.9375rem] font-semibold text-plat transition-colors hover:text-stake-700 lg:inline-flex"
           >
             <PhoneIcon />
             <span className="sr-only xl:not-sr-only">
@@ -111,7 +111,7 @@ export default function SiteHeader() {
           <button
             type="button"
             ref={toggleRef}
-            className="inline-flex size-11 items-center justify-center rounded-control text-navy lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-control text-plat lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpenOn(open ? null : pathname)}
@@ -150,7 +150,7 @@ export default function SiteHeader() {
                 href={link.href}
                 onClick={() => setOpenOn(null)}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className="flex min-h-12 items-center text-navy aria-[current=page]:font-semibold"
+                className="flex min-h-12 items-center text-plat aria-[current=page]:font-semibold"
               >
                 {link.label}
               </Link>
@@ -159,7 +159,7 @@ export default function SiteHeader() {
           <li>
             <a
               href={site.phoneHref}
-              className="nums flex min-h-12 items-center gap-2 font-semibold text-navy"
+              className="nums flex min-h-12 items-center gap-2 font-semibold text-plat"
             >
               <PhoneIcon />
               Call or text {site.phone}

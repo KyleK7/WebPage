@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
+import Figure from "@/components/Figure";
 import { site } from "@/lib/site";
 
 const goals = ["Buying a home", "Refinancing", "Investment / DSCR property"];
@@ -159,7 +160,7 @@ function ChoiceGroup({
       aria-invalid={error ? true : undefined}
       aria-describedby={error ? errorId : undefined}
     >
-      <legend id={legendId} className="font-semibold text-navy">{legend}</legend>
+      <legend id={legendId} className="font-semibold text-plat">{legend}</legend>
       <div className={`mt-3 grid gap-3 ${columns === 2 ? "sm:grid-cols-2" : ""}`}>
         {options.map((option) => (
           <label key={option} className="choice">
@@ -177,7 +178,7 @@ function ChoiceGroup({
         ))}
       </div>
       {error && (
-        <p id={errorId} role="alert" className="mt-2 text-small font-semibold text-terracotta-700">
+        <p id={errorId} role="alert" className="mt-2 text-small font-semibold text-stake-700">
           {error}
         </p>
       )}
@@ -207,7 +208,7 @@ function TextField({
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="font-semibold text-navy">
+      <label htmlFor={id} className="font-semibold text-plat">
         {label}
       </label>
       <input
@@ -224,7 +225,7 @@ function TextField({
         aria-describedby={error ? `${id}-error` : undefined}
       />
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-2 text-small font-semibold text-terracotta-700">
+        <p id={`${id}-error`} role="alert" className="mt-2 text-small font-semibold text-stake-700">
           {error}
         </p>
       )}
@@ -382,7 +383,7 @@ export default function PreApproveForm() {
       <div className="panel border border-line bg-white text-center">
         <span
           aria-hidden="true"
-          className="mx-auto flex size-14 items-center justify-center rounded-full bg-teal-100 text-teal"
+          className="mx-auto flex size-14 items-center justify-center rounded-full bg-field-100 text-field"
         >
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12.5l4.500 4.500L19 7.500" />
@@ -404,12 +405,12 @@ export default function PreApproveForm() {
           ].map(([label, value]) => (
             <div key={label} className="flex justify-between gap-6 py-2">
               <dt className="text-muted">{label}</dt>
-              <dd className="text-right font-semibold text-navy">{value}</dd>
+              <dd className="text-right font-semibold text-plat">{value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mx-auto mt-6 max-w-md rounded-control bg-sand-200 p-5">
-          <p className="font-semibold text-navy">
+        <div className="mx-auto mt-6 max-w-md rounded-control bg-film-200 p-5">
+          <p className="font-semibold text-plat">
             Need an offer letter today?
           </p>
           <p className="mt-1">Call or text and say you&rsquo;re making an offer.</p>
@@ -418,7 +419,7 @@ export default function PreApproveForm() {
           </a>
         </div>
         <p className="mt-6">
-          <Link href="/loans" className="link inline-flex min-h-11 items-center text-navy">
+          <Link href="/loans" className="link inline-flex min-h-11 items-center text-plat">
             Compare loan programs while you wait
           </Link>
         </p>
@@ -440,13 +441,13 @@ export default function PreApproveForm() {
     >
       <div>
         <div className="flex items-baseline justify-between gap-4 text-small font-semibold">
-          <p className="nums text-navy">Step {step + 1} of 4</p>
+          <p className="nums text-plat">Step {step + 1} of 4</p>
           {step === 0 && !answers.goal ? (
             <p className="text-muted">About 3 minutes</p>
           ) : (
             <button
               type="button"
-              className="link -my-3 inline-flex min-h-11 items-center text-navy"
+              className="link -my-3 inline-flex min-h-11 items-center text-plat"
               onClick={startOver}
             >
               Start over
@@ -460,31 +461,31 @@ export default function PreApproveForm() {
           aria-valuemax={4}
           aria-valuenow={step + 1}
           aria-valuetext={`Step ${step + 1} of 4`}
-          className="mt-3 h-2 overflow-hidden rounded-full bg-sand-200"
+          className="mt-3 h-2 overflow-hidden rounded-full bg-film-200"
         >
           <div
-            className="h-full rounded-full bg-teal transition-[width] duration-200"
+            className="h-full rounded-full bg-field transition-[width] duration-200"
             style={{ width: `${((step + 1) / 4) * 100}%` }}
           />
         </div>
       </div>
 
       {restored && (
-        <p role="status" className="mt-6 rounded-control bg-sand-200 px-4 py-3 text-small text-navy">
+        <p role="status" className="mt-6 rounded-control bg-film-200 px-4 py-3 text-small text-plat">
           We kept the answers you gave earlier. Carry on from here, or start
           over.
         </p>
       )}
 
       {answers.scenario && (
-        <div className="mt-6 rounded-control bg-teal-100 px-4 py-3">
-          <p className="text-small font-semibold text-navy">
+        <div className="mt-6 rounded-control bg-field-100 px-4 py-3">
+          <p className="text-small font-semibold text-plat">
             Attached to your request
           </p>
           <p className="nums mt-1 text-small">{answers.scenario}</p>
           <button
             type="button"
-            className="link mt-1 inline-flex min-h-11 items-center text-small text-navy"
+            className="link mt-1 inline-flex min-h-11 items-center text-small text-plat"
             onClick={() => setAnswers((prev) => ({ ...prev, scenario: "" }))}
           >
             Remove this
@@ -526,7 +527,7 @@ export default function PreApproveForm() {
               error={errors.propertyType}
             />
             {answers.propertyType === "Condo/townhome" && (
-              <p className="-mt-4 rounded-control bg-teal-100 px-4 py-3 text-small text-navy">
+              <p className="-mt-4 rounded-control bg-field-100 px-4 py-3 text-small text-plat">
                 We verify Florida condo/HOA and flood requirements early, so
                 there are no surprises after you&rsquo;re under contract.
               </p>
@@ -547,14 +548,14 @@ export default function PreApproveForm() {
           <>
             <div>
               <div className="flex items-baseline justify-between gap-4">
-                <label htmlFor="price" className="font-semibold text-navy">
+                <label htmlFor="price" className="font-semibold text-plat">
                   {refinancing ? "Estimated home value" : "Estimated purchase price"}
                 </label>
                 <output
                   htmlFor="price"
-                  className="figure min-w-[7ch] text-right text-[1.625rem] leading-none text-navy"
+                  className="figure min-w-[7ch] text-right text-[1.625rem] leading-none text-plat"
                 >
-                  {formatPrice(answers.price)}
+                  <Figure text={formatPrice(answers.price)} />
                 </output>
               </div>
               <input
@@ -597,7 +598,7 @@ export default function PreApproveForm() {
         {step === 3 && (
           <>
             <div>
-              <p className="font-semibold text-navy">Your answers</p>
+              <p className="font-semibold text-plat">Your answers</p>
               <dl className="nums mt-2 border-y border-line">
                 {(
                   [
@@ -616,11 +617,11 @@ export default function PreApproveForm() {
                   >
                     <div className="min-w-0 py-2">
                       <dt className="text-small text-muted">{label}</dt>
-                      <dd className="font-semibold text-navy">{value}</dd>
+                      <dd className="font-semibold text-plat">{value}</dd>
                     </div>
                     <button
                       type="button"
-                      className="link inline-flex min-h-11 flex-none items-center text-small text-navy"
+                      className="link inline-flex min-h-11 flex-none items-center text-small text-plat"
                       onClick={() => {
                         setErrors({});
                         setStep(target);
@@ -661,8 +662,8 @@ export default function PreApproveForm() {
               onChange={(v) => set("email", v)}
               error={errors.email}
             />
-            <p className="flex items-start gap-3 rounded-control bg-teal-100 px-4 py-3 text-small font-semibold text-navy">
-              <svg aria-hidden="true" className="mt-0.5 flex-none text-teal" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <p className="flex items-start gap-3 rounded-control bg-field-100 px-4 py-3 text-small font-semibold text-plat">
+              <svg aria-hidden="true" className="mt-0.5 flex-none text-field" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6l7-3Z" />
                 <path d="M9 12l2.200 2.200L15 10.500" />
               </svg>
@@ -684,7 +685,7 @@ export default function PreApproveForm() {
       </div>
 
       {errors.form && (
-        <p role="alert" data-error tabIndex={-1} className="mt-6 rounded-control border border-terracotta-700 px-4 py-3 font-semibold text-terracotta-700">
+        <p role="alert" data-error tabIndex={-1} className="mt-6 rounded-control border border-stake-700 px-4 py-3 font-semibold text-stake-700">
           {errors.form}
         </p>
       )}

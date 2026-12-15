@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-import Headshot from "@/components/Headshot";
 import LocalEdgeBento from "@/components/LocalEdgeBento";
 import { Reveal } from "@/components/Motion";
 import PaymentCalculator from "@/components/PaymentCalculator";
+import PlatSheet from "@/components/PlatSheet";
 import ProgramTabs from "@/components/ProgramTabs";
 import ServiceAreaMap from "@/components/ServiceAreaMap";
 import { site } from "@/lib/site";
@@ -54,7 +54,7 @@ export default function Home() {
       {/* Hero */}
       <section className="border-b border-line">
         <div className="container-page hero grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="min-w-0 lg:col-span-7">
+          <div className="min-w-0 lg:col-span-6">
             <h1 className="display text-h1">
               Clear, stress-free home financing in Port Orange &amp; Volusia
               County.
@@ -77,18 +77,8 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="min-w-0 lg:col-span-5">
-            <div className="mx-auto max-w-[22rem] lg:mr-0">
-              <Headshot className="mx-auto max-w-[17rem] sm:max-w-[19rem] lg:max-w-none" />
-              <div className="relative mx-auto -mt-8 max-w-[15.5rem] rounded-control border border-line bg-white px-5 py-4 sm:max-w-[17rem] lg:mx-6 lg:max-w-none">
-                <p className="display break-words text-xl leading-tight text-navy">{site.name}</p>
-                <p className="mt-0.5 text-small text-muted">{site.title}</p>
-                <ul className="nums mt-3 grid gap-0.5 border-t border-line pt-3 text-small font-semibold text-navy">
-                  <li className="min-w-0 break-words">{site.nmls}</li>
-                  <li className="min-w-0 break-words">{site.lender}</li>
-                </ul>
-              </div>
-            </div>
+          <div className="min-w-0 lg:col-span-6">
+            <PlatSheet />
           </div>
         </div>
       </section>
@@ -111,13 +101,13 @@ export default function Home() {
       </section>
 
       {/* Loan programs */}
-      <section id="programs" className="section border-y border-line bg-sand-200">
+      <section id="programs" className="section border-y border-line bg-film-200">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <h2 className="display max-w-[18ch] text-h2">
               Loans that fit how Volusia County buys
             </h2>
-            <Link href="/loans" className="link inline-flex min-h-11 items-center text-navy">
+            <Link href="/loans" className="link inline-flex min-h-11 items-center text-plat">
               Compare all loan programs
             </Link>
           </div>
@@ -136,7 +126,7 @@ export default function Home() {
             {steps.map((step, i) => (
               <Reveal as="li" key={step.title} delay={i * 0.07} className="flex gap-5 lg:block">
                 <div className="flex flex-none flex-col items-center lg:flex-row">
-                  <span className="display nums flex size-12 flex-none items-center justify-center rounded-full bg-navy text-xl text-sand">
+                  <span className="display nums flex size-12 flex-none items-center justify-center rounded-full bg-plat text-xl text-film">
                     {i + 1}
                   </span>
                   {i < steps.length - 1 && (
@@ -164,17 +154,17 @@ export default function Home() {
           <div className="lg:col-span-7">
             <h2 className="display text-h2">What local borrowers say</h2>
             {SAMPLE_REVIEWS && (
-              <p className="mt-4 inline-block rounded-control bg-teal-100 px-3 py-1.5 text-small font-semibold text-navy">
+              <p className="mt-4 inline-block rounded-control bg-field-100 px-3 py-1.5 text-small font-semibold text-plat">
                 Sample reviews shown for layout. Real borrower reviews go here.
               </p>
             )}
 
             <figure className="mt-10">
-              <blockquote className="display text-[clamp(1.5rem,2.6vw,2rem)] leading-snug text-navy">
+              <blockquote className="display text-[clamp(1.5rem,2.6vw,2rem)] leading-snug text-plat">
                 <p className="break-words">&ldquo;{reviews[0].quote}&rdquo;</p>
               </blockquote>
               <figcaption className="mt-4">
-                <span className="font-semibold text-navy">{reviews[0].name}</span>
+                <span className="font-semibold text-plat">{reviews[0].name}</span>
                 <span className="block text-muted">Closed in {reviews[0].city}</span>
               </figcaption>
             </figure>
@@ -186,7 +176,7 @@ export default function Home() {
                     <p className="break-words">&ldquo;{review.quote}&rdquo;</p>
                   </blockquote>
                   <figcaption className="mt-3">
-                    <span className="font-semibold text-navy">{review.name}</span>
+                    <span className="font-semibold text-plat">{review.name}</span>
                     <span className="block text-muted">Closed in {review.city}</span>
                   </figcaption>
                 </figure>
@@ -212,7 +202,7 @@ export default function Home() {
       </section>
 
       {/* Closing call to action */}
-      <section className="section bg-sand-200">
+      <section className="section bg-film-200">
         <div className="container-page flex flex-wrap items-center justify-between gap-8">
           <div className="max-w-[40ch]">
             <h2 className="display text-h2">Found a house you like?</h2>

@@ -2,25 +2,27 @@
 
 /* Tokens mirror DESIGN.md — change them in both places. */
 @theme {
-  --color-navy: #102a43;
-  --color-navy-700: #243b53;
-  --color-sand: #faf8f5;
-  --color-sand-200: #f1ece4;
-  --color-line: #e3dbcf;
-  --color-control: #7b8794;
-  --color-ink: #1f2933;
-  --color-muted: #52606d;
-  --color-terracotta: #c05621;
-  --color-terracotta-700: #9c4221;
-  --color-teal: #2c7a7b;
-  --color-teal-100: #dcefec;
-  /* Chart tints, for marks on navy only */
-  --color-chart-tax: #7cc4c1;
-  --color-chart-insurance: #f0a070;
-  --color-chart-pmi: #9fb3c8;
+  /* Survey plat: drafting film, survey ink, a red stake flag. */
+  --color-plat: #15302b; /* survey ink: headings, dark bands */
+  --color-plat-700: #2c4a44; /* hairlines on survey ink */
+  --color-film: #eaf0f1; /* drafting film: page background */
+  --color-film-200: #dce6e6; /* alternate bands */
+  --color-line: #c3d2d0; /* dividers on light */
+  --color-lotline: #9fb7b4; /* drawn lot lines, never text */
+  --color-control: #6b807b; /* input and toggle borders */
+  --color-ink: #17231f; /* body text */
+  --color-muted: #4a5b57; /* secondary text */
+  --color-stake: #c8402b; /* stake flag: primary button fill only */
+  --color-stake-700: #a3321f; /* stake red as text, hover */
+  --color-field: #2f6b5f; /* field green: progress, positive marks */
+  --color-field-100: #d5e7e1; /* field green tint: notes */
+  /* Chart tints, for marks on survey ink only */
+  --color-chart-tax: #8fcbbe;
+  --color-chart-insurance: #eba27f;
+  --color-chart-pmi: #afc3bf;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-schibsted), system-ui, sans-serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
 
   --text-h1: clamp(2.375rem, 5vw, 4rem);
   --text-h1--line-height: 1.04;
@@ -35,8 +37,8 @@
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
 
-  --radius-control: 10px;
-  --radius-panel: 20px;
+  --radius-control: 4px;
+  --radius-panel: 6px;
 }
 
 @layer base {
@@ -46,7 +48,7 @@
   }
 
   body {
-    background: var(--color-sand);
+    background: var(--color-film);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -56,23 +58,23 @@
   h1,
   h2,
   h3 {
-    color: var(--color-navy);
+    color: var(--color-plat);
     text-wrap: balance;
   }
 
   .on-dark h1,
   .on-dark h2,
   .on-dark h3 {
-    color: var(--color-sand);
+    color: var(--color-film);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-navy);
+    outline: 3px solid var(--color-plat);
     outline-offset: 3px;
   }
 
   .on-dark :focus-visible {
-    outline-color: var(--color-sand);
+    outline-color: var(--color-film);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -117,21 +119,29 @@
 
   .display {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
 
+  /* Static numbers: lining, normal width. */
   .nums {
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Numbers that change in place: tabular digits, normal-width punctuation
+     (see components/Figure.tsx). */
+  .tnum {
     font-variant-numeric: tabular-nums lining-nums;
   }
+  .tnum .p {
+    font-variant-numeric: proportional-nums lining-nums;
+  }
 
-  /* Figures that change while a slider moves: the sans has true tabular
-     numerals (Fraunces does not), so nothing shifts. */
+  /* Large figures that change while a slider moves. Pair with .tnum. */
   .figure {
     font-family: var(--font-sans);
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums lining-nums;
   }
 
   .hero {
@@ -186,37 +196,37 @@
     cursor: progress;
   }
 
-  .btn-navy {
-    background: var(--color-navy);
-    color: var(--color-sand);
+  .btn-plat {
+    background: var(--color-plat);
+    color: var(--color-film);
   }
-  .btn-navy:hover:not(:disabled) {
-    background: var(--color-navy-700);
+  .btn-plat:hover:not(:disabled) {
+    background: var(--color-plat-700);
   }
 
   .btn-primary {
-    background: var(--color-terracotta);
+    background: var(--color-stake);
     color: #fff;
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--color-terracotta-700);
+    background: var(--color-stake-700);
   }
 
   .btn-secondary {
-    border-color: var(--color-navy);
-    color: var(--color-navy);
+    border-color: var(--color-plat);
+    color: var(--color-plat);
   }
   .btn-secondary:hover:not(:disabled) {
-    background: var(--color-navy);
-    color: var(--color-sand);
+    background: var(--color-plat);
+    color: var(--color-film);
   }
   .on-dark .btn-secondary {
-    border-color: var(--color-sand);
-    color: var(--color-sand);
+    border-color: var(--color-film);
+    color: var(--color-film);
   }
   .on-dark .btn-secondary:hover:not(:disabled) {
-    background: var(--color-sand);
-    color: var(--color-navy);
+    background: var(--color-film);
+    color: var(--color-plat);
   }
 
   .link {
@@ -227,7 +237,7 @@
     transition: color 150ms;
   }
   .link:hover {
-    color: var(--color-terracotta-700);
+    color: var(--color-stake-700);
   }
   .on-dark .link:hover {
     color: #fff;
@@ -250,12 +260,12 @@
       visibility 0s 250ms;
   }
 
-  /* Flat tile with a hairline border, used only on the navy "why local"
+  /* Flat tile with a hairline border, used only on the survey-ink "why local"
      section. No fill, blur or shadow. */
   .bento-tile {
     border-radius: var(--radius-panel);
     padding: 24px;
-    border: 1px solid var(--color-navy-700);
+    border: 1px solid var(--color-plat-700);
     transition:
       border-color 250ms ease-out,
       transform 250ms ease-out;
@@ -267,12 +277,12 @@
   }
   @media (hover: hover) {
     .bento-tile:hover {
-      border-color: rgb(250 248 245 / 0.55);
+      border-color: rgb(234 240 241 / 0.55);
       transform: translateY(-3px);
     }
   }
   .bento-tile:focus-within {
-    border-color: rgb(250 248 245 / 0.55);
+    border-color: rgb(234 240 241 / 0.55);
   }
   @media (prefers-reduced-motion: reduce) {
     .bento-tile:hover {
@@ -309,10 +319,10 @@
     transition: border-color 150ms;
   }
   .field:hover {
-    border-color: var(--color-navy);
+    border-color: var(--color-plat);
   }
   .field[aria-invalid="true"] {
-    border-color: var(--color-terracotta-700);
+    border-color: var(--color-stake-700);
   }
 
   /* Segmented control: a row of buttons with aria-pressed. */
@@ -330,11 +340,11 @@
       color 150ms;
   }
   .segment:hover {
-    color: var(--color-navy);
+    color: var(--color-plat);
   }
   .segment[aria-pressed="true"] {
-    background: var(--color-navy);
-    color: var(--color-sand);
+    background: var(--color-plat);
+    color: var(--color-film);
   }
 
   /* Slider: 44px hit area, 28px thumb, track filled up to --fill. */
@@ -355,7 +365,7 @@
     border-radius: 999px;
     background: linear-gradient(
       to right,
-      var(--color-navy) var(--fill, 50%),
+      var(--color-plat) var(--fill, 50%),
       var(--color-line) var(--fill, 50%)
     );
   }
@@ -367,7 +377,7 @@
   .range::-moz-range-progress {
     height: 6px;
     border-radius: 999px;
-    background: var(--color-navy);
+    background: var(--color-plat);
   }
   .range::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -377,7 +387,7 @@
     height: 28px;
     margin-top: -11px;
     border-radius: 50%;
-    border: 2px solid var(--color-navy);
+    border: 2px solid var(--color-plat);
     background: #fff;
     transition: border-width 120ms ease-out;
   }
@@ -386,7 +396,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    border: 2px solid var(--color-navy);
+    border: 2px solid var(--color-plat);
     background: #fff;
     transition: border-width 120ms ease-out;
   }
@@ -395,11 +405,11 @@
     outline: none;
   }
   .range:focus-visible::-webkit-slider-thumb {
-    outline: 3px solid var(--color-navy);
+    outline: 3px solid var(--color-plat);
     outline-offset: 3px;
   }
   .range:focus-visible::-moz-range-thumb {
-    outline: 3px solid var(--color-navy);
+    outline: 3px solid var(--color-plat);
     outline-offset: 3px;
   }
 
@@ -428,21 +438,21 @@
     border: 1.5px solid var(--color-control);
     background: #fff;
     font-weight: 600;
-    color: var(--color-navy);
+    color: var(--color-plat);
     cursor: pointer;
     transition:
       background-color 150ms,
       border-color 150ms;
   }
   .choice:hover {
-    border-color: var(--color-navy);
+    border-color: var(--color-plat);
   }
   .choice:has(input:checked) {
-    border-color: var(--color-navy);
-    background: var(--color-teal-100);
+    border-color: var(--color-plat);
+    background: var(--color-field-100);
   }
   .choice:has(input:focus-visible) {
-    outline: 3px solid var(--color-navy);
+    outline: 3px solid var(--color-plat);
     outline-offset: 3px;
   }
   .choice-mark {
@@ -454,7 +464,7 @@
     background: #fff;
   }
   .choice:has(input:checked) .choice-mark {
-    border: 7px solid var(--color-navy);
+    border: 7px solid var(--color-plat);
   }
 }
 
@@ -471,5 +481,73 @@ blockquote p {
 /* A comparison row reached from a "See … in the comparison" link. */
 .compare-row:target,
 .compare-row:target > th {
-  background: var(--color-teal-100);
+  background: var(--color-field-100);
+}
+
+/* Survey plat sheet: white paper with a faint drafting grid. */
+.plat-sheet {
+  background-image:
+    linear-gradient(var(--color-film) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-film) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* The one page-load moment: the lot line draws, the pins land, then the
+   payment appears. With reduced motion everything is simply there. */
+.plat-line {
+  stroke-dasharray: 1;
+  animation: plat-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+.plat-pin {
+  animation: plat-fade 200ms ease-out 900ms both;
+}
+.plat-figure {
+  animation: plat-fade 300ms ease-out 1050ms both;
+}
+@keyframes plat-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes plat-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Parcel frame for the portrait: survey pins at each corner. */
+.parcel {
+  position: relative;
+}
+.parcel::before,
+.parcel::after,
+.parcel > .pin-b::before,
+.parcel > .pin-b::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--color-plat);
+  background: white;
+}
+.parcel::before {
+  top: -6px;
+  left: -6px;
+  background: var(--color-stake);
+  border-color: var(--color-stake);
+}
+.parcel::after {
+  top: -6px;
+  right: -6px;
+}
+.parcel > .pin-b::before {
+  bottom: -6px;
+  left: -6px;
+}
+.parcel > .pin-b::after {
+  bottom: -6px;
+  right: -6px;
 }

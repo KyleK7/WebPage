@@ -11,8 +11,8 @@ const times = ["9:00 AM", "10:30 AM", "12:00 PM", "2:30 PM", "4:00 PM", "6:30 PM
 
 const option =
   "nums min-h-11 rounded-control border px-3 font-semibold transition-colors duration-150";
-const optionOn = "border-navy bg-navy text-sand";
-const optionOff = "border-control bg-white text-navy hover:border-navy";
+const optionOn = "border-plat bg-plat text-film";
+const optionOff = "border-control bg-white text-plat hover:border-plat";
 
 /**
  * Scheduling card for the 15-minute strategy call. The visitor picks a
@@ -29,9 +29,9 @@ export default function BookingPreview() {
   return (
     <div className="rounded-panel border border-line bg-white p-6 sm:p-8">
       <div className="flex items-start gap-4">
-        <CalendarClock aria-hidden="true" className="mt-1 size-7 flex-none text-teal" strokeWidth={1.5} />
+        <CalendarClock aria-hidden="true" className="mt-1 size-7 flex-none text-field" strokeWidth={1.5} />
         <div>
-          <h3 className="display text-h3 text-navy">15-minute strategy call</h3>
+          <h3 className="display text-h3 text-plat">15-minute strategy call</h3>
           <p className="mt-1 text-muted">
             By phone with {site.name}. No paperwork and no credit pull.
           </p>
@@ -39,7 +39,7 @@ export default function BookingPreview() {
       </div>
 
       <fieldset className="mt-6 border-t border-line pt-6">
-        <legend className="float-left mb-3 w-full font-semibold text-navy">Preferred day</legend>
+        <legend className="float-left mb-3 w-full font-semibold text-plat">Preferred day</legend>
         <div className="clear-both grid grid-cols-3 gap-2 sm:grid-cols-6">
           {days.map((d) => (
             <button
@@ -56,7 +56,7 @@ export default function BookingPreview() {
       </fieldset>
 
       <fieldset className="mt-6">
-        <legend className="float-left mb-3 w-full font-semibold text-navy">Preferred time</legend>
+        <legend className="float-left mb-3 w-full font-semibold text-plat">Preferred time</legend>
         <div className="clear-both grid grid-cols-2 gap-2 sm:grid-cols-3">
           {times.map((t) => (
             <button

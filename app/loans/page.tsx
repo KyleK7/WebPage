@@ -128,18 +128,18 @@ export default function LoansPage() {
                   className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 gap-y-2 py-7 lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:py-8"
                 >
                   <div className="col-start-2 row-start-1 text-right lg:col-span-2 lg:col-start-auto lg:row-start-auto lg:text-left">
-                    <p className="display nums text-[clamp(2rem,4vw,3rem)] leading-none text-navy">
+                    <p className="display nums text-[clamp(2rem,4vw,3rem)] leading-none text-plat">
                       {program.figure}
                     </p>
                     <p className="mt-1 text-small text-muted">{program.figureLabel}</p>
                   </div>
                   <div className="contents lg:col-span-7 lg:block">
-                    <h3 className="display col-start-1 row-start-1 min-w-0 self-center text-[1.75rem] leading-tight transition-colors duration-150 group-hover:text-terracotta-700">
+                    <h3 className="display col-start-1 row-start-1 min-w-0 self-center text-[1.75rem] leading-tight transition-colors duration-150 group-hover:text-stake-700">
                       {program.name}
                     </h3>
                     <p className="col-span-2 row-start-2 max-w-[52ch] lg:mt-2">{program.summary}</p>
                   </div>
-                  <p className="col-span-2 row-start-3 inline-flex min-h-11 items-center font-semibold text-navy underline decoration-[1.5px] underline-offset-4 transition-colors duration-150 group-hover:text-terracotta-700 lg:col-span-3 lg:row-start-auto lg:justify-end">
+                  <p className="col-span-2 row-start-3 inline-flex min-h-11 items-center font-semibold text-plat underline decoration-[1.5px] underline-offset-4 transition-colors duration-150 group-hover:text-stake-700 lg:col-span-3 lg:row-start-auto lg:justify-end">
                     Get pre-approved
                     <span className="sr-only"> for a {program.name} loan</span>
                   </p>
@@ -151,7 +151,7 @@ export default function LoansPage() {
       </section>
 
       {/* Comparison */}
-      <section className="section border-t border-line bg-sand-200">
+      <section className="section border-t border-line bg-film-200">
         <div className="container-page">
           <h2 id="compare" className="display scroll-mt-24 text-h2">Side by side</h2>
           <p className="mt-4 max-w-[60ch] text-muted">
@@ -159,7 +159,7 @@ export default function LoansPage() {
             income and the property.
           </p>
 
-          <p className="mt-6 text-small font-semibold text-navy lg:hidden">
+          <p className="mt-6 text-small font-semibold text-plat lg:hidden">
             Swipe sideways to compare all five.
           </p>
           <div
@@ -174,8 +174,8 @@ export default function LoansPage() {
                 insurance and ideal borrower
               </caption>
               <thead>
-                <tr className="bg-navy text-sand">
-                  <th scope="col" className="sticky-col sticky left-0 z-10 w-[8.5rem] bg-navy px-4 py-4 font-semibold lg:w-[16%] lg:px-5">
+                <tr className="bg-plat text-film">
+                  <th scope="col" className="sticky-col sticky left-0 z-10 w-[8.5rem] bg-plat px-4 py-4 font-semibold lg:w-[16%] lg:px-5">
                     Loan
                   </th>
                   {columns.map((column) => (
@@ -187,8 +187,8 @@ export default function LoansPage() {
               </thead>
               <tbody>
                 {programs.map((program) => (
-                  <tr key={program.id} id={`compare-${program.id}`} className="compare-row group scroll-mt-40 border-t border-line align-top transition-colors duration-150 hover:bg-sand-200">
-                    <th scope="row" className="display sticky-col sticky left-0 z-10 bg-white px-4 py-4 text-lg font-medium text-navy transition-colors duration-150 group-hover:bg-sand-200 lg:px-5 lg:text-xl">
+                  <tr key={program.id} id={`compare-${program.id}`} className="compare-row group scroll-mt-40 border-t border-line align-top transition-colors duration-150 hover:bg-film-200">
+                    <th scope="row" className="display sticky-col sticky left-0 z-10 bg-white px-4 py-4 text-lg font-medium text-plat transition-colors duration-150 group-hover:bg-film-200 lg:px-5 lg:text-xl">
                       {program.name}
                     </th>
                     {columns.map((column) => (

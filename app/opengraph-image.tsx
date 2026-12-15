@@ -18,11 +18,11 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#102a43",
-          color: "#faf8f5",
+          background: "#15302b",
+          color: "#eaf0f1",
         }}
       >
-        <div style={{ display: "flex", fontSize: 34, color: "#dcefec" }}>
+        <div style={{ display: "flex", fontSize: 34, color: "#d5e7e1" }}>
           {site.title}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -36,10 +36,10 @@ export default function Image() {
         <div
           style={{
             display: "flex",
-            borderTop: "2px solid #243b53",
+            borderTop: "2px solid #2c4a44",
             paddingTop: 28,
             fontSize: 30,
-            color: "#dcefec",
+            color: "#d5e7e1",
           }}
         >
           Local pre-approvals. Call or text your loan officer directly.

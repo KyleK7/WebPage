@@ -1,22 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import MobileActionBar from "@/components/MobileActionBar";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz"],
-});
-
 const description =
   "Clear, stress-free home financing in Port Orange, Daytona Beach and Volusia County. Local pre-approvals and direct communication with your loan officer.";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
 });
 
@@ -38,13 +32,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#102a43" };
+export const viewport: Viewport = { themeColor: "#15302b" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jakarta.variable} antialiased`}
+      className={`${schibsted.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <a

@@ -115,17 +115,17 @@ export default function ProgramTabs() {
                 setActive(i);
                 event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
               }}
-              className={`relative min-h-11 flex-none whitespace-nowrap rounded-full border px-5 font-semibold transition-colors duration-200 ${
+              className={`relative min-h-11 flex-none whitespace-nowrap rounded-control border px-5 font-semibold transition-colors duration-200 ${
                 selected
-                  ? "border-navy text-sand"
-                  : "border-control bg-white text-navy hover:border-navy"
+                  ? "border-plat text-film"
+                  : "border-control bg-white text-plat hover:border-plat"
               }`}
             >
               {selected && (
                 <motion.span
                   layoutId={`${uid}-pill`}
                   aria-hidden="true"
-                  className="absolute -inset-px rounded-full bg-navy"
+                  className="absolute -inset-px rounded-control bg-plat"
                   transition={{ duration: reduce ? 0 : 0.26, ease: EASE }}
                 />
               )}
@@ -153,16 +153,16 @@ export default function ProgramTabs() {
           >
             <div>
               <h3 className="display text-[1.75rem] leading-tight">{program.name}</h3>
-              <p className="mt-2 text-lead text-navy">{program.line}</p>
+              <p className="mt-2 text-lead text-plat">{program.line}</p>
               <p className="mt-3 max-w-[58ch]">{program.detail}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-                <Link href={program.apply} className="btn btn-navy">
+                <Link href={program.apply} className="btn btn-plat">
                   {program.href ? "Get pre-approved" : "Start a refinance"}
                 </Link>
                 {program.href && (
                   <Link
                     href={program.href}
-                    className="link inline-flex min-h-11 items-center text-navy"
+                    className="link inline-flex min-h-11 items-center text-plat"
                   >
                     See {program.tab} in the comparison
                   </Link>
@@ -171,7 +171,7 @@ export default function ProgramTabs() {
             </div>
             {program.figure && (
               <p className="border-t border-line pt-4 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
-                <span className="display nums block text-[clamp(2.5rem,5vw,3.5rem)] leading-none text-navy">
+                <span className="display nums block text-[clamp(2.5rem,5vw,3.5rem)] leading-none text-plat">
                   {program.figure}
                 </span>
                 <span className="mt-2 block text-small text-muted">

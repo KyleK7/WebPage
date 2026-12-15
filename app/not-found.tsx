@@ -22,7 +22,7 @@ export default function NotFound() {
             [`About ${site.name}`, "/about"],
           ].map(([label, href]) => (
             <li key={href} className="border-b border-line">
-              <Link href={href} className="link flex min-h-12 items-center text-navy">
+              <Link href={href} className="link flex min-h-12 items-center text-plat">
                 {label}
               </Link>
             </li>
